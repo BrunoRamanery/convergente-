@@ -381,9 +381,10 @@ td.wr{width:40%}
       <div class="chips" id="fmtChips">
         <button class="chip tip" data-fmt="copa" aria-pressed="true" data-tip="Copa do Mundo: 32 campeões em 8 grupos de 4, todos contra todos, sem mortes. Os 2 melhores de cada grupo vão para o mata-mata.">Copa do Mundo</button>
         <button class="chip tip" data-fmt="mata" aria-pressed="false" data-tip="Mata-mata: 8, 16 ou 32 campeões. Perdeu, saiu (nocaute ou morte). Único formato com os modos do Uno.">Mata-mata</button>
+        <button class="chip tip" data-fmt="arma" aria-pressed="false" data-tip="Armagedom: 1ª parte com 32 comuns. O campeão sobe a Pirâmide de Argus e enfrenta o Blaze, Forma Final. Na 2ª parte, voltam todos os vivos que não estão presos, mais os chefes, os sub-chefes e quem não jogou: todos contra todos.">Armagedom</button>
         <button class="chip tip" data-fmt="torre" aria-pressed="false" data-tip="Rei da Torre: um campeão sobe 10 andares, com a Vida cheia a cada luta. No topo, um chefe. Quem perde, morre.">Rei da Torre</button>
       </div>
-      <select id="tFmt" hidden><option value="copa">Copa do Mundo</option><option value="mata">Mata-mata</option><option value="torre">Rei da Torre</option></select>
+      <select id="tFmt" hidden><option value="copa">Copa do Mundo</option><option value="mata">Mata-mata</option><option value="torre">Rei da Torre</option><option value="arma">Armagedom</option></select>
       <label class="note" for="tSize" id="lSize">Campeões</label>
       <select id="tSize"></select>
     </div>
@@ -424,6 +425,7 @@ td.wr{width:40%}
   <div class="btns"><button class="btn" id="deckGo" hidden>Começar</button></div></div></div>
 <div class="modal" id="mTorre" role="dialog" aria-modal="true"><div class="mbox mkbox twbox"><h2>Antes de subir</h2><p id="twSub"></p><div id="twBody"></div>
   <div class="btns"><button class="btn ghost" id="twSkip">Não quero nenhum</button></div></div></div>
+<div class="modal" id="mStory" role="dialog" aria-modal="true"><div class="mbox"><h2 id="stT"></h2><p id="stX" style="line-height:1.6;white-space:pre-line"></p><div class="btns"><button class="btn big" id="stGo">Vamos à luta!</button></div></div></div>
 <div class="modal" id="mMarket" role="dialog" aria-modal="true"><div class="mbox mkbox"><h2>Mercado da Convergência</h2><p id="mkSub"></p><div id="mkBody"></div>
   <div class="btns"><button class="btn" id="mkDone">Sair do mercado</button></div></div></div>
 <div class="modal" id="mOver" role="dialog" aria-modal="true"><div class="mbox overbox"><h2 id="overT"></h2><p id="overX"></p>
@@ -578,6 +580,7 @@ td.wr{width:40%}
     <li><b>Sorteio:</b> no começo do torneio as arenas vão para o baralho, são embaralhadas e cada luta da 1ª rodada cai numa arena. Depois de cada luta as arenas voltam ao baralho e são sorteadas de novo: você só descobre a próxima na hora. No Natal Sombrio a luta é sempre no Campanário do Krampus; depois de vencer o evento e liberar o Krampus, o Campanário entra no baralho dos outros torneios.</li>
     <li><b>Coliseu de Uno</b> e <b>Templo do Olimpo:</b> sem efeito. <b>Mercado das Lanternas:</b> quem vence ganha +20 moedas além do que pega do derrotado. <b>Cemitério das Almas Errantes:</b> mortos-vivos e espectros (Spinal, Scorpion) +10 de Vida.</li>
     <li><b>Distrito da Chuva Eterna:</b> sempre chove: Elétrico +10%, Fogo −10%, o Queimado apaga depois de 1 rodada. <b>Ponte Entre Reinos:</b> Fogo e Gelo +20%; estados negativos com +10% de chance; queimadura, sangramento e ácido tiram 50% a mais.</li>
+    <li><b>Armagedom:</b> 1ª parte com 32 comuns. O campeão enfrenta o Blaze, Forma Final, na Pirâmide de Argus (às vezes o Akuma aparece, mata o Blaze na hora e o campeão enfrenta o Akuma). Na 2ª parte voltam todos os vivos que não estão presos, o chefão se sobreviveu, os chefes, os sub-chefes e quem não jogou. Quem vence o Akuma jogando libera o Akuma na Divindade.</li>
     <li><b>Prisão da Fortaleza de Uno</b> (Copa e Mata-mata): quem perde aqui não morre, fica preso e o vencedor leva tudo (até o Alien). No Modo Caçador, em toda luta aqui cada preso rola o dado: Sorte 4 ou 5 foge com 50% e volta como renegado; Sorte 3 ou menos, 5%.</li>
     <li><b>Colmeia Xenomorfa:</b> quem não é Alien fica Corroído a luta inteira (5 de Vida por rodada, nenhum item ou habilidade cura). Alien e Predalien ganham a Brutalidade: +1 Ataque e +1 Atq. Esp.</li>
   </ul>
@@ -617,7 +620,7 @@ td.wr{width:40%}
 
 <script>
 // ===================== DADOS =====================
-const UNI={MK:{n:'Mortal Kombat',c:'#b8322a'},SF:{n:'Street Fighter',c:'#2b62c4'},TK:{n:'Tekken',c:'#7c46c2'},KOF:{n:'The King of Fighters',c:'#d06d17'},DOA:{n:'Dead or Alive',c:'#c23a80'},SC:{n:'Soulcalibur',c:'#b48f1f'},GG:{n:'Guilty Gear',c:'#1a958c'},KI:{n:'Killer Instinct',c:'#378f33'},VF:{n:'Virtua Fighter',c:'#3a9bd6'},TB:{n:'The Boys',c:'#1f4fa3'},AVP:{n:'Alien vs. Predador',c:'#4f6b2c'},GST:{n:'Convidados',c:'#6b7286'}};
+const UNI={MK:{n:'Mortal Kombat',c:'#b8322a'},SF:{n:'Street Fighter',c:'#2b62c4'},TK:{n:'Tekken',c:'#7c46c2'},KOF:{n:'The King of Fighters',c:'#d06d17'},DOA:{n:'Dead or Alive',c:'#c23a80'},SC:{n:'Soulcalibur',c:'#b48f1f'},GG:{n:'Guilty Gear',c:'#1a958c'},KI:{n:'Killer Instinct',c:'#378f33'},VF:{n:'Virtua Fighter',c:'#3a9bd6'},TB:{n:'The Boys',c:'#1f4fa3'},AVP:{n:'Alien vs. Predador',c:'#4f6b2c'},GST:{n:'Convidados',c:'#6b7286'},SS:{n:'Samurai Shodown',c:'#8c2f39'}};
 // nome|uni|origem|classe|subclasse|raça|família|patamar|título|vida|energia|atq|def|atqEsp|defEsp|pMag|resMag|vel|habilidades
 const RAW=`Scorpion|MK||Assassino|Ninja|Espectro (ex-humano)|Espectro|Mortal||200|100|13|10|14|9|9|18|17|venha,fogoInf
 Sub-Zero|MK||Atirador|Controlador|Criomante|Humano|Mortal||200|120|10|11|17|10|9|15|10|congela,clone
@@ -684,13 +687,17 @@ Kung Lao|MK||Guerreiro|Monge|Humano (monge Shaolin)|Humano|Mortal||210|115|18|14
 Skarlet|MK||Mago|Sombrio|Construto de sangue|Raça de outro reino|Mortal||185|120|11|10|14|11|13|13|15|magiaSangue,sangueSkarlet
 Reiko|MK||Guerreiro|Lutador|Humano (general de Shinnok)|Humano|Mortal||225|110|18|14|10|11|6|11|14|investidaReiko,shurikenReiko
 Cole Young|MK||Tanque|Guardião|Humano (campeão da Terra)|Humano|Mortal||235|110|17|17|9|13|4|13|13|tonfas,golpeArcana
+Blaze|MK|Mortal Kombat (guardião da Pirâmide de Argus)|Mago|Elemental|Elemental de fogo|Primordial|Titã||210|120|13|12|16|12|10|12|13|bolaFogoGuardiao,socoChama,corpoChamas
+Kusaregedo|SS|Samurai Shodown (yokai canibal)|Tanque|Colosso|Yokai|Demônio|Mortal||258|110|19|14|11|12|4|11|9|cabecaVoadora,mordidaCanibal,devorar
+Daegon|MK|Mortal Kombat Armageddon (filho de Argus e Delia, líder do Clã do Dragão Vermelho)|Guerreiro|Espadachim|Edeniano (semideus)|Humano|Semideus||245|120|19|13|14|12|8|13|12|chamaArgus,laminaDragaoVermelho
+Yu|GST|The Boxer (webtoon)|Guerreiro|Lutador|Humano (boxeador)|Humano|Mortal||200|140|16|11|8|10|3|10|19|jabRelampago,contraPerfeito
 `;
 function parseCard(l,i){const p=l.split('|');const n=v=>+v;
   const c={i,n:p[0],u:p[1],orig:p[2]||UNI[p[1]].n,cls:p[3],sub:p[4],race:p[5],fam:p[6],pat:p[7],tit:p[8],hp:n(p[9]),en:n(p[10]),
   st:{atk:n(p[11]),def:n(p[12]),sat:n(p[13]),sdef:n(p[14]),mag:n(p[15]),res:n(p[16]),spd:n(p[17])},ab:p[18].split(',')};
   c.forca=Object.values(c.st).reduce((a,b)=>a+b,0);return c;}
 const CARDS=RAW.trim().split('\n').map((l,i)=>parseCard(l,i));
-const NB=CARDS.length; // campeões do elenco (as cartas temporárias do torneio vêm depois)
+var NB=CARDS.length; // campeões do elenco (as cartas temporárias do torneio vêm depois)
 CARDS.find(c=>c.n==='Alien (Xenomorfo)').alien=true;
 // formas especiais: cartas próprias (chave|imagem|como surge|carta)
 const FORM_RAW=`evilRyu|evil-ryu|Ryu com menos de 30% de Vida perde o controle (20% + 5% por vitória no torneio). Se o Evil Ryu cair, o Ryu se levanta com 50 de Vida.|Evil Ryu|SF|Street Fighter (Satsui no Hado)|Guerreiro|Berserker|Humano tomado pelo Satsui no Hado|Meio-demônio|Mortal||200|135|23|11|17|9|8|12|11|metsu,shunGoku
@@ -734,6 +741,45 @@ Object.assign(AB,{
   shurikenReiko:{n:'Shurikens',t:'A',c:15,k:'off',p:{cat:'esp',m:.6,hits:2,st:['bleed',.15]},x:'Dois shurikens: dano ×0,6 cada. 15% de chance de deixar o rival Sangrando.'},
   tonfas:{n:'Golpes de Tonfa',t:'A',c:15,k:'off',p:{cat:'fis',sub:'cont',m:.65,hits:2},x:'Dois golpes de tonfa: dano ×0,65 cada.'},
   golpeArcana:{n:'Golpe Arcana',t:'A',c:25,k:'off',p:{cat:'fis',sub:'cont',m:1.3,st:['stun',.15]},x:'Físico contundente com a força da Arcana: dano ×1,3. 15% de chance de deixar o rival Atordoado.'},
+  sangueArgus:{n:'Sangue de Argus',t:'P',x:'Filho de Argus e Delia: resiste a Fogo, nunca fica Queimado e causa +10% de dano contra deuses e semideuses.'},
+  chamaArgus:{n:'Chama de Argus',t:'A',c:25,k:'off',p:{cat:'esp',el:'Fogo',m:1.25,st:['burn',.3]},x:'Especial de Fogo da família: dano ×1,25. 30% de chance de deixar o adversário Queimado.'},
+  laminaDragaoVermelho:{n:'Lâmina do Dragão Vermelho',t:'A',c:25,k:'off',p:{cat:'fis',sub:'cort',m:1.3,st:['bleed',.3]},x:'Corte: dano ×1,3. 30% de chance de deixar o adversário Sangrando.'},
+  golpeSemideus:{n:'Golpe do Semideus',t:'A',c:30,k:'off',p:{cat:'fis',sub:'cont',m:1.4,st:['stun',.25]},x:'Físico contundente: dano ×1,4. 25% de chance de deixar o adversário Atordoado.'},
+  animadoras:{n:'Animadoras da Shadaloo',t:'P',x:'Treino das Dolls: +10% de Velocidade e 5% de chance de esquivar de golpes.'},
+  gritoMegafone:{n:'Grito do Megafone',t:'A',c:20,k:'off',p:{cat:'esp',m:1.2,st:['stun',.25]},x:'Especial sonoro: dano ×1,2. 25% de chance de deixar o adversário Atordoado.'},
+  ordemShadaloo:{n:'Ordem da Shadaloo',t:'A',c:20,k:'def',p:{cat:'buff',self:'strong'},x:'Fica Fortalecida: +30% de dano por 2 turnos.'},
+  risadaIrritante:{n:'Risada Irritante',t:'P',x:'No começo da luta, 30% de chance de deixar o adversário Provocado.'},
+  rajadaDupla:{n:'Rajada Dupla',t:'A',c:20,k:'off',p:{cat:'esp',m:.45,hits:3},x:'Três tiros: especial, dano ×0,45 cada.'},
+  tiroCerteiro:{n:'Tiro Certeiro',t:'A',c:30,k:'off',p:{cat:'esp',m:1.4,unb:true},x:'Especial: dano ×1,4. Não dá para esquivar.'},
+  visorTatico:{n:'Visor Tático',t:'P',x:'+5% de chance de golpe crítico.'},
+  invasaoSistema:{n:'Invasão de Sistema',t:'A',c:25,k:'off',p:{cat:'esp',m:.8,st:['slow',.4],st2:['weak',.4]},x:'Especial: dano ×0,8. 40% de chance de deixar o adversário Lento e 40% de deixar Enfraquecido.'},
+  descargaEletrica:{n:'Descarga Elétrica',t:'A',c:25,k:'off',p:{cat:'esp',el:'Elétrico',m:1.2,st:['para',.25]},x:'Especial Elétrico: dano ×1,2. 25% de chance de deixar o adversário Paralisado.'},
+  leituraDados:{n:'Leitura de Dados',t:'P',x:'15% de chance de esquivar de golpes.'},
+  primeirosSocorros:{n:'Primeiros Socorros',t:'A',c:30,k:'heal',p:{cat:'heal',heal:42},x:'Cura 42 de Vida (cerca de 20%).'},
+  chuteAcrobatico:{n:'Chute Acrobático',t:'A',c:20,k:'off',p:{cat:'fis',sub:'cont',m:1.2,kick:true,st:['stun',.2]},x:'Físico contundente: dano ×1,2. 20% de chance de deixar o adversário Atordoado.'},
+  medicaCampo:{n:'Médica de Campo',t:'P',x:'Nunca fica Envenenada nem Amaldiçoada.'},
+  iaijutsu:{n:'Iaijutsu',t:'A',c:25,k:'off',p:{cat:'fis',sub:'cort',m:1.5,st:['bleed',.3]},x:'Corte rápido: dano ×1,5. 30% de chance de deixar o adversário Sangrando.'},
+  corteDuplo:{n:'Corte Duplo',t:'A',c:20,k:'off',p:{cat:'fis',sub:'cort',m:.7,hits:2},x:'Dois cortes: dano ×0,7 cada.'},
+  duelista:{n:'Duelista',t:'P',x:'Especialista em um contra um: +10% de dano.'},
+  flechaEspiral:{n:'Flecha em Espiral',t:'A',c:20,k:'off',p:{cat:'fis',sub:'cont',m:1.35,kick:true},x:'Físico contundente: dano ×1,35.'},
+  canhaoAscendente:{n:'Canhão Ascendente',t:'A',c:25,k:'off',p:{cat:'fis',sub:'cont',m:1.1,kick:true,st:['stun',.3]},x:'Físico contundente: dano ×1,1. 30% de chance de deixar o adversário Atordoado.'},
+  menteLivre:{n:'Mente Livre',t:'P',x:'Nunca fica Confusa: a lavagem cerebral não pega mais.'},
+  jabRelampago:{n:'Jab Relâmpago',t:'A',c:20,k:'off',p:{cat:'fis',sub:'cont',m:.45,hits:3},x:'Três socos rápidos: físico contundente, dano ×0,45 cada.'},
+  contraPerfeito:{n:'Contra-ataque Perfeito',t:'A',c:30,k:'off',p:{cat:'fis',sub:'cont',m:1.4,st:['stun',.3]},x:'Físico contundente: dano ×1,4. 30% de chance de deixar o adversário Atordoado.'},
+  olhosGenio:{n:'Olhos do Gênio',t:'P',x:'Lê o adversário: 20% de chance de esquivar de golpes físicos.'},
+  presencaYu:{n:'Presença Assustadora',t:'P',x:'No começo da luta, 30% de chance de o adversário ficar Enfraquecido de medo.'},
+  cabecaVoadora:{n:'Cabeça Voadora',t:'A',c:20,k:'off',p:{cat:'esp',m:1.2,st:['confuse',.25]},x:'Arremessa a própria cabeça: especial, dano ×1,2. 25% de chance de deixar o rival Confuso.'},
+  mordidaCanibal:{n:'Mordida Canibal',t:'A',c:25,k:'off',p:{cat:'fis',sub:'cort',m:1.25,drain:.3},x:'Físico cortante: dano ×1,25. Recupera em Vida 30% do dano causado.'},
+  devorar:{n:'Devorar',t:'P',x:'Sempre mata quem vence (mas o rival ainda pode fugir no fim da luta). Cada campeão que ele mata no torneio dá +5 de Vida máxima até o fim do torneio (+10 no Covil do Kusaregedo; no máximo +25).'},
+  bolaFogoGuardiao:{n:'Bola de Fogo do Guardião',t:'A',c:20,k:'off',p:{cat:'esp',el:'Fogo',m:1.25,st:['burn',.3]},x:'Especial de Fogo: dano ×1,25. 30% de chance de deixar o rival Queimado.'},
+  socoChama:{n:'Soco em Chamas',t:'A',c:20,k:'off',p:{cat:'fis',sub:'cont',el:'Fogo',m:1.15,st:['burn',.2]},x:'Físico de Fogo: dano ×1,15. 20% de chance de deixar o rival Queimado.'},
+  corpoChamas:{n:'Corpo em Chamas',t:'P',x:'Quem acerta um golpe físico no Blaze leva 8 de dano de fogo. Nunca fica Queimado.'},
+  pisaoTita:{n:'Pisão do Titã',t:'A',c:30,k:'off',p:{cat:'fis',sub:'cont',el:'Fogo',m:1.4,st:['stun',.25]},x:'Físico de Fogo: dano ×1,4. 25% de chance de deixar o rival Atordoado.'},
+  corpoChamasF:{n:'Corpo em Chamas',t:'P',x:'Quem acerta um golpe físico nele leva 12 de dano de fogo. Nunca fica Queimado.'},
+  ascensao:{n:'Ascensão',t:'P',x:'Com menos de metade da Vida, a Forma Final desperta: causa +25% de dano.'},
+  gouHadoken:{n:'Gou Hadoken',t:'A',c:20,k:'off',p:{cat:'esp',el:'Trevas',m:1.3},x:'Especial de Trevas: dano ×1,3.'},
+  goShoryuken:{n:'Goshoryuken',t:'A',c:30,k:'off',p:{cat:'fis',sub:'cont',m:1.5,st:['stun',.3]},x:'Físico contundente: dano ×1,5. 30% de chance de deixar o rival Atordoado.'},
+  shunGoku:{n:'Shun Goku Satsu',t:'P',x:'O Golpe do Demônio: causa dano em dobro em quem está com menos de 20% de Vida.'},
   renascerDragao:{n:'Ressurreição do Dragão',t:'P',x:'Na primeira vez que cairia, o Onaga se levanta com 20% da Vida.'}});
 Object.assign(KIT14,{
   'General Shao':{sex:'M',race:'Exoterrano',el:[],imm:[],weak:[],res:['Trevas'],norm:'cort',st:null,ab:['golpeMachado','investidaGeneral','provocacao','arrogante']},
@@ -744,6 +790,19 @@ Object.assign(KIT14,{
   Skarlet:{sex:'F',race:'Construto de sangue',el:['Trevas'],imm:[],weak:['Luz'],res:[],norm:'cort',st:null,ab:['magiaSangue','sangueSkarlet']},
   Reiko:{sex:'M',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['investidaReiko','shurikenReiko','arrogante']},
   'Cole Young':{sex:'M',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['tonfas','golpeArcana']},
+  Daegon:{sex:'M',race:'Edeniano',el:['Fogo'],imm:[],weak:[],res:['Fogo'],norm:'cort',st:null,ab:['chamaArgus','laminaDragaoVermelho','sangueArgus']},
+  Taven:{sex:'M',race:'Edeniano',el:['Fogo'],imm:[],weak:[],res:['Fogo'],norm:'cont',st:null,ab:['chamaArgus','golpeSemideus','sangueArgus']},
+  Enero:{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['gritoMegafone','ordemShadaloo','risadaIrritante','animadoras']},
+  'Février':{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['rajadaDupla','tiroCerteiro','visorTatico','animadoras']},
+  'März':{sex:'F',race:'Humano',el:['Elétrico'],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['invasaoSistema','descargaEletrica','leituraDados','animadoras']},
+  Aprile:{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['primeirosSocorros','chuteAcrobatico','medicaCampo','animadoras']},
+  Satsuki:{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cort',st:null,ab:['iaijutsu','corteDuplo','duelista','animadoras']},
+  Juni:{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['flechaEspiral','canhaoAscendente','menteLivre','animadoras']},
+  Yu:{sex:'M',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['jabRelampago','contraPerfeito','olhosGenio','presencaYu']},
+  Kusaregedo:{sex:'M',race:'Yokai',el:[],imm:[],weak:['Luz'],res:[],norm:'cort',st:null,ab:['cabecaVoadora','mordidaCanibal','devorar']},
+  Blaze:{sex:'M',race:'Elemental de fogo',el:['Fogo'],imm:[],weak:[],res:['Fogo'],norm:'cont',st:null,ab:['bolaFogoGuardiao','socoChama','corpoChamas']},
+  'Blaze, Forma Final':{sex:'M',race:'Elemental de fogo',el:['Fogo'],imm:[],weak:[],res:['Fogo'],norm:'cont',st:null,ab:['bolaFogoGuardiao','pisaoTita','corpoChamasF','ascensao','arrogante']},
+  Akuma:{sex:'M',race:'Humano',el:['Trevas'],imm:[],weak:[],res:[],norm:'cont',st:null,ab:['gouHadoken','goShoryuken','tatsumaki','shunGoku']},
   Onaga:{sex:'M',race:'Dragão',el:['Fogo'],imm:[],weak:[],res:['Fogo','Trevas'],norm:'cort',st:null,ab:['garraDragao','fogoDragao','arrogante','renascerDragao']}});
 [...CARDS,...Object.values(FORMS)].forEach(c=>{const k=KIT14[c.n];if(!k)return;c.kit=k;c.ab=[...k.ab];if(k.st){Object.assign(c.st,k.st);c.forca=Object.values(c.st).reduce((a,b)=>a+b,0);}});
 // equilíbrio da 2.0
@@ -753,6 +812,31 @@ Object.assign(KIT14,{
 
 const EGO={'Shao Kahn':'atk','M. Bison':'mag','Homelander':'sat'};
 // o chefão da Torre do Dragão (não fica liberado para jogar)
+// Armagedom: o chefão exclusivo (não fica liberado) e o Akuma (chefe secreto: aparece no Armagedom; vencendo ele, entra na Divindade)
+const BLAZE_F=parseCard('Blaze, Forma Final|MK|Mortal Kombat Armageddon (topo da Pirâmide de Argus)|Tanque|Colosso|Elemental de fogo|Primordial|Titã|Chefe|255|140|16|14|16|13|13|13|9|bolaFogoGuardiao,pisaoTita',-1);BLAZE_F.kit=KIT14['Blaze, Forma Final'];BLAZE_F.ab=[...BLAZE_F.kit.ab];BLAZE_F.role='v';BLAZE_F.img='blaze-forma-final';BLAZE_F.blaze=true;BLAZE_F.armaBoss=true;
+const AKUMA_RAW='Akuma|SF|Street Fighter (mestre do Satsui no Hado)|Guerreiro|Lutador|Humano (Satsui no Hado)|Humano|Mortal|Chefe|240|130|19|13|17|12|7|12|13|gouHadoken,goShoryuken';
+var AKUMA_KEY='convergencia_akuma',ARMA_AKUMA=false;
+const akumaOk=()=>{try{return localStorage.getItem(AKUMA_KEY)==='1';}catch(e){return false;}};
+function akumaCard(i){const c=parseCard(AKUMA_RAW,i);c.kit=KIT14.Akuma;c.ab=[...c.kit.ab];c.role='v';c.img='akuma';c.akuma=true;return c;}
+const AKUMA=akumaCard(-1);
+// depois de liberado, o Akuma entra no elenco (chefe: só na Divindade)
+var TAVEN_KEY='convergencia_taven';const TAVEN_RAW='Taven|MK|Mortal Kombat Armageddon (filho de Argus e Delia)|Guerreiro|Lutador|Edeniano (semideus)|Humano|Semideus||250|120|19|14|14|12|8|14|12|chamaArgus,golpeSemideus';
+const tavenOk=()=>{try{return +(localStorage.getItem(TAVEN_KEY)||0)>=5;}catch(e){return false;}};
+function akumaJoin(){if(akumaOk()&&!CARDS.slice(0,NB).some(c=>c.akuma)){CARDS.length=NB;CARDS.push(akumaCard(NB));NB++;}dollsJoin();
+  if(tavenOk()&&!CARDS.slice(0,NB).some(c=>c.n==='Taven')){CARDS.length=NB;const c=parseCard(TAVEN_RAW,NB);c.kit=KIT14.Taven;c.ab=[...c.kit.ab];c.role='h';c.img='taven';CARDS.push(c);NB++;}}
+const DOLLS_RAW=['Enero|SF|Street Fighter (Doll da Shadaloo, Espanha)|Atirador|Controlador|Humana (Doll da Shadaloo)|Humano|Mortal||240|125|17|12|19|12|6|14|14|gritoMegafone,ordemShadaloo|enero',
+ 'Février|SF|Street Fighter (Doll da Shadaloo, França)|Atirador|Pistoleiro|Humana (Doll da Shadaloo)|Humano|Mortal||193|115|13|10|18|9|3|11|17|rajadaDupla,tiroCerteiro|fevrier',
+ 'März|SF|Street Fighter (Doll da Shadaloo, Alemanha)|Atirador|Controlador|Humana (Doll da Shadaloo)|Humano|Mortal||198|130|12|10|17|11|8|13|14|invasaoSistema,descargaEletrica|marz',
+ 'Aprile|SF|Street Fighter (Doll da Shadaloo, Itália)|Assassino|Agente|Humana (Doll da Shadaloo)|Humano|Mortal||230|120|17|12|13|12|6|13|16|primeirosSocorros,chuteAcrobatico|aprile',
+ 'Satsuki|SF|Street Fighter (Doll da Shadaloo, Japão)|Guerreiro|Espadachim|Humana (Doll da Shadaloo)|Humano|Mortal||180|115|17|10|8|9|3|9|16|iaijutsu,corteDuplo|satsuki',
+ 'Juni|SF|Street Fighter (Doll da Shadaloo, Alemanha)|Atirador|Soldado|Humana (Doll da Shadaloo)|Humano|Mortal||215|120|18|11|14|10|4|14|17|flechaEspiral,canhaoAscendente|juni'];
+const DOLL_N=DOLLS_RAW.map(r=>r.split('|')[0]);var DOLL_KEY='convergencia_dolls';
+const dollsFreed=()=>{try{return JSON.parse(localStorage.getItem(DOLL_KEY)||'[]');}catch(e){return [];}};
+function dollCard(raw,i){const p=raw.split('|'),img=p.pop(),c=parseCard(p.join('|'),i);c.kit=KIT14[c.n];c.ab=[...c.kit.ab];c.role='a';c.img=img;c.doll=true;return c;}
+function dollsJoin(){const fr=dollsFreed();for(const r of DOLLS_RAW){const n=r.split('|')[0];if(!fr.includes(n)||CARDS.slice(0,NB).some(c=>c.n===n))continue;CARDS.length=NB;CARDS.push(dollCard(r,NB));NB++;}}
+akumaJoin();
+{const bz=CARDS.find(c=>c.n==='Blaze');if(bz)bz.blaze=true;}
+for(const c of [...CARDS,...Object.values(FORMS)])if(c.n==='Cammy White'||c.n==='Killer Bee'){if(!c.ab.includes('animadoras'))c.ab.push('animadoras');if(c.kit&&c.kit.ab&&c.kit.ab!==c.ab&&!c.kit.ab.includes('animadoras'))c.kit.ab.push('animadoras');}
 const ONAGA=parseCard('Onaga|MK|Mortal Kombat (Rei Dragão)|Tanque|Colosso|Dragão|Dragão|Deus|Chefe|240|130|16|14|14|13|14|13|10|garraDragao,fogoDragao',-1);ONAGA.kit=KIT14.Onaga;ONAGA.ab=[...KIT14.Onaga.ab];ONAGA.role='v';ONAGA.img='onaga';ONAGA.onaga=true;
 const EVIL=['Demônio','Morto-vivo','Espectro'];
 const KS={fis:'atk',esp:'sat',mag:'mag'}, DS={fis:'def',esp:'sdef',mag:'res'};
@@ -799,12 +883,12 @@ function* fightG(cA,cB,opt){
     for(const k of ['slow','weak','curse','confuse','para','fract','slip'])if(f.s[k])L.push([STN[k],k==='slow'||k==='weak'?k:'weak']);
     if(f.s.provoke)L.push(['Provocado','weak']);if(f.s.silence)L.push(['Silenciado','weak']);if(f.fl.enc)L.push(['Encantado','weak']);if(f.s.frio)L.push(['Gelado','slow']);
     if(f.s.prot)L.push([{counter:'Contra-golpe',gi:'Guard Impact',combo:'Combo Breaker'}[f.s.prot]||'Protegido','buff']);if(f.s.barrier)L.push(['Barreira','buff']);
-    if(f.s.strong||f.s.boost)L.push(['Fortalecido','buff']);if(f.s.furia)L.push(['Fúria Espartana','buff']);if(f.fl.blind)L.push(['Blindado','buff']);if(f.s.garg)L.push(['Gárgulas','burn']);if(AR.rain)L.push(['Ensopado','slow']);return L;};
+    if(f.s.strong||f.s.boost)L.push(['Fortalecido','buff']);if(f.s.furia)L.push(['Fúria Espartana','buff']);if(f.fl.blind)L.push(['Blindado','buff']);if(f.s.garg)L.push(['Gárgulas','burn']);if(AR.rain&&!(f.ifx&&f.ifx.dry))L.push(['Ensopado','slow']);return L;};
   const snap=f=>({nm:f.name,fc:f.form,abs:[...f.abs],hp:Math.max(0,f.hp),maxhp:f.maxhp,en:f.en,maxen:f.maxen,sts:stList(f)});
   const L=quiet?()=>{}:(t,k)=>frames.push({t,k:k||'',s:[snap(A),snap(B)]});
   function stat(f,s){let v=f.b[s]+(f.perm[s]||0);
     if(s==='atk'){v+=(f.t.ryu||0);if(f.t.irmas)v+=2;if(f.t.leal)v+=2;}
-    if(s==='spd'&&(f.s.slow||f.s.fract))v-=NUM.slow;
+    if(s==='spd'&&has(f,'animadoras'))v=Math.round(v*1.1);if(s==='spd'&&(f.s.slow||f.s.fract))v-=NUM.slow;
     if(s==='def'){if(f.s.weak)v-=NUM.weakDef;if(f.s.fract)v-=NUM.fract;if(f.s.fort)v+=NUM.fortDef;if(f.s.provoke)v-=NUM.provDef;}
     if(f.s.curse&&s!=='luck')v-=NUM.curse;return Math.max(0,v);}
   function heal(f,v){const b=f.hp;f.hp=Math.min(f.maxhp,f.hp+v);return f.hp-b;}
@@ -829,7 +913,7 @@ function* fightG(cA,cB,opt){
     if(has(f,'opera')&&!f.fl.op&&p<.5){f.fl.op=1;f.en=Math.min(f.maxen,f.en+30);f.perm.spd+=2;L(`${f.name} solta a Voz da Ópera: +30 de Energia e +2 de Velocidade.`,'skill');}
     if(has(f,'chaMedicinal')&&!f.fl.cha&&p<.3){f.fl.cha=1;const h=heal(f,35);L(`${f.name} toma o Chá Medicinal e recupera ${h} de Vida.`,'skill');}
     if(has(f,'imperador')&&!f.fl.imp&&p<.5){f.fl.imp=1;f.perm.atk+=3;f.perm.def+=3;f.perm.sat-=3;f.perm.sdef-=3;L(`${f.name}: Imperador de Exoterra! +3 Ataque e +3 Defesa.`,'skill');}}
-  function status(t,s){if(t.hp<=0)return;if(!(t.ifx&&t.ifx.arcana)){status0(t,s);return;}const k0=JSON.stringify([t.s,t.dots]);status0(t,s);if(t.hp>0&&JSON.stringify([t.s,t.dots])!==k0&&!t.fl.arc){t.fl.arc=s;L(`A Armadura Arcana de ${t.name} brilha: o próximo golpe dele devolve ${STN[s]||s}.`,'skill');}}
+  function status(t,s){if(t.hp<=0)return;if(s==='confuse'&&has(t,'menteLivre')){L(`${t.name} tem a mente livre: não fica Confusa.`,'');return;}if(s==='curse'&&has(t,'medicaCampo')){L(`${t.name} é médica: não fica Amaldiçoada.`,'');return;}if(!(t.ifx&&t.ifx.arcana)){status0(t,s);return;}const k0=JSON.stringify([t.s,t.dots]);status0(t,s);if(t.hp>0&&JSON.stringify([t.s,t.dots])!==k0&&!t.fl.arc){t.fl.arc=s;L(`A Armadura Arcana de ${t.name} brilha: o próximo golpe dele devolve ${STN[s]||s}.`,'skill');}}
   function status0(t,s){if(t.hp<=0)return;const nm=STN[s]||s;
     if(R()<Math.min(.15,stat(t,'luck')*.03)){L(`Sorte! ${t.name} resiste e não fica ${nm}.`,'miss');return;}
     const imm=x=>{L(`${t.name} é imune a ${x}.`,'miss');};
@@ -840,7 +924,7 @@ function* fightG(cA,cB,opt){
     if(s==='confuse'&&(has(t,'semEmocao')||has(t,'arrogante')))return imm('Confuso');
     if(s==='sleep'){if(has(t,'mundoSonhos')||has(t,'senhor'))return imm('Dormindo');if(t.s.imm){L(`${t.name} resiste: acabou de perder um turno.`,'miss');return;}if(t.s.skip)return;t.s.skip='sleep';t.s.sleepT=2;L(`${t.name} cai no sono: fica Dormindo!`,'status');return;}
     if(s==='stun'||s==='freeze'){if(t.s.imm){L(`${t.name} resiste: acabou de perder um turno.`,'miss');return;}if(t.s.skip)return;t.s.skip=s;L(`${t.name} fica ${nm}!`,'status');return;}
-    if(s==='burn'||s==='bleed'||s==='acid'){if(s==='burn'&&(t.k.imm.includes('Fogo')||(t.c&&t.c.onaga)))return imm('Queimado');if(s==='bleed'&&(has(t,'sangueSkarlet')||(t.ifx&&t.ifx.immBleed)))return imm('Sangrando');if(s==='acid')t.s.weak=true;
+    if(s==='burn'||s==='bleed'||s==='acid'){if(s==='burn'&&(t.k.imm.includes('Fogo')||(t.c&&(t.c.onaga||t.c.blaze))||has(t,'sangueArgus')))return imm('Queimado');if(s==='bleed'&&(has(t,'sangueSkarlet')||(t.ifx&&t.ifx.immBleed)))return imm('Sangrando');if(s==='acid')t.s.weak=true;
       if(!t.dots.includes(s)){t.dots.push(s);if(t.dots.length>2){const x=t.dots.shift();L(`${STN[x]} sai: no máximo 2 estados de dano juntos.`,'');}}L(`${t.name} fica ${nm}!`,'status');return;}
     if(s==='provoke'){t.s.provoke=NUM.provT;L(`${t.name} fica Provocado: bate mais forte, mas se defende pior.`,'status');return;}
     t.s[s]=true;L(`${t.name} fica ${nm}!`,'status');}
@@ -862,6 +946,8 @@ function* fightG(cA,cB,opt){
     if(o.cat!=='grab'&&!o.unb&&has(d,'graca')&&R()<.15)return miss(`${d.name} esquiva com graça.`);
     if(o.cat!=='grab'&&!o.unb&&d.ifx&&d.ifx.dodge&&R()<d.ifx.dodge)return miss(`${d.name} some na camuflagem e o golpe erra.`);
     if(esp&&d.s.barrier){d.s.barrier=false;const x=estDmg(stat(a,'sat'),stat(a,'sdef'),o.m);L(`A Barreira Sombria de ${d.name} reflete o golpe: ${a.name} leva ${x}.`,'skill');hurt(a,x);return {dmg:0,ok:false};}
+    if(o.cat!=='grab'&&!o.unb&&((has(d,'animadoras')&&R()<.05)||(has(d,'leituraDados')&&R()<.15)))return miss(`${d.name} desvia com agilidade.`);
+    if(o.cat==='fis'&&!o.unb&&has(d,'olhosGenio')&&R()<.20)return miss(`${d.name} lê o golpe e desvia.`);
     if(o.cat==='fis'&&!o.unb&&has(d,'asasDemonio')&&R()<.15)return miss(`${d.name} sobe com as asas e o golpe passa por baixo.`);
     if(o.cat!=='esp'&&!o.unb&&has(d,'voar')&&R()<.12)return miss(`${d.name} voa e escapa do golpe.`);
     if(o.cat!=='grab'&&!o.unb&&has(d,'levitar')&&R()<.08)return miss(`${d.name} levita e o golpe erra.`);
@@ -875,9 +961,9 @@ function* fightG(cA,cB,opt){
     if(has(a,'spiral')&&stat(a,'spd')>stat(d,'spd'))dmg*=1.3;
     if(has(a,'pernas')&&o.kick)dmg*=1.15;
     if(has(d,'mascara')&&!d.fl.msc)dmg*=.85;
-    const em=emult(o.el,d);dmg*=em;if(a.ifx&&a.ifx.dmg&&a.ifx.dmg!==1)dmg*=a.ifx.dmg;if(a.ifx&&a.ifx.alien&&isAlienF(d))dmg*=a.ifx.alien;if(a.t&&a.t.huntBonus)dmg*=a.t.huntBonus;if(AR.el&&o.el&&AR.el[o.el])dmg*=AR.el[o.el];if(AR.phys&&!esp)dmg*=AR.phys;if(a.fl&&a.fl.cv==='dbl')dmg*=2;if(a.ifx&&a.ifx.supe&&d.c&&d.c.u==='TB')dmg*=a.ifx.supe;if(a.ifx&&a.ifx.vs&&a.ifx.vs[d.name])dmg*=a.ifx.vs[d.name];if(has(a,'sangueSkarlet')&&d.dots.includes('bleed'))dmg*=2;
+    const em=emult(o.el,d);dmg*=em;if(a.ifx&&a.ifx.dmg&&a.ifx.dmg!==1)dmg*=a.ifx.dmg;if(a.ifx&&a.ifx.alien&&isAlienF(d))dmg*=a.ifx.alien;if(a.t&&a.t.huntBonus)dmg*=a.t.huntBonus;if(AR.el&&o.el&&AR.el[o.el]&&!(d.ifx&&d.ifx.dry)&&!(a.ifx&&a.ifx.dry))dmg*=AR.el[o.el];if(AR.phys&&!esp)dmg*=AR.phys;if(a.fl&&a.fl.cv==='dbl')dmg*=2;if(a.ifx&&a.ifx.supe&&d.c&&d.c.u==='TB')dmg*=a.ifx.supe;if(a.ifx&&a.ifx.vs&&a.ifx.vs[d.name])dmg*=a.ifx.vs[d.name];if(has(a,'sangueSkarlet')&&d.dots.includes('bleed'))dmg*=2;
     if(a.s.strong)dmg*=1+NUM.strong;if(a.s.provoke)dmg*=1+NUM.provDmg;if(d.s.slip&&!esp)dmg*=1-NUM.slipPhys;
-    if(has(a,'ego')&&d.hp<d.maxhp*.15)dmg*=2;if(has(a,'lobo')&&a.hp<a.maxhp*.5)dmg*=1.2;if(a.s.furia&&!esp)dmg*=1.5;
+    if(has(a,'ego')&&d.hp<d.maxhp*.15)dmg*=2;if(has(a,'lobo')&&a.hp<a.maxhp*.5)dmg*=1.2;if(has(a,'ascensao')&&a.hp<a.maxhp*.5)dmg*=1.25;if(has(a,'duelista'))dmg*=1.1;if(has(a,'sangueArgus')&&d.c&&GOD_PAT.includes(d.c.pat))dmg*=1.1;if(has(a,'shunGoku')&&d.hp<d.maxhp*.2)dmg*=2;if(a.s.furia&&!esp)dmg*=1.5;
     if(has(a,'mundoSonhos')&&d.s.skip==='sleep')dmg*=1.3;if(has(d,'resistV')&&!esp)dmg*=.8;if(o.dblWeak&&d.s.weak)dmg*=2;
     if(has(a,'cacador')&&d.c.forca>=94)dmg*=1.2;if(has(a,'fanatismo'))dmg*=d.k.race==='Humano'?.8:1.2;
     const dAlien=isAlienF(d);if(dAlien&&has(a,'cacadaElite'))dmg*=1.3;if(dAlien&&has(a,'sobrevivente'))dmg*=1.2;
@@ -887,7 +973,7 @@ function* fightG(cA,cB,opt){
     if(has(a,'buscaAmuleto')&&has(d,'amuleto'))dmg*=1.2;if(has(a,'mente')&&d.c.n==='M. Bison')dmg*=1.2;
     if(has(a,'castigo')){const k0=d.t&&d.t.karma!=null?d.t.karma:5,kd=Math.max(-10,Math.min(10,k0>=5?(k0-5)*1.2:(k0-5)*.6));dmg*=1-.025*kd;}
     if(a.fl.enc&&a.fl.encBy===d&&!(has(d,'vaidoso')&&d.hp<d.maxhp*.5))dmg*=.8;
-    let crit=R()<NUM.critBase+stat(a,'luck')*NUM.critLuck,combo=false;
+    let crit=R()<NUM.critBase+stat(a,'luck')*NUM.critLuck+(has(a,'visorTatico')?.05:0),combo=false;
     if(!esp&&o.sub==='cont'&&(d.s.skip==='freeze'||d.s.frio)){crit=true;combo=true;d.s.frio=false;}
     if(crit){dmg*=2;if(d.s.fort)d.s.fort=false;if(a.s.strong)a.s.strong=0;}
     dmg=em===0?0:Math.round(dmg);
@@ -896,7 +982,13 @@ function* fightG(cA,cB,opt){
     if(dmg>0&&esp&&has(a,'psychoPower')&&d.en>0){const x=Math.min(10,d.en);d.en-=x;a.en=Math.min(a.maxen,a.en+x);L(`Psycho Power rouba ${x} de Energia de ${d.name}.`,'skill');}
     if(dmg>0&&!esp&&has(a,'chamaShoryu')&&d.hp>0&&R()<.25)status(d,'burn');
     if(dmg>0&&has(a,'caminho')&&(a.fl.cam||0)<3){a.fl.cam=(a.fl.cam||0)+1;a.perm.atk++;L(`Caminho do Guerreiro: ${a.name} fica +1 de Ataque nesta luta.`,'skill');}
+    if(dmg>0&&o.cat==='fis'&&(has(d,'corpoChamas')||has(d,'corpoChamasF'))&&a.hp>0&&d.hp>0){const q=has(d,'corpoChamasF')?12:8;L(`Corpo em Chamas! ${a.name} se queima e leva ${q}.`,'skill');hurt(a,q);}
     if(dmg>0&&o.cat==='fis'&&has(d,'acido')&&!has(a,'cacadaElite')&&!has(a,'sobrevivente')&&a.hp>0&&d.hp>0){L(`Sangue Ácido! ${a.name} leva 10.`,'skill');hurt(a,10);}
+    if(dmg>0&&crit&&a.ifx&&a.ifx.crit)for(const [q] of a.ifx.crit){
+      if(q==='stun'&&d.hp>0){L(`A Rede prende ${d.name}!`,'skill');status(d,'stun');}
+      else if(q==='slow'&&d.hp>0){L(`O Mangual acerta em cheio: ${d.name} fica Lento.`,'skill');status(d,'slow');}
+      else if(q==='selfConfuse'&&a.hp>0){L(`A mágica do Chapéu do Presto sai errada: ${a.name} fica Confuso!`,'status');status(a,'confuse');}
+      else if(q==='steal'){if(d.t&&(d.t.coins||0)>=10){d.t.coins-=10;a.steal=(a.steal||0)+10;L(`O Chicote arranca 10 moedas de ${d.name}!`,'skill');}else if(d.hp>0){L(`O Chicote não acha moedas: ${d.name} fica Enfraquecido.`,'skill');status(d,'weak');}}}
     if(dmg>0&&a.ifx&&a.ifx.all)for(const [q,pp] of a.ifx.all)if(d.hp>0&&R()<pp)status(d,q==='rnd'?LAMINA_ST[Math.floor(R()*LAMINA_ST.length)]:q);
     if(dmg>0&&a.fl&&a.fl.arc&&d.hp>0){const q=a.fl.arc;a.fl.arc=null;L(`A Armadura Arcana devolve ${STN[q]||q} contra ${d.name}!`,'skill');status(d,q);}if(dmg>0&&has(a,'sangueSkarlet')&&a.hp>0){const h=heal(a,Math.max(1,Math.round(dmg*.15)));if(h)L(`${a.name} suga ${h} de Vida.`,'buff');}if(dmg>0&&a.ifx&&a.ifx.steal&&a.hp>0){const h=heal(a,Math.max(1,Math.round(dmg*a.ifx.steal)));if(h)L(`O Cajado da Floresta Viva suga ${h} de Vida de ${d.name}.`,'buff');}
     return {dmg,ok:dmg>0,crit};}
@@ -921,7 +1013,7 @@ function* fightG(cA,cB,opt){
     for(let i=0;i<hits&&o.hp>0&&f.hp>0;i++){const r=hit(f,o,{cat:p.cat,sub:p.sub,el:p.el,m:p.m,ign:p.ign,low2:p.low2,kick:p.kick,unb:p.unb,isAb:true,dblWeak:p.dblWeak});
       if(!r.ok)continue;oks++;
       if(p.stunSlow&&stat(o,'spd')<stat(f,'spd'))status(o,'stun');
-      if(p.chain&&R()<p.chain)status(o,'stun');
+      if(p.chain&&R()<p.chain)status(o,'stun');if(p.st2&&o.hp>0&&R()<p.st2[1])status(o,p.st2[0]);
       if(p.st&&o.hp>0&&R()<p.st[1]*(p.cat==='grab'&&has(f,'mestreAgarrao')?1.5:1)+(AR.st||0)){let q=p.st[0];if(q==='rnd')q=RND_ST[Math.floor(R()*RND_ST.length)];if(q==='rndAll')q=RND_ALL[Math.floor(R()*RND_ALL.length)];
         if(q==='enc'){if(!has(o,'semEmocao')&&!has(o,'imuneEncanto'))charm(o,f);}else status(o,q);}
       if(p.stunLow&&o.hp>0&&o.hp<o.maxhp*.5)status(o,'stun');
@@ -953,7 +1045,7 @@ function* fightG(cA,cB,opt){
   // itens na luta: no máximo 2 por luta; usar gasta o turno
   const BADC=f=>{const b=[];if(f.dots.includes('bleed')||(f.dots.includes('acid')&&!f.permAcid))b.push('bandagem');if(f.dots.includes('burn'))b.push('pomada');if(f.s.curse||f.s.confuse)b.push('agua');
     if(f.s.para||f.s.skip==='sleep'||f.s.skip==='stun')b.push('energetico');if(f.s.slow||f.s.frio||f.s.skip==='freeze')b.push('aquecedor');return b;};
-  function useItem(f,id){const it=ITEMS[id],k=f.inv.indexOf(id);if(!it||k<0)return;f.inv.splice(k,1);f.pot++;f.used.push(id);let x='';
+  function useItem(f,id){const it=ITEMS[id],k=f.inv.indexOf(id);if(!it||k<0)return;f.inv.splice(k,1);f.pot++;f.used.push(id);if(f.t&&f.t.mimico&&f.hp>1){f.bit=true;L(`${f.name} abre o Baú Mímico... e ele morde! −10 de Vida.`,'status');hurt(f,Math.min(10,f.hp-1));}let x='';
     if(it.cv){if(R()<.5){f.fl.cv='dbl';L(`${f.name} injeta o Composto V: o dano DOBRA até o fim da luta!`,'buff');}else{const lose=Math.floor(f.hp/2);f.hp=Math.max(1,f.hp-lose);f.fl.cv='half';L(`${f.name} injeta o Composto V e o corpo rejeita: perde ${lose} de Vida!`,'miss');}return;}
     if(it.thr){const o=f.o;let ch=(has(o,'voar')?.5:has(o,'levitar')?.3:.15)+.03*(stat(o,'spd')-stat(f,'spd'));ch=Math.max(.05,Math.min(.75,ch));
       L(`${f.name} arremessa ${it.n} em ${o.name}!`,'skill');if(R()<ch){L(`${o.name} esquiva do frasco (${Math.round(ch*100)}% de chance).`,'miss');return;}status(o,it.thr);return;}
@@ -1030,7 +1122,7 @@ function* fightG(cA,cB,opt){
     if(f.ifx&&f.ifx.self){L(`As correntes das Lâminas do Caos queimam ${f.name}: perde ${f.ifx.self} de Vida.`,'status');hurt(f,f.ifx.self);if(f.hp<=0)return;}
     if(f.permAcid&&!f.dots.includes('acid')){f.dots.push('acid');if(f.dots.length>2)f.dots.shift();}
     for(const d of f.dots){const x=Math.round((d==='burn'?NUM.burn:d==='acid'?NUM.acid:NUM.bleed)*(AR.dot||1));L(`${f.name} ${d==='burn'?'queima':d==='acid'?'é corroído':'sangra'} e perde ${x} de Vida.`,'status');hurt(f,x);if(f.hp<=0)return;}
-    if(AR.rain&&f.dots.includes('burn')){f.dots=f.dots.filter(d=>d!=='burn');L(`A chuva apaga o fogo: ${f.name} não está mais Queimado.`,'');}
+    if(AR.rain&&!(f.ifx&&f.ifx.dry)&&f.dots.includes('burn')){f.dots=f.dots.filter(d=>d!=='burn');L(`A chuva apaga o fogo: ${f.name} não está mais Queimado.`,'');}
     f.en=Math.min(f.maxen,f.en+NUM.enRegen+(has(f,'reator')?10:0));
     if(f.s.garg){f.s.garg--;L(`As gárgulas atacam ${f.name}: 15 de dano.`,'status');hurt(f,15);if(f.hp<=0)return;}
     f.fl.tc=(f.fl.tc||0)+1;if(has(f,'cabecaFeit')&&f.fl.tc%3===0&&f.hp<f.maxhp){const h=heal(f,20);L(`A cabeça feiticeira de ${f.name} cura ${h} de Vida.`,'skill');}
@@ -1040,6 +1132,7 @@ function* fightG(cA,cB,opt){
     if(has(f,'covarde')&&f!==CTL&&f.hp<f.maxhp*.25&&f.hp/f.maxhp<o.hp/o.maxhp&&R()<.35){f.fled=true;L(`${f.name} vê que vai perder e FOGE da luta! Sai vivo, mas perde.`,'ko');return;}
     if(f.s.provoke)f.s.provoke--;
     f.prep=null;
+    if(f.t&&f.t.brain&&!f.s.skip&&R()<f.t.brain){L(`${f.name} hesita: a lavagem cerebral briga com a própria vontade. Perde o turno.`,'status');return;}
     if(f.s.skip&&f.pot<2&&((f.s.skip==='sleep'&&f.s.sleepT>1)||f.s.skip==='freeze')){const id=(f.s.skip==='freeze'?['aquecedor','panaceia']:['energetico','panaceia']).find(x=>f.inv.includes(x));if(id){useItem(f,id);return;}}
     if(f.s.skip){const w=f.s.skip;if(has(o,'mundoSonhos')&&o.hp>0){const h=heal(o,20);if(h)L(`${o.name} se alimenta do sono: +${h} de Vida.`,'skill');}
       if(w==='sleep'&&f.s.sleepT>1){f.s.sleepT--;L(`${f.name} está dormindo e perde o turno.`,'status');return;}
@@ -1054,6 +1147,7 @@ function* fightG(cA,cB,opt){
     if(ch.t==='i'){useItem(f,ch.id);return;}if(ch.t==='a')useAb(f,o,ch.id);else normal(f,o);
     if(f.s.strong)f.s.strong--;if(f.s.furia)f.s.furia--;if(f.s.silence)f.s.silence--;}
   let round=0;L(`${A.name} contra ${B.name}. Que comece a luta!`,'round');if(AR.n){L(`Arena: ${AR.n}. ${AR.x}`,'');if(AR.acid)for(const f of [A,B])if(!isAlienF(f)){f.permAcid=true;if(!f.dots.includes('acid'))f.dots.push('acid');L(`${f.name} respira o ácido da colmeia: fica Corroído a luta inteira.`,'status');}}
+  for(const f of [A,B]){const fo=f===A?B:A;if(has(f,'presencaYu')&&R()<.3){L(`O olhar de ${f.name} assusta ${fo.name}.`,'skill');status(fo,'weak');}if(has(f,'risadaIrritante')&&R()<.3){L(`A risada de ${f.name} irrita ${fo.name}.`,'skill');status(fo,'provoke');}}
   for(const f of [A,B]){if(f.t.omega&&!f.form)transform(f,FORMS.omegaRugal,'full');if(f.t.kahn&&!f.form&&FORMS[f.t.kahn]){transform(f,FORMS[f.t.kahn],'full');L(`Com o elmo na cabeça, ${f.c.n} luta como ${FORMS[f.t.kahn].n.toUpperCase()}!`,'skill');}if(f.t.trueDevil&&!f.form){transform(f,FORMS.trueDevilKaz,'full');L(`Com os pontos do demônio completos, ${f.c.n} entra como TRUE DEVIL KAZUYA!`,'skill');}}
   {const j=[A,B].find(f=>f.c.n==='Jin Kazama'&&!f.form),k=[A,B].find(f=>f.c.n==='Kazuya Mishima');
    if(j&&k){if(k.form===FORMS.trueDevilKaz){j.fl.gene=1;transform(j,FORMS.angelJin,'full');L('Diante do True Devil Kazuya, o Jin não cede ao demônio: a luz de Jun Kazama desperta o ANGEL JIN!','skill');}
@@ -1069,12 +1163,13 @@ function* fightG(cA,cB,opt){
   else if(A.hp<=0&&B.hp<=0){w=A.hp>=B.hp?A:B;l=w.o;w.hp=1;how=' no duplo nocaute, ficando de pé por um fio';}
   else{w=(A.hp/A.maxhp>=B.hp/B.maxhp)?A:B;l=w.o;how=' por pontos';}
   L(`${w.name} vence${how}!`,'ko');
-  return {w:w.c,l:l.c,frames,round,whp:Math.max(1,Math.round(w.hp)),evilBy:evilBy?evilBy.c:null,desp:[A,B].filter(f=>f.fl.desp).map(f=>f.c),wForm:w.form?w.form.key:null,forms:[...(A.seen||[]),...(B.seen||[])],fled:!!(A.fled||B.fled),sleepL:l.s.skip==='sleep',usedA:A.used,usedB:B.used,cvA:A.fl.cv||null,cvB:B.fl.cv||null,absSF:!!(A.fl.absSF||B.fl.absSF)};
+  return {w:w.c,l:l.c,frames,round,whp:Math.max(1,Math.round(w.hp)),evilBy:evilBy?evilBy.c:null,desp:[A,B].filter(f=>f.fl.desp).map(f=>f.c),wForm:w.form?w.form.key:null,forms:[...(A.seen||[]),...(B.seen||[])],fled:!!(A.fled||B.fled),sleepL:l.s.skip==='sleep',usedA:A.used,usedB:B.used,cvA:A.fl.cv||null,cvB:B.fl.cv||null,absSF:!!(A.fl.absSF||B.fl.absSF),stealA:A.steal||0,stealB:B.steal||0,bite:!!(A.bit||B.bit)};
 }
 
 // ---------- ITENS, SORTE e traços da economia (v1.5) ----------
 const ITEMS={
  bolsa:{n:'Bolsa',k:'bag',slots:3,p:0,img:'bolsa',x:'A bolsa de todo campeão: 3 espaços.'},
+ mimico:{n:'Baú Mímico',k:'bag',slots:10,p:0,img:'bau-mimico',noShop:true,x:'Achado na Masmorra. Troca a sua bolsa por 10 espaços... mas o baú está vivo: toda vez que você o abre para usar um item na luta, ele morde e você perde 10 de Vida.'},
  mochila:{n:'Mochila',k:'bag',slots:5,p:80,img:'mochila',x:'Troca a bolsa por uma de 5 espaços.'},
  bau:{n:'Baú de Guerra',k:'bag',slots:8,p:180,img:'bau-de-guerra',x:'Troca a bolsa por uma de 8 espaços.'},
  vida:{n:'Poção de Vida',k:'pot',p:30,hp:60,img:'pocao-de-vida',x:'Recupera 60 de Vida.'},
@@ -1139,6 +1234,10 @@ Object.assign(ARENAS,{
   ponteCorrentes:{n:'Ponte das Correntes',img:'ponte-das-correntes',x:'Sem efeito.'},
   bastiao:{n:'Bastião da Cinza',img:'bastiao-da-cinza',x:'Sem efeito. O Martelo da Ira está guardado aqui: só acha quem tem Sorte 4 ou mais.',hidden:'martelo'},
   tronoLua:{n:'Trono da Lua Partida',img:'trono-da-lua-partida',x:'A arena do confronto final com o Onaga. Só existe na Torre do Dragão.',onaga:true}});
+ARENAS.masmorra={n:'Masmorra',img:'masmorra',x:'Uma masmorra cheia de tesouros. Quem vence aqui pode achar um equipamento dos heróis (Arco do Hank, Escudo do Eric, Bastão da Diana, Capa da Sheila, Chapéu do Presto, Porrete do Bobby) ou o Baú Mímico. Quanto mais Sorte, mais chance.',pool:['hArco','hEscudo','hBastao','hCapa','hChapeu','hPorrete','mimico']};
+ARENAS.cemdrag={n:'Cemitério dos Dragões',img:'cemiterio-dos-dragoes',x:'O cemitério dos dragões. Quem vence aqui pode achar uma Relíquia do Cemitério: Espada, Tridente, Rede, Chicote, Cetro ou Mangual. Quanto mais Sorte, mais chance.',pool:['rEspada','rTridente','rRede','rChicote','rCetro','rMangual']};
+ARENAS.covil={n:'Covil do Kusaregedo',img:'covil-do-kusaregedo',x:'A casa do Kusaregedo. Se ele vence aqui, DEVORA o rival: o Devorar dá +10 de Vida máxima (o dobro). Nas outras lutas não tem efeito, só o medo: quem perde aqui tem +10% de chance de fugir no fim da luta.',kgHome:true};
+ARENAS.piramide={n:'Pirâmide de Argus',img:'piramide-de-argus',x:'O topo da pirâmide que surgiu no Armagedom. Só existe no Armagedom: é onde se luta contra o chefão e a final da 2ª parte. Sem efeito.',arma:true};
 const DRAGAO_AR=['patioSolar','cripta','forja','ponteCorrentes','bastiao'];
 const ARENA_IDS=Object.keys(ARENAS);
 // ---------- ITENS DE PERSONAGEM (v1.6): o dono começa com o item; quem vence o dono pode pegar ----------
@@ -1153,6 +1252,19 @@ Object.assign(ITEMS,{
  martelo:{karma:-3,img:'martelo-da-ira',n:'Martelo da Ira',k:'arm',p:150,st:{atk:2,spd:-2},wg:'kahn',arena:'bastiao',x:'+2 Ataque, −2 Velocidade (é pesado). Escondido no Bastião da Cinza: só acha quem tem Sorte 4 ou mais. Não se junta com o Machado do General Shao nem com a Espada de Obsidiana.'},
  machado:{img:'machado-do-general-shao',n:'Machado do General Shao',k:'sig',own:'General Shao',only:'General Shao',p:150,st:{atk:3},wg:'kahn',fx:{all:[['bleed',.15]],vs:{'Kotal Kahn':1.10}},x:'+3 Ataque, 15% de chance de deixar o rival Sangrando e +10% de dano contra o Kotal Kahn. Só o General Shao compra; quem o derrota pode pegar e vender. Não se junta com o Martelo nem com a Espada.'},
  espada:{img:'espada-de-obsidiana',n:'Espada de Obsidiana',k:'sig',own:'General Kotal',only:'General Kotal',p:150,st:{atk:2,sat:2},wg:'kahn',fx:{all:[['burn',.15]],vs:{'Shao Kahn':1.10}},x:'+2 Ataque e +2 Atq. Esp., 15% de chance de deixar o rival Queimado e +10% de dano contra o Shao Kahn. Só o General Kotal compra; quem o derrota pode pegar e vender. Não se junta com o Martelo nem com o Machado.'},
+ rEspada:{img:'espada-do-cemiterio',n:'Espada do Cemitério',k:'arm',p:120,fx:{all:[['bleed',.05]]},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: cada golpe tem 5% de chance de deixar o adversário Sangrando.'},
+ rTridente:{img:'tridente-do-cemiterio',n:'Tridente do Cemitério',k:'arm',p:120,st:{def:3},fx:{dry:true},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: +3 Defesa e nunca fica Ensopado (a chuva das arenas não pega).'},
+ rRede:{img:'rede-do-cemiterio',n:'Rede do Cemitério',k:'arm',p:120,fx:{crit:[['stun']]},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: todo golpe crítico prende o adversário na rede (Atordoado: perde o turno).'},
+ rChicote:{img:'chicote-do-cemiterio',n:'Chicote do Cemitério',k:'arm',p:120,fx:{crit:[['steal']]},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: todo golpe crítico arranca 10 moedas do adversário; se ele não tiver moedas, fica Enfraquecido.'},
+ rCetro:{img:'cetro-do-cemiterio',n:'Cetro do Cemitério',k:'arm',p:120,st:{mag:3},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: +3 Poder Mágico.'},
+ rMangual:{img:'mangual-do-cemiterio',n:'Mangual do Cemitério',k:'arm',p:120,fx:{crit:[['slow']]},arena:'cemdrag',x:'Relíquia do Cemitério dos Dragões: todo golpe crítico deixa o adversário Lento.'},
+ hArco:{img:'arco-do-hank',n:'Arco de Energia do Hank',k:'arm',p:120,st:{sat:3},arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: +3 Ataque Especial (flechas de energia).'},
+ hEscudo:{img:'escudo-do-eric',n:'Escudo do Eric',k:'arm',p:120,st:{def:4},wg:'escudo',arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: +4 Defesa. Escudos não combinam: só dá para ter um.'},
+ hBastao:{img:'bastao-da-diana',n:'Bastão da Diana',k:'arm',p:120,st:{spd:3,def:-2},arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: +3 Velocidade, −2 Defesa.'},
+ hCapa:{img:'capa-da-sheila',n:'Capa da Invisibilidade da Sheila',k:'arm',p:120,fx:{dodge:.10,flee:.15},arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: 10% de chance de esquivar de golpes e +15% de chance de fugir no fim da luta.'},
+ hChapeu:{img:'chapeu-do-presto',n:'Chapéu Mágico do Presto',k:'arm',p:120,st:{mag:3},fx:{crit:[['selfConfuse']]},arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: +3 Poder Mágico, mas a mágica sai errada: todo golpe crítico que você acerta te deixa Confuso.'},
+ hPorrete:{img:'porrete-do-bobby',n:'Porrete do Bobby',k:'arm',p:120,fx:{all:[['stun',.15]]},arena:'masmorra',x:'Equipamento de herói, achado na Masmorra: cada golpe tem 15% de chance de deixar o adversário Atordoado.'},
+ osso:{img:'osso-do-kusaregedo',n:'Osso do Kusaregedo',k:'arm',p:150,st:{atk:2},fx:{all:[['curse',.15]]},x:'O osso arrancado do corpo do Kusaregedo: +2 Ataque e 15% de chance de deixar o adversário Amaldiçoado (qualquer campeão que lutar contra quem carrega). Só existe um: é de quem MATA o Kusaregedo (no nocaute ou na fuga, não sai).'},
  chapeu:{img:'chapeu-de-kung-lao',n:'Chapéu de Kung Lao',k:'sig',own:'Kung Lao',p:150,fx:{all:[['bleed',.15]],ownAll:[['bleed',.05]],notOwnImm:'bleed'},x:'Com o Kung Lao: 20% de chance de deixar o rival Sangrando. Com outro campeão: 15% de chance de Sangrando e não fica Sangrando. Quem derrota o Kung Lao pode pegar.'},
  armArcana:{img:'armadura-arcana',n:'Armadura Arcana',k:'sig',own:'Cole Young',p:150,koSafe:true,fx:{arcana:true},x:'Quando quem veste recebe um estado ruim, o próximo golpe dele devolve o mesmo estado ao rival (uma vez por estado). Só quem MATA o Cole Young pega a armadura: no nocaute, ele sempre foge com ela.'},
  dente:{img:'dente-tarkatano',n:'Dente Tarkatano',k:'arm',p:120,fx:{immBleed:true},x:'Quem carrega nunca fica Sangrando. Cada Tarkatano tem o seu: vencer a Mileena ou o Baraka dá o dente dele (matando, sempre; nocauteando, 50% de chance). Se nenhum dos dois estiver no torneio, o dente não existe.'},
@@ -1169,7 +1281,8 @@ const SIG_OF={};for(const id in ITEMS)if(ITEMS[id].k==='sig')SIG_OF[ITEMS[id].ow
 // item de personagem de um campeão neste torneio (o Quan Chi só entra com o amuleto quando o Modo Amuleto está desligado)
 const sigOf=(T,n)=>n==='Quan Chi'&&T.amuletoMode?null:(SIG_OF[n]||null);
 // efeitos especiais dos itens de uma bolsa (somam)
-function sigFx(bag,ownerName){const fx={norm:[],dmg:1,dodge:0,enc:false,self:0,kill:0};for(const id of bag||[]){const it=ITEMS[id];if(!it||!it.fx)continue;const e=it.fx;
+function sigFx(bag,ownerName){const fx=sigFx0(bag,ownerName);for(const id of bag||[]){const e=ITEMS[id]&&ITEMS[id].fx;if(!e)continue;if(e.crit)fx.crit=[...(fx.crit||[]),...e.crit];if(e.dry)fx.dry=true;if(e.flee)fx.flee=(fx.flee||0)+e.flee;}return fx;}
+function sigFx0(bag,ownerName){const fx={norm:[],dmg:1,dodge:0,enc:false,self:0,kill:0};for(const id of bag||[]){const it=ITEMS[id];if(!it||!it.fx)continue;const e=it.fx;
   if(e.norm)fx.norm.push(...e.norm);if(e.dmg)fx.dmg*=e.dmg;if(e.dodge)fx.dodge+=e.dodge;if(e.enc)fx.enc=true;if(e.kill)fx.kill+=e.kill;if(e.alien)fx.alien=(fx.alien||1)*e.alien;if(e.supe)fx.supe=(fx.supe||1)*e.supe;if(e.ownAll&&ownerName===it.own)fx.all=[...(fx.all||[]),...e.ownAll];if(e.notOwnImm&&ownerName&&ownerName!==it.own)fx.immBleed=true;if(e.immBleed)fx.immBleed=true;if(e.arcana)fx.arcana=true;if(e.vs){fx.vs=fx.vs||{};for(const k in e.vs)fx.vs[k]=(fx.vs[k]||1)*e.vs[k];}if(e.all)fx.all=[...(fx.all||[]),...e.all];if(e.steal)fx.steal=(fx.steal||0)+e.steal;if(e.self&&ownerName!==it.own.split(' ')[0]&&ownerName!==it.own)fx.self+=e.self;}return fx;}
 
 // o item de personagem fica preso ao dono: ele nunca joga fora nem troca o próprio item
@@ -1181,17 +1294,18 @@ function sigKarma(T,i,id){const it=ITEMS[id];if(!it||!it.karma||!CARDS[i]||it.ow
 // ===================== TORNEIO (regras) =====================
 // Formatos: 'copa' (sorteio de grupos de 4 a cada fase, passam 2), 'mata' (chave fixa), 'rei' (Rei do Morro).
 // Quem perde sai do torneio: morto (para sempre) ou nocauteado (vivo). Modo Alien: liga/desliga.
-const FMT={copa:'Copa do Mundo',mata:'Mata-mata',torre:'Rei da Torre'};
-const SIZES={copa:[32],mata:[8,16,32],torre:[10]};
+const FMT={copa:'Copa do Mundo',mata:'Mata-mata',torre:'Rei da Torre',arma:'Armagedom'};
+const SIZES={copa:[32],mata:[8,16,32],torre:[10],arma:[32]};
 const LIMIT={copa:[32,32],mata:[8,32],torre:[1,1]};
 const REI_CURA=50,EXTRA_CURA=.4; // luta não oficial: quem vence recupera 40% da Vida máxima
 // papel de cada campeão e chance de matar no fim da luta
-const ROLE={'Riptor':'v','Eyedol':'v','Ghostface':'v','Asuka Kazama':'h','Helena Douglas':'h','Lau Chan':'a','Dhalsim':'h','Vega':'v','Balrog':'v','Mileena':'v','Baraka':'v','Jade':'h','Scorpion':'a','Sub-Zero':'h','Kitana':'h','Sonya Blade':'h','Shang Tsung':'v','Shao Kahn':'v','General Shao':'v','General Kotal':'a','Liu Kang':'h','Kung Lao':'h','Skarlet':'v','Reiko':'v','Cole Young':'h','Ryu':'h','Ken Masters':'h','Chun-Li':'h','Cammy White':'h','Sagat':'a','M. Bison':'v',
+const ROLE={'Riptor':'v','Eyedol':'v','Ghostface':'v','Asuka Kazama':'h','Helena Douglas':'h','Lau Chan':'a','Dhalsim':'h','Vega':'v','Balrog':'v','Mileena':'v','Baraka':'v','Jade':'h','Scorpion':'a','Sub-Zero':'h','Kitana':'h','Sonya Blade':'h','Shang Tsung':'v','Shao Kahn':'v','General Shao':'v','General Kotal':'a','Blaze':'a','Akuma':'v','Kusaregedo':'v','Yu':'a','Daegon':'v','Liu Kang':'h','Kung Lao':'h','Skarlet':'v','Reiko':'v','Cole Young':'h','Ryu':'h','Ken Masters':'h','Chun-Li':'h','Cammy White':'h','Sagat':'a','M. Bison':'v',
  'Jin Kazama':'h','Kazuya Mishima':'v','Heihachi Mishima':'v','King':'h','Terry Bogard':'h','Mai Shiranui':'h','Rugal Bernstein':'v','Orochi':'v','Kasumi':'h','Tina Armstrong':'h',
  'Sophitia Alexandra':'h','Cassandra Alexandra':'h','Ivy Valentine':'a','Taki':'h','Voldo':'v','Faust':'a','I-No':'v','Orchid':'h','Sabrewulf':'a','Spinal':'v','Fulgore':'v','Gargos':'v',
  'Kratos':'a','Freddy Krueger':'v','Soldier Boy':'v','Stormfront':'v','Starlight':'h','Erron Black':'a','Sol Badguy':'a','Bayman':'a','Predador':'a','Alien (Xenomorfo)':'v','Omni-Man':'v','Homelander':'v','Violent Ken':'v','Quan Chi':'v'};
 const ROLE_N={h:'Herói',a:'Anti-herói',v:'Vilão'},KILL={h:.10,a:.35,v:.60};
 const ALWAYS_KILL={'Shao Kahn':'O imperador nunca poupa ninguém'};
+ALWAYS_KILL['Kusaregedo']='O yokai sempre devora quem vence';
 const akOf=(T,w)=>ALWAYS_KILL[w.n]||(T&&T.kahn&&typeof w.i==='number'&&T.kahn[w.i]==='shaoKahn'?ALWAYS_KILL['Shao Kahn']:null);
 CARDS.forEach(c=>c.role=ROLE[c.n]||'h');
 // Krampus (Natal): carta liberada (sub-chefe, semideus) e a versão titã do Natal Sombrio
@@ -1202,7 +1316,7 @@ const isKramp=c=>!!(c&&c.krampus);
 const NATAL_PLAY=['Sub-Zero','Scorpion','Freddy Krueger','Sabrewulf','Spinal','Kasumi'];
 const NATAL_FIELD=[...NATAL_PLAY,'Ryu','Ken Masters','Chun-Li','Taki','Sophitia Alexandra','Voldo','Ivy Valentine','King'];
 let NATAL_BLESS={'Sub-Zero':.21,'Freddy Krueger':.24,'Sabrewulf':.15,'Scorpion':.25,'Spinal':.21,'Kasumi':.47};
-const isDivine=c=>!!c.tit||GOD_PAT.includes(c.pat);
+const TITA_COMUM=['Blaze'];const isDivine=c=>!!c.tit||(GOD_PAT.includes(c.pat)&&!TITA_COMUM.includes(c.n));
 function poolIds(diff){return [...Array(NB).keys()].filter(i=>diff==='divina'||!isDivine(CARDS[i]));}
 // Rei da Torre
 const TORRE_SUB=['Shang Tsung','Sagat','Jin Kazama','Quan Chi','Kratos','Vega','Balrog'],TORRE_TOP=['M. Bison','Gargos','Orochi','Eyedol'];
@@ -1220,7 +1334,7 @@ const VKEN={...FORMS.vken,i:'vken',role:'v'},KBEE={...FORMS.killerBee,i:'kbee',r
 const CAMMY=CARDS.find(c=>c.n==='Cammy White'),QUAN=CARDS.find(c=>c.n==='Quan Chi'),KRATOS=CARDS.find(c=>c.n==='Kratos');
 const CAPT={vken:{card:VKEN,from:'Ken',reward:'vken'},kbee:{card:KBEE,from:'Cammy',reward:'kbee'}};
 // modos que o Uno liga antes do torneio: formatos permitidos e mínimo de campeões
-const MODES={alien:{n:'Modo Alien',fmts:['mata'],min:16},amuleto:{n:'Modo Amuleto de Shinnok',fmts:['mata'],min:8},cacador:{n:'Modo Caçador de Recompensas',fmts:['mata','copa'],min:8},tempv:{n:'Modo Temp V',fmts:['mata'],min:8}};
+const MODES={alien:{n:'Modo Alien',fmts:['mata','arma'],min:16},amuleto:{n:'Modo Amuleto de Shinnok',fmts:['mata','arma'],min:8},cacador:{n:'Modo Caçador de Recompensas',fmts:['mata','copa','arma'],min:8},tempv:{n:'Modo Temp V',fmts:['mata','arma'],min:8}};
 const modeOk=(k,fmt,n)=>MODES[k].fmts.includes(fmt)&&n>=MODES[k].min;
 const GOD_PAT=['Deus','Semideus','Titã'];
 // rivalidades: 'morte' = um sempre mata o outro; 'paz' = nunca se matam
@@ -1238,7 +1352,18 @@ RIVAL['Homelander|Soldier Boy']={k:'paz',x:'O Homelander nunca mata o pai'};RIVA
 RIVAL['Cammy White|M. Bison']={k:'morte',x:'A criação que se voltou contra a Shadaloo'};RIVAL['M. Bison|Cammy White']={k:'paz',x:'O Bison quer a Cammy de volta como boneca: ele nunca a mata'};
 RIVAL['Jade|Mileena']=RIVAL['Mileena|Jade']={k:'chance',p:.5,x:'Jade jurou proteger Kitana da irmã-clone'};
 RIVAL['Quan Chi|Scorpion']=RIVAL['Scorpion|Quan Chi']={k:'chance',p:.8,x:'O Quan Chi matou a família do Scorpion'};
-const rival=(a,b)=>RIVAL[a+'|'+b]||null;
+for(const d of ['Enero','Février','März','Aprile','Satsuki','Juni']){RIVAL[d+'|Cammy White']=RIVAL['Cammy White|'+d]={k:'paz',x:'A Cammy também foi uma Doll'};RIVAL['M. Bison|'+d]={k:'paz',x:'O Bison quer a Doll de volta'};RIVAL[d+'|M. Bison']={k:'chance',p:.5,x:'A Doll quer se vingar de quem a escravizou'};for(const e of ['Enero','Février','März','Aprile','Satsuki','Juni'])if(e!==d)RIVAL[d+'|'+e]={k:'paz',x:'Irmãs de armas da Shadaloo'};}
+RIVAL['Daegon|Taven']=RIVAL['Taven|Daegon']={k:'morte',x:'Irmãos que viraram inimigos'};
+RIVAL['Akuma|Blaze, Forma Final']=RIVAL['Blaze, Forma Final|Akuma']={k:'morte',x:'Só um sai vivo do topo da Pirâmide'};
+Object.assign(RIVAL,{
+  'Akuma|Ryu':{k:'paz',x:'O Akuma quer o Ryu vivo, para ele despertar o Satsui no Hado'},
+  'Ryu|Akuma':{k:'chance',p:.3,x:'O Ryu luta para não ceder ao ódio'},
+  'Akuma|M. Bison':{k:'morte',x:'No Street Fighter Alpha, o Akuma mata o Bison'},
+  'M. Bison|Akuma':{k:'chance',p:.5,x:'O Bison quer se vingar do Akuma'},
+  'Akuma|Kazuya Mishima':{k:'morte',x:'A promessa à Kazumi: matar o filho dela'},'Kazuya Mishima|Akuma':{k:'morte',x:'A promessa à Kazumi: matar o filho dela'},
+  'Akuma|Heihachi Mishima':{k:'morte',x:'A promessa à Kazumi: matar o marido dela'},'Heihachi Mishima|Akuma':{k:'morte',x:'A promessa à Kazumi: matar o marido dela'}});
+var DOLLS_ON=false;const DOLL_SPARE=['Enero','Février','März','Aprile','Satsuki','Juni','Killer Bee','Ryu','Violent Ken','Dhalsim'];
+const rival=(a,b)=>(DOLLS_ON&&a==='Chun-Li')?{k:'paz',x:'A Chun-Li veio prender, não matar'}:(RIVAL[a+'|'+b]||null);
 const NO_HERDA=['lealMileena','gene','despertar','caminho','colecionador','irmas','corpoOmega','colmeia','psychoKen','sobrevivente','bonecaShadaloo','buscaAmuleto','amuleto','matadorDeuses'];
 const PRED=CARDS.find(c=>c.n==='Predador'),ALIEN=CARDS.find(c=>c.n==='Alien (Xenomorfo)');
 const REWARD={evil:{title:'derrotou o Evil Ryu',opts:['intencao','eco']},vken:{title:'derrotou o Violent Ken',opts:['mente','chamaShoryu']},kbee:{title:'derrotou a Killer Bee',opts:['mente','tatica']}};
@@ -1250,7 +1375,7 @@ const isAlien=i=>!!CARDS[i].alien,isPred=i=>!!CARDS[i].pred;
 function koName(n){return {2:'Final',4:'Semifinal',8:'Quartas de final',16:'Oitavas de final',32:'16 avos de final'}[n]||`Fase de ${n}`;}
 function bracketOrder(n){let o=[0];while(o.length<n){const m=o.length*2;o=o.flatMap(x=>[x,m-1-x]);}return o;}
 function newTourState(rand,fmt,ids,opt){const T=newTourState0(rand,fmt,ids,opt);T.k0={...T.karma};return T;}
-function newTourState0(rand,fmt,ids,opt){rand=rand||Math.random;fmt=fmt||'mata';opt=opt||{};ids=ids?[...ids]:drawIds(8,rand);
+function newTourState0(rand,fmt,ids,opt){rand=rand||Math.random;fmt=fmt||'mata';opt=opt||{};DOLLS_ON=false;akumaJoin();if(opt.arma){fmt='mata';opt={...opt,krampus:false,natal:false};}ids=ids?[...ids]:drawIds(8,rand);
   if(opt.cacador&&(fmt==='mata'||fmt==='copa')){const H=BH_NAMES.map(n=>CARDS.findIndex(c=>c.n===n));for(let k=0;k<ids.length;k++)if(H.includes(ids[k])&&ids[k]!==opt.player){const pool=poolIds(opt.diff||'normal').filter(x=>!ids.includes(x)&&!H.includes(x));if(pool.length)ids[k]=pool[Math.floor(rand()*pool.length)];}}
   CARDS.length=NB;
   const keep=new Set();const force=i=>{keep.add(i);if(!ids.includes(i)){const k=ids.findIndex(x=>!keep.has(x));ids[k]=i;}};
@@ -1271,8 +1396,36 @@ function newTourState0(rand,fmt,ids,opt){rand=rand||Math.random;fmt=fmt||'mata';
   if(fmt==='copa')copaStart(T,ids);
   else if(fmt==='torre')torreSetup(T,opt);
   else koFrom(T,ids);
-  T.krArena=!!opt.krArena;arenaInit(T);return T;}
-function finish(T,w){T.done=true;T.champ=w;T.msgs.push(`${CARDS[w].n} é o campeão do Torneio de Uno!`);}
+  T.krArena=!!opt.krArena;T.arma=!!opt.arma;if(T.arma){T.armaStage=1;armaTag(T);}arenaInit(T);return T;}
+// ---------- Armagedom ----------
+// 1ª parte: Mata-mata de 32 só com comuns. O campeão sobe a Pirâmide e enfrenta o Blaze, Forma Final (10%: o Akuma mata o Blaze e enfrenta o campeão).
+// 2ª parte: todos os vivos que não estão presos, o chefão (se vivo), o Akuma (se vivo), todos os chefes e sub-chefes e quem não jogou. Embaralha e é mata-mata.
+function armaTag(T){const pt=T.armaStage===1?'1ª parte':T.armaStage>=3?'2ª parte':'Pirâmide';for(const p of T.phases)if(p.pt==null)p.pt=pt;}
+function armaAdd(T,c){const i=CARDS.length;CARDS.push({...c,i,temp:true});T.ids.push(i);T.startRole[i]=c.role;T.role[i]=c.role;if(T.eco)ecoAdd(T,i);return i;}
+function armaJoin(T,i){if(!T.ids.includes(i)){T.ids.push(i);if(T.startRole[i]==null){T.startRole[i]=CARDS[i].role;T.role[i]=CARDS[i].role;if(!fixedRole(i))T.karma[i]=KARMA0[CARDS[i].role];}}if(T.eco)ecoAdd(T,i);}
+function armaBossFight(T){const w=T.arma1,B=T.blazeF;T.armaStage=2;
+  T.phases.push({kind:'ko',name:'Topo da Pirâmide',boss:true,pt:'Pirâmide',matches:[{a:w,b:B,res:null,tag:'Chefão do Armagedom'}],note:'O campeão da 1ª parte enfrenta o Blaze, Forma Final, no topo da Pirâmide de Argus. Se o Blaze sobreviver, ele entra na 2ª parte.'});
+  if(CARDS[w].n==='Blaze')T.msgs.push('O Blaze chega ao topo e encara a própria Forma Final: só um dos dois vai continuar.');}
+function armaPart2(T){T.armaStage=3;const pr=T.eco?T.eco.prison:new Set(),temps=[T.blazeF,T.akuma].filter(i=>i!=null&&i>=NB);
+  const all=[...Array(NB).keys(),...temps].filter(i=>!T.dead.has(i)&&!pr.has(i)&&!T.sacked.has(i)&&!T.left.has(i));
+  const p1=new Set(T.ids.slice(0,32));let surv=0,boss=0,fresh=0;
+  for(const i of all){if(p1.has(i))surv++;else if(i>=NB||isDivine(CARDS[i]))boss++;else fresh++;T.out.delete(i);T.ko.delete(i);armaJoin(T,i);}
+  T.arma2={n:all.length,surv,boss,fresh,blaze:T.blazeF!=null&&all.includes(T.blazeF),akuma:T.akuma!=null&&all.includes(T.akuma)};
+  T.msgs.push(`COMEÇA A 2ª PARTE DO ARMAGEDOM: ${all.length} campeões no topo da pirâmide (${surv} sobreviventes da 1ª parte, ${boss} chefes e sub-chefes, ${fresh} que não jogaram). Todos contra todos!`);
+  koFrom(T,shuffle(all,T.rand));armaTag(T);}
+function finish(T,w){if(T.arma&&T.armaStage<3){armaTag(T);armaNext(T,w);armaTag(T);return;}finish0(T,w);if(T.arma){T.msgs[T.msgs.length-1]=`${CARDS[w].n} é o campeão do ARMAGEDOM!`;
+  if(CARDS[w].n==='Daegon'){let n=0;try{n=+(localStorage.getItem(TAVEN_KEY)||0)+1;localStorage.setItem(TAVEN_KEY,String(n));}catch(e){}if(n===5){T.tavenNow=true;T.msgs.push('Taven, acorda.');}}}}
+function armaNext(T,w){
+  if(T.armaStage===1){T.arma1=w;T.blazeF=armaAdd(T,BLAZE_F);T.msgs.push(`${CARDS[w].n} vence a 1ª parte do Armagedom! A Pirâmide de Argus se ergue, e no topo espera o BLAZE, FORMA FINAL.`);
+    if(ARMA_AKUMA||T.rand()<.10){const base=CARDS.slice(0,NB).find(c=>c.akuma);T.akuma=base?base.i:armaAdd(T,AKUMA);armaJoin(T,T.akuma);T.ev.akuma=true;T.ev.akumaKill=true;const B=T.blazeF;
+      T.dead.add(B);T.out.add(B);(T.killCount[T.akuma]=(T.killCount[T.akuma]||0)+1);T.deaths.push({vi:B,il:(T.ilog||[]).length,items:[],v:CARDS[B].n,by:'Akuma',byI:T.akuma,phase:'Topo da Pirâmide',ak:null,how:'Shun Goku Satsu'});
+      T.armaStage=2;T.phases.push({kind:'ko',name:'O Demônio Chega',boss:true,pt:'Pirâmide',matches:[{a:w,b:T.akuma,res:null,tag:'O Akuma no lugar do chefão'}],note:`O AKUMA aparece no topo da pirâmide e mata o Blaze, Forma Final, com o Shun Goku Satsu. Agora ${CARDS[w].n} enfrenta o Akuma. Se o Akuma sobreviver, ele entra na 2ª parte.`});
+      T.msgs.push(`UM DEMÔNIO CHEGA! O AKUMA aparece no topo da pirâmide e mata o Blaze, Forma Final, com o SHUN GOKU SATSU! Agora ${CARDS[w].n} vai enfrentar o Akuma.`);return;}
+    armaBossFight(T);return;}
+  if(T.armaStage===2&&T.akuma!=null){T.akumaBeat=w===T.arma1;T.msgs.push(T.akumaBeat?`${CARDS[w].n} derrota o AKUMA no topo da Pirâmide de Argus!`:`O Akuma vence ${CARDS[T.arma1].n}!`);armaPart2(T);return;}
+  if(T.armaStage===2){T.armaBoss=w===T.arma1;if(T.armaBoss&&CARDS[w].n==='Blaze')T.ev.encarando=true;
+    T.msgs.push(T.armaBoss?`${CARDS[w].n} derrota o Blaze, Forma Final, no topo da Pirâmide de Argus!`:`O Blaze, Forma Final, vence ${CARDS[T.arma1].n}!`);armaPart2(T);}}
+function finish0(T,w){T.done=true;T.champ=w;T.msgs.push(`${CARDS[w].n} é o campeão do Torneio de Uno!`);}
 // Modo Alien: Aliens evitam se enfrentar e Aliens e Predadores tendem a cair juntos
 function pairUp(list,T){if(!T.alienMode)return list;const A=list.filter(isAlien),P=list.filter(i=>isPred(i)&&!isAlien(i)),O=list.filter(i=>!isAlien(i)&&!isPred(i)),out=[];
   while(A.length&&P.length&&T.rand()<.5)out.push([A.pop(),P.pop()]);while(A.length&&O.length)out.push([A.pop(),O.pop()]);
@@ -1335,6 +1488,9 @@ function kahnBecome(T,i,how){const k=KAHN[CARDS[i].n];T.kahn=T.kahn||{};T.kahn[i
   if(T.eco)T.eco.offer=T.eco.offer.filter(x=>x!==k.elmo);T.msgs.push(`${CARDS[i].n} ${how==='mercado'?'compra':'acha'} o ${ITEMS[k.elmo].n} e o coloca na cabeça: agora é ${FORMS[k.form].n.toUpperCase()} até o fim do torneio!`);}
 function denteCheck(T,w,l,kill){const E=T.eco;if(!E||!['Mileena','Baraka'].includes(l.n)||typeof w.i!=='number'||CARDS[w.i]!==w||trait(w,'selvagem')||(T.denteFrom=T.denteFrom||new Set()).has(l.n))return;
   if(['fled','prison','sack'].includes(T.lastOut))return;T.denteFrom.add(l.n);if(!kill&&T.rand()>=.5)return;T._from=null;if(ecoTake(T,w.i,['dente']))T.msgs.push(`${w.n} arranca um Dente Tarkatano de ${l.n}: quem carrega nunca fica Sangrando.`);}
+function kgCheck(T,w,l,kill){if(!kill)return;
+  if(w.n==='Kusaregedo'&&typeof w.i==='number'&&T.lastArena==='covil'){(T.kgCovil=T.kgCovil||{})[w.i]=(T.kgCovil[w.i]||0)+5;T.ev.kgCovil=true;T.msgs.push(`No covil dele, o Kusaregedo DEVORA ${l.n}: ganha +10 de Vida máxima!`);}
+  if(l.n==='Kusaregedo'&&T.eco&&typeof w.i==='number'&&CARDS[w.i]===w&&!trait(w,'selvagem')&&!ecoExists(T,'osso')){T._from=null;if(ecoTake(T,w.i,['osso']))T.msgs.push(`${w.n} arranca o Osso do Kusaregedo: +2 Ataque e 15% de chance de deixar o adversário Amaldiçoado.`);}}
 function kahnCheck(T,w,arena){if(!kahnReady(T,w))return;const k=KAHN[CARDS[w].n];if(arena===k.arena&&T.rand()<.35)kahnBecome(T,w,'arena');}
 function dragaoEnd(T){if(!T.dragao||T.dgDone||!T.done)return;T.dgDone=true;const k=KAHN[CARDS[T.climber].n];if(!k||T.champ!==T.climber)return;
   const d=dragaoLoad(),b=d[k.form]||0;d[k.form]=Math.min(2,b+1);dragaoSave(d);T.dgWins=d[k.form];if(b<2&&d[k.form]>=2)T.kahnUnlockedNow=k.form;}
@@ -1347,7 +1503,22 @@ function dragaoSetup(T,opt){const idx=n=>CARDS.findIndex(c=>c.n===n);let c=opt.p
   T.climber=c;T.floor=0;T.floors=[...low,...subs,on];T.ids=[c,...T.floors];TOWER_N=T.floors.length;
   for(const i of T.ids){if(T.startRole[i]==null){T.startRole[i]=CARDS[i].role;T.role[i]=CARDS[i].role;if(!fixedRole(i))T.karma[i]=KARMA0[CARDS[i].role];}}
   T.phases.push({kind:'torre',name:'Torre do Dragão',matches:[{a:c,b:T.floors[0],res:null,tag:floorTag(0)}]});}
-function torreSetup(T,opt){if(opt.dragao)return dragaoSetup(T,opt);TOWER_N=10;const rand=T.rand,div=T.diff==='divina',idx=n=>CARDS.findIndex(c=>c.n===n);
+function dollsNext(){const fr=dollsFreed();return DOLL_N.find(n=>!fr.includes(n))||null;}
+function dollsSetup(T,opt){const idx=n=>CARDS.findIndex(c=>c.n===n),c=opt.player!=null?opt.player:idx('Chun-Li');T.dolls=true;DOLLS_ON=true;T.dollTarget=dollsNext();
+  const add=card=>{const i=CARDS.length;CARDS.push({...card,i,temp:true});return i;};
+  const dolls=DOLLS_RAW.map(r=>add({...dollCard(r,-1),role:'v'}));const vk=add({...VKEN,role:'v'}),kb=add({...KBEE,role:'v'});T.kbee=kb;
+  const pool=[...dolls,idx('Ryu'),vk,idx('Dhalsim')];const ak=CARDS.slice(0,NB).find(x=>x.akuma);if(ak)pool.push(ak.i);
+  const low=shuffle(pool.filter(i=>i>=0&&i!==c),T.rand).slice(0,7).sort((x,y)=>CARDS[x].forca-CARDS[y].forca);
+  T.tw=null;
+  T.climber=c;T.floor=0;T.floors=[...low,idx('Vega'),idx('Balrog'),idx('Sagat'),kb,idx('M. Bison')];T.ids=[c,...T.floors];TOWER_N=T.floors.length;
+  for(const i of T.ids){if(T.startRole[i]==null){T.startRole[i]=CARDS[i].role;T.role[i]=CARDS[i].role;if(!fixedRole(i))T.karma[i]=KARMA0[CARDS[i].role];}}
+  T.phases.push({kind:'torre',name:'Base da Shadaloo',matches:[{a:c,b:T.floors[0],res:null,tag:floorTag(0)}]});
+  ecoInit(T);if(T.eco){for(const i of T.ids)T.eco.m[i]=100;T.eco.m[c]=200;T.eco.m0[c]=200;}}
+function dollsEnd(T){if(!T.dolls||T.dlDone||!T.done)return;T.dlDone=true;if(T.champ!==T.climber||!T.dollTarget)return;
+  const fr=dollsFreed();if(!fr.includes(T.dollTarget)){fr.push(T.dollTarget);try{localStorage.setItem(DOLL_KEY,JSON.stringify(fr));}catch(e){}T.dollFreedNow=T.dollTarget;}}
+function dollsMsg(T){dollsEnd(T);const n=dollsFreed().length;if(!T.dollFreedNow)return T.champ===T.climber?' O M. Bison já está preso: esta invasão não muda nada.':` Dolls libertadas: ${n}/6.`;
+  return n>=6?` No caos, a ${T.dollFreedNow.toUpperCase()} é libertada. Algemado, o M. Bison sorri: "Você conseguiu... você libertou 6. Mas isso não termina aqui." O M. BISON É PRESO! Fim da 1ª parte. As 6 Dolls agora são campeãs jogáveis.`:` O M. BISON FOGE! No caos, a ${T.dollFreedNow.toUpperCase()} é libertada e agora é uma campeã jogável. O Bison já escapou ${n} ${n>1?'vezes':'vez'}: a Chun-Li vai atrás dele de novo.`;}
+function torreSetup(T,opt){DOLLS_ON=false;if(opt.dolls)return dollsSetup(T,opt);if(opt.dragao)return dragaoSetup(T,opt);TOWER_N=10;const rand=T.rand,div=T.diff==='divina',idx=n=>CARDS.findIndex(c=>c.n===n);
   const pool=poolIds(T.diff);let c=opt.player!=null&&opt.player!=='K'?opt.player:opt.climber;
   if(opt.playerKr){c=CARDS.length;CARDS.push({...KRAMPUS,i:c,temp:true});T.kr=c;T.player=c;opt={...opt,krampus:false};}
   if(c==null){const cl=pool.filter(i=>CARDS[i].tit!=='Chefe');c=cl[Math.floor(rand()*cl.length)];}
@@ -1364,9 +1535,9 @@ function torreSetup(T,opt){if(opt.dragao)return dragaoSetup(T,opt);TOWER_N=10;co
   T.phases.push({kind:'torre',name:'Rei da Torre',matches:[{a:c,b:T.floors[0],res:null,tag:'Andar 1'}]});}
 const floorTag=k=>`Andar ${k+1}${k===TOWER_N-1?' · CHEFÃO':k>=TOWER_N-3?' · sub-chefe':''}`;
 const topName=T=>T.topForm==='trueDevil'?'True Devil Kazuya':T.topForm==='omega'?'Omega Rugal':CARDS[T.floors[T.floors.length-1]].n;
-function torreNext(T){const ph=curPhase(T),c=T.climber;
-  if(T.out.has(c)){T.done=true;T.champ=null;T.towerFail=true;T.msgs.push(`${CARDS[c].n} caiu no ${floorTag(T.floor)}. A Torre venceu.`);return;}
-  T.floor++;if(T.floor>=T.floors.length){T.done=true;T.champ=c;T.msgs.push(T.dragao?`${CARDS[c].n} derrotou o ONAGA e venceu a Torre do Dragão!`:`${CARDS[c].n} venceu os 10 andares e é o REI DA TORRE!`);return;}
+function torreNext(T){const ph=curPhase(T),c=T.climber;if(T.dolls&&T.eco)T.eco.lastPh=null;
+  if(T.out.has(c)){T.done=true;T.champ=null;T.towerFail=true;T.msgs.push(T.dolls?`A missão fracassou: ${CARDS[c].n} morreu no ${floorTag(T.floor)}. O M. Bison continua solto.`:`${CARDS[c].n} caiu no ${floorTag(T.floor)}. A Torre venceu.`);return;}
+  T.floor++;if(T.floor>=T.floors.length){T.done=true;T.champ=c;T.msgs.push(T.dolls?`${CARDS[c].n} derrota o M. BISON no topo da Base da Shadaloo!`:T.dragao?`${CARDS[c].n} derrotou o ONAGA e venceu a Torre do Dragão!`:`${CARDS[c].n} venceu os 10 andares e é o REI DA TORRE!`);return;}
   ph.matches.push({a:c,b:T.floors[T.floor],res:null,tag:floorTag(T.floor)});
   T.msgs.push(`${CARDS[c].n} sobe para o ${floorTag(T.floor)}${T.floor===T.floors.length-1?`: ${topName(T)} espera no topo!`:'.'} A Vida volta ao máximo.`);}
 function koFrom(T,seeds){const n=seeds.length,P=pow2(n);
@@ -1381,7 +1552,15 @@ function koFrom(T,seeds){const n=seeds.length,P=pow2(n);
   T.phases.push({kind:'ko',name:'Repescagem',prelim:true,direct,matches,note:`${2*extra} campeões disputam ${extra} vagas para a chave fechar em ${P}.`});if(!curMatch(T))closePhase(T);}
 function curPhase(T){return T.phases[T.phases.length-1];}
 function curMatch(T){if(T.done)return null;return curPhase(T).matches.find(m=>!m.res)||null;}
-function tourOpts(T,i){const c=CARDS[i],t={};if(c.n==='Ryu'){t.ryu=T.ryu[i]||0;t.ryuW=T.ryuW[i]||0;const k=T.karma[i]??10;t.evilBonus=k<=-5?.15:k<5?.05:0;}
+var AK_BONUS={hp:10,st:1};
+var DOLL_BONUS=0,DOLL_BRAIN=0,DOLL_ALLY=0;
+function tourOpts(T,i){const t=tourOpts2(T,i);const dB=T.dolls&&i===T.climber?DOLL_BONUS+DOLL_ALLY*dollsFreed().length:0;if(dB){const c=CARDS[i],b={...(t.bonusSt||{})};for(const k of ['atk','def','sat','sdef','mag','res'])b[k]=(b[k]||0)+Math.round(c.st[k]*dB);t.bonusSt=b;t.plusHp=(t.plusHp||0)+Math.round(c.hp*dB);}
+  if(T.dolls&&DOLL_BRAIN&&CARDS[i]&&CARDS[i].temp&&['Enero','Février','März','Aprile','Satsuki','Juni','Violent Ken','Killer Bee'].includes(CARDS[i].n))t.brain=DOLL_BRAIN;if(T.eco&&T.eco.m){t.coins=T.eco.m[i]||0;if(T.eco.mimico&&T.eco.mimico[i])t.mimico=true;}return t;}
+function tourOpts2(T,i){const t=tourOpts1(T,i);
+  if(T.arma&&T.armaStage===2&&T.akuma!=null&&i===T.akuma){const b={...(t.bonusSt||{})};for(const k of ['atk','def','sat','sdef','mag','res'])b[k]=(b[k]||0)+AK_BONUS.st;t.bonusSt=b;t.plusHp=(t.plusHp||0)+AK_BONUS.hp;}
+  if(CARDS[i]&&(CARDS[i].ab||[]).includes('devorar')){const k=Math.min(25,5*(T.killCount[i]||0)+((T.kgCovil||{})[i]||0));if(k)t.plusHp=(t.plusHp||0)+k;}
+  return t;}
+function tourOpts1(T,i){const c=CARDS[i],t={};if(c.n==='Ryu'){t.ryu=T.ryu[i]||0;t.ryuW=T.ryuW[i]||0;const k=T.karma[i]??10;t.evilBonus=k<=-5?.15:k<5?.05:0;}
   if(c.n==='Baraka'){const s=CARDS.findIndex(x=>x.n==='Mileena');if(T.ids.includes(s)&&!T.dead.has(s))t.leal=true;}
   if(c.n==='Cassandra Alexandra'){const s=CARDS.findIndex(x=>x.n==='Sophitia Alexandra');if(T.ids.includes(s)&&!T.dead.has(s))t.irmas=true;}
   if(c.n==='Rugal Bernstein'){if(T.rugal)t.extra=T.rugal;if(T.omega)t.omega=true;}
@@ -1422,7 +1601,10 @@ function curBout0(T){settleWO(T);if(ecoPhase(T))settleWO(T);twBefore(T);const m=
   return {m,A:CARDS[m.a],B:CARDS[m.b],ta,tb,note:m.hunt?`Luta não oficial: ${CARDS[m.a].n} caça a cabeça de ${CARDS[m.b].n}`:m.inv?(m.sp?'Luta não oficial: o Super Predador chega caçando':'Luta não oficial: um Alien cruza o caminho'):(carried?'Com a Vida que sobrou da luta não oficial':'')};}
 function afterUnofficial(T,w){const c=CARDS[w];T.nextHp[w]=Math.min(c.hp,Math.round((T.lastWhp||c.hp)+c.hp*EXTRA_CURA));return T.nextHp[w];}
 // morte ou nocaute no fim da luta (w e l são cartas; l.i numérico = campeão do torneio)
-function finisher0(T,w,l){const li=typeof l.i==='number'?l.i:null,out=k=>{if(li!=null){T.out.add(li);if(k){T.ko.delete(li);T.dead.add(li);}else T.ko.add(li);}};
+function finisher0(T,w,l){if(l&&l.n==='Orochi'&&!isKramp(w)&&!(T.lastArena==='prisao'&&T.eco)){T.msgs.push(`${w.n} derrota o Orochi... mas ninguém mata o Orochi: ele é a própria força da Terra.`);return finisher0b(T,w,l);}
+  return finisher0a(T,w,l);}
+function finisher0b(T,w,l){T.ev.orochi=true;T.lastOut=null;T.out.add(l.i);T.ko.add(l.i);return false;}
+function finisher0a(T,w,l){const li=typeof l.i==='number'?l.i:null,out=k=>{if(li!=null){T.out.add(li);if(k){T.ko.delete(li);T.dead.add(li);}else T.ko.add(li);}};
   if(isKramp(w)){out(false);T.lastOut='sack';if(li!=null)T.sacked.add(li);let id=null;if(!T.natal){id=stealPick(T,l);if(id)T.saco.push(id);}
     T.msgs.push(`${w.n} enfia ${l.n} no saco! ${l.n} sai do torneio vivo.${id?` O Krampus fica com ${AB[id].n}.`:''}`);return false;}
 if(T.lastArena==='prisao'&&T.eco&&li!=null){out(false);T.lastOut='prison';T.prA=true;T.eco.prison.add(li);T.msgs.push(`${l.n} perde na Prisão da Fortaleza de Uno: fica preso, e ${w.n} leva tudo o que ele tinha.`);return false;}
@@ -1430,6 +1612,7 @@ if(T.lastArena==='prisao'&&T.eco&&li!=null){out(false);T.lastOut='prison';T.prA=
     if(w.pred&&typeof w.i==='number'){T.trophy[w.i]=(T.trophy[w.i]||0)+1;T.msgs.push(`${w.n} guarda o crânio como troféu: +2 de Ataque (total +${2*T.trophy[w.i]}).`);}
     else if(typeof w.i==='number'&&!w.alien&&!(T.bonus[w.i]||[]).includes('sobrevivente')){(T.bonus[w.i]=T.bonus[w.i]||[]).push('sobrevivente');T.msgs.push(`${w.n} ganha Sobrevivente: imune ao Sangue Ácido e +20% de dano contra Aliens até o fim do torneio.`);}
     return true;}
+  if(T.dolls&&typeof w.i==='number'&&w.i===T.climber){out(false);T.msgs.push(l.n==='M. Bison'?(dollsFreed().length>=5&&T.dollTarget?`${w.n} derrota o M. Bison e algema o ditador!`:`${w.n} derrota o M. Bison... mas ele usa o Psycho Power e escapa!`):l.n==='Killer Bee'?`${w.n} derrota a Killer Bee e a prende.`:`${w.n} derrota ${l.n} e a Interpol leva preso.`);return false;}
   if(T.fmt==='torre'){out(true);T.msgs.push(`${w.n} mata ${l.n}! Na Torre, quem perde morre.`);return true;}
   if(T.lastRes&&T.lastRes.fled&&T.lastRes.l===l&&!(T.alienMode&&w.alien)&&!((rival(w.n,l.n)||{}).k in {morte:1,chance:1})){out(false);T.lastOut='fled';T.msgs.push(`${l.n} fugiu da luta e sai do torneio vivo.`);return false;}
   if(ecoFlee(T,w,l)){out(false);T.lastOut='fled';T.msgs.push(`${l.n} consegue fugir no fim da luta e sai do torneio vivo, com tudo o que tinha.`);return false;}
@@ -1471,8 +1654,8 @@ function chaveCheck(T,w,l){const E=T.eco,li=typeof l.i==='number'&&CARDS[l.i]===
 // ---------- MODO VOCÊ LUTA ----------
 const isPlayer=(T,c)=>T.player!=null&&typeof c.i==='number'&&c.i===T.player;
 // a escolha de matar ou poupar fica travada em alguns casos (o motivo vem junto)
-function playerLock(T,w,l){if(isKramp(l))return {k:'kill',x:'Quem vence o Krampus sempre o mata'};if(isKramp(w))return {k:'spare',x:'O Krampus nunca mata: leva no saco'};
-  if(T.fmt==='torre')return {k:'kill',x:'Na Torre, quem perde morre'};
+function playerLock(T,w,l){if(l&&l.n==='Orochi')return {k:'spare',x:'Ninguém mata o Orochi: ele é a força da Terra'};if(isKramp(l))return {k:'kill',x:'Quem vence o Krampus sempre o mata'};if(isKramp(w))return {k:'spare',x:'O Krampus nunca mata: leva no saco'};
+  if(T.dolls&&typeof w.i==='number'&&w.i===T.climber)return {k:'spare',x:'A Chun-Li veio prender, não matar'};if(T.fmt==='torre')return {k:'kill',x:'Na Torre, quem perde morre'};
   if(T.alienMode&&l.alien)return {k:'kill',x:'Todo Alien derrotado morre'};
   const rv=(T.alienMode&&(w.alien||l.alien))?null:rival(w.n,l.n);
   if(w.n==='Kratos'&&GOD_PAT.includes(l.pat))return {k:'kill',x:'O Matador de Deuses nunca poupa um deus'};
@@ -1506,7 +1689,7 @@ function finisher(T,w,l){const vr=roleOf(T,l),rv=rival(w.n,l.n),li0=typeof l.i==
   if(kill){T.deaths.push({vi,il:(T.ilog||[]).length,items:T.eco&&T.eco.bag[vi]?[...T.eco.bag[vi]]:[],v:l.n,by:w.n,byI:own,phase:ph,ak:T.akill||null,how:T.akill?'Morte na Arena: '+ARENAS[T.akill].stageN:host?'virou hospedeiro':l.alien?'Alien derrotado':pre?'cabeça a prêmio':rv&&rv.k!=='paz'?'rivalidade':''});if(own!=null)T.killCount[own]=(T.killCount[own]||0)+1;}
   else T.kos.push({vi,v:l.n,by:w.n,phase:ph,how:T.lastOut||'nocaute'});
   if(own!=null&&!l.alien&&T.fmt!=='torre')addKarma(T,own,karmaDelta(T,w,l,kill,vr,rv,res,pre));
-  ecoAfter(T,w,l,kill,pre,vr);denteCheck(T,w,l,kill);
+  ecoAfter(T,w,l,kill,pre,vr);denteCheck(T,w,l,kill);kgCheck(T,w,l,kill);
   return kill;}
 // um novo Alien nasce do hospedeiro e herda uma habilidade dele (um Predador vira Predalien)
 function spawnAlien(T,host){const h=CARDS[host];let c;
@@ -1573,7 +1756,9 @@ function redraw(T){const ph=curPhase(T);if(!ph||T.done)return;
   if(s.length%2){ph.direct=[...(ph.direct||[]),s[s.length-1]];T.msgs.push(`${CARDS[s[s.length-1]].n} sobra no novo sorteio e passa para a próxima fase.`);}
   ph.redrawn=true;T.msgs.push('O Uno refaz o sorteio das lutas que faltam nesta fase.');if(!curMatch(T)&&!T.done)closePhase(T);}
 // registra o resultado de UMA luta; devolve escolhas pendentes do jogador (lista)
-function applyResult(T,res){if(T.done)return [];const ph=curPhase(T),r=applyResult0(T,res);(T.hist=T.hist||[]).push({ph:ph?ph.name:'',msgs:T.msgs});return r;}
+function applyResult(T,res){if(res&&res.bite)T.ev.bite=true;const pd=applyResult0(T,res);if(T.dolls&&T.eco&&res&&res.w&&res.l&&res.w.i===T.climber&&typeof res.l.i==='number'){const E=T.eco,v=E.m[res.l.i]||0;if(v>0){E.m[res.l.i]=0;E.m[T.climber]+=v;T.msgs.push(`A Interpol confisca ${v} fichas de polícia de ${res.l.n}.`);}}if(T.dolls){const f=m=>typeof m==='string'?m.replace(/moedas/g,'fichas de polícia').replace(/ moeda\b/g,' ficha de polícia').replace(/mercado/g,'delegacia'):m;T.msgs=T.msgs.map(f);if(T.preMsgs)T.preMsgs=T.preMsgs.map(f);}return pd;}
+function applyResult0(T,res){if(T.arma&&!T.done&&T.player!=null&&res&&res.w&&res.l&&res.w.i===T.player&&(res.l.akuma||(CARDS[res.l.i]&&CARDS[res.l.i].akuma))){T.akumaBeaten=true;if(!akumaOk()){try{localStorage.setItem(AKUMA_KEY,'1');}catch(e){}T.akumaUnlockedNow=true;}}return applyResult1(T,res);}
+function applyResult1(T,res){if(T.done)return [];const ph=curPhase(T),r=applyResult0(T,res);(T.hist=T.hist||[]).push({ph:ph?ph.name:'',msgs:T.msgs});return r;}
 function applyResult0(T,res){if(T.done)return [];const b=curBout(T),m=b.m,pend=[];T.msgs=T.preMsgs||[];T.preMsgs=[];T.lastWhp=res.whp;T.lastRes=res;(res.forms||[]).forEach(k=>T.ev.forms.add(k));
   const wi=res.w.i,li=res.l.i;if(![b.A.i,b.B.i].includes(wi)||![b.A.i,b.B.i].includes(li)||wi===li)throw new Error('resultado não pertence à luta atual');
   ecoUsed(T,b,res);twUsed(T,b,res);
@@ -1674,6 +1859,17 @@ CONQ.push(['reiDragao','Rei Dragão Caído','Torre do Dragão: vença o Onaga.']
   ['solNasce','O Sol Nasce','Libere a forma Kotal Kahn: 2 vitórias na Torre do Dragão com o General Kotal.'],['iraNaMao','A Ira na Mão','Ache o Martelo da Ira no Bastião da Cinza.'],
   ['coroaComprada','Coroa Comprada','Na Divindade, o General Shao compra o Elmo de Shao Kahn e vira Shao Kahn.'],['elmoForja','Nascido na Forja','Na Divindade, o General Shao acha o Elmo de Shao Kahn na Forja do Ovo Dracônico.'],
   ['solVendido','O Sol Tem Preço','Na Divindade, o General Kotal compra o Elmo de Kotal Kahn e vira Kotal Kahn.'],['enterradoVivo','Enterrado Vivo','Morte na Arena na Cripta dos Seis Selos: alguém é enterrado vivo.'],['queimadoSol','Queimado pelo Sol','Morte na Arena no Pátio do Elmo Solar: alguém é queimado vivo pela luz do sol.'],['elmoSolar','Elmo do Sol','Na Divindade, o General Kotal acha o Elmo de Kotal Kahn no Pátio do Elmo Solar.']);
+CONQ.push(['agenteInterpol','Agente da Interpol','Vença a Operação Shadaloo pela primeira vez (o Bison foge).'],['missaoCumprida','Missão Cumprida','Prenda o M. Bison na Operação Shadaloo.'],
+  ['semApoio','Sem Apoio','Vença a Operação Shadaloo sem comprar nada na Delegacia.'],['confisco','Confisco','Termine a Operação Shadaloo com 2.000 Fichas de Polícia ou mais.'],
+  ['animadorasTopo','Animadoras no Topo','Uma Doll vence um torneio.'],['genioBoxe','Gênio do Boxe','O Yu vence um torneio.'],['barrigaCheia','Barriga Cheia','O Kusaregedo chega ao máximo de +25 de Vida.'],
+  ['piramideFogo','Pirâmide de Fogo','Vença o Armagedom jogando com o Blaze.'],['tavenAcorda','Taven, Acorda','Libere o Taven.'],['brigaIrmaos','Briga de Irmãos','O Daegon e o Taven se enfrentam, e um mata o outro.'],
+  ['promessaKazumi','Promessa à Kazumi','O Akuma mata o Kazuya ou o Heihachi.'],['cacadorTesouros','Caçador de Tesouros','Ache um equipamento dos heróis na Masmorra.'],['mordido','Mordido','O Baú Mímico morde quem carrega.'],
+  ['guardiaoReliquias','Guardião das Relíquias','Um campeão junta 3 Relíquias do Cemitério no mesmo torneio.'],['forcaTerra','Força da Terra','Derrote o Orochi, que não morre.']);
+CONQ.push(['banquete','Banquete','O Kusaregedo mata 3 campeões no mesmo torneio.'],['devorado','Devorado','O Kusaregedo vence no Covil do Kusaregedo e devora o rival.']);
+CONQ.push(['armagedom','Armagedom','Termine o Armagedom.'],['topoPiramide','Topo da Pirâmide','Armagedom: o campeão da 1ª parte derrota o Blaze, Forma Final.'],
+  ['encarando','Encarando a Si Mesmo','Armagedom: o Blaze derrota a própria Forma Final.'],['demonioChega','O Demônio Chegou','Armagedom: o Akuma aparece na pirâmide.'],
+  ['shunGoku','Shun Goku Satsu','Armagedom: o Akuma mata o Blaze, Forma Final.'],['akumaLib','Mestre do Punho','Armagedom: vença o Akuma jogando e libere o Akuma na Divindade.'],
+  ['duasVezes','Duas Vezes no Topo','Armagedom: o mesmo campeão vence a 1ª e a 2ª parte.'],['comumTopo','Do Chão ao Topo','Armagedom: um comum vence a 2ª parte, contra os chefes.']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
   ok('aliens',T.conquest==='aliens');ok('predador',e.pred);ok('quanchi',T.quanDone);ok('omega',T.omega);ok('trueDevil',Object.values(T.demon).some(v=>v>=T.demonMax));
   ok('angel',e.forms.has('angelJin'));ok('evil',e.forms.has('evilRyu'));ok('lavagem',e.captured);ok('libKen',e.lib.has('vken'));ok('libCammy',e.lib.has('kbee'));ok('libTotal',e.lib.has('vken')&&e.lib.has('kbee'));
@@ -1697,6 +1893,17 @@ function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
   ok('tremPassou',T.deaths.some(d=>d.ak==='patio'));ok('adubando',T.deaths.some(d=>d.ak==='floresta'));ok('alguemCaiu',T.deaths.some(d=>d.ak==='ponte'));ok('enterradoVivo',T.deaths.some(d=>d.ak==='cripta'));ok('queimadoSol',T.deaths.some(d=>d.ak==='patioSolar'));
   ok('tesouroOlimpo',(T.armFound||[]).includes('lamina'));{const P0=T.fmt!=='torre'&&T.eco?getPodium(T)[0]:null;ok('pagouPreco',P0!=null&&(T.eco.bag[P0]||[]).includes('lamina'));}
   ok('ovelhaNegra',Object.keys(T.karma).map(Number).some(i=>CARDS[i]&&(T.startRole[i]||CARDS[i].role)==='h'&&roleNow(T,i)!=='h'));
+  {const won=T.done&&T.champ!=null,ch=won?CARDS[T.champ]:null,E=T.eco,dv=T.dolls&&won&&T.champ===T.climber;
+   ok('agenteInterpol',dv);ok('missaoCumprida',!!(T.dolls&&T.dollFreedNow&&dollsFreed().length>=6));ok('semApoio',dv&&!!E&&Object.keys(E.st.buy).length===0);ok('confisco',dv&&!!E&&E.m[T.climber]>=2000);
+   ok('animadorasTopo',!!(ch&&ch.doll)&&!T.dolls);ok('genioBoxe',!!ch&&ch.n==='Yu');
+   ok('barrigaCheia',T.ids.some(i=>CARDS[i]&&(CARDS[i].ab||[]).includes('devorar')&&5*(T.killCount[i]||0)+((T.kgCovil||{})[i]||0)>=25));
+   ok('piramideFogo',!!(T.arma&&ch&&T.champ===T.player&&ch.n==='Blaze'));ok('tavenAcorda',!!T.tavenNow);
+   ok('brigaIrmaos',T.deaths.some(d=>(d.v==='Taven'&&d.by==='Daegon')||(d.v==='Daegon'&&d.by==='Taven')));ok('promessaKazumi',T.deaths.some(d=>d.by==='Akuma'&&(d.v==='Kazuya Mishima'||d.v==='Heihachi Mishima')));
+   ok('cacadorTesouros',(T.armFound||[]).some(id=>/^h[A-Z]/.test(id)));ok('mordido',!!T.ev.bite);
+   ok('guardiaoReliquias',!!E&&Object.values(E.bag).some(b=>b.filter(id=>/^r[A-Z]/.test(id)).length>=3));ok('forcaTerra',!!T.ev.orochi);}
+  ok('banquete',Object.keys(T.killCount).some(i=>CARDS[i]&&CARDS[i].n==='Kusaregedo'&&T.killCount[i]>=3));ok('devorado',!!T.ev.kgCovil);
+  if(T.arma){const fin=T.done&&T.champ!=null;ok('armagedom',fin);ok('topoPiramide',!!T.armaBoss);ok('encarando',!!T.ev.encarando);ok('demonioChega',!!T.ev.akuma);ok('shunGoku',!!T.ev.akumaKill);
+    ok('akumaLib',!!T.akumaUnlockedNow);ok('duasVezes',fin&&T.champ===T.arma1);ok('comumTopo',fin&&T.champ<NB&&!isDivine(CARDS[T.champ]));}
   {const kh=(T.ev&&T.ev.kahn)||[],has=(f,h)=>kh.some(x=>x.form===f&&x.how===h);
     ok('reiDragao',!!T.dragao&&T.done&&T.champ===T.climber);ok('imperadorVoltou',T.kahnUnlockedNow==='shaoKahn');ok('solNasce',T.kahnUnlockedNow==='kotalKahn');
     ok('iraNaMao',(T.armFound||[]).includes('martelo'));ok('coroaComprada',has('shaoKahn','mercado'));ok('elmoForja',has('shaoKahn','arena'));ok('solVendido',has('kotalKahn','mercado'));ok('elmoSolar',has('kotalKahn','arena'));}
@@ -1705,7 +1912,7 @@ function finishPend(T,pend){return pend.filter(p=>p.opts.length&&!(T.done&&p.kin
 function choosePending(T,p,id){if(p.kind==='rugal')T.rugal=id;else(T.bonus[p.who]=T.bonus[p.who]||[]).push(id);}
 function closePhase(T){const ph=curPhase(T),winners=ph.matches.filter(m=>!m.inv&&!m.third).flatMap(m=>m.res.hive?[m.res.w,m.res.l]:[m.res.w]),next=[...(ph.direct||[]),...winners,...T.returning].filter((i,k,a)=>!T.out.has(i)&&a.indexOf(i)===k);T.returning=[];
   if(!next.length){T.done=true;return;}
-  koFrom(T,next);
+  koFrom(T,next);if(T.arma)armaTag(T);
   // disputa de 3º lugar: os perdedores da semifinal que estão vivos
   if(ph.name==='Semifinal'&&!ph.prelim&&!T.done){const fin=curPhase(T),alive=ph.matches.filter(m=>!m.inv&&!m.res.hive).map(m=>m.res.l).filter(i=>!T.dead.has(i)&&!T.left.has(i)&&!T.sacked.has(i)&&!T.captives.some(k=>CAPT[k].card===VKEN?i===KEN.i:i===CAMMY.i));
     if(alive.length===2){fin.matches.unshift({a:alive[0],b:alive[1],res:null,third:true,tag:'Disputa de 3º lugar'});T.msgs.push(`${CARDS[alive[0]].n} e ${CARDS[alive[1]].n} estão vivos: vão disputar o 3º lugar.`);}
@@ -1714,8 +1921,8 @@ function closePhase(T){const ph=curPhase(T),winners=ph.matches.filter(m=>!m.inv&
 
 // ---------- arenas no torneio: cada luta cai numa arena sorteada (o Natal Sombrio não usa) ----------
 // o Campanário do Krampus só entra no baralho depois que o Krampus é liberado; no Natal Sombrio é a única arena
-const arenaDeck=T=>T.natal?['krampus']:T.dragao?DRAGAO_AR:ARENA_IDS.filter(id=>(!ARENAS[id].kr||T.krArena)&&(!ARENAS[id].bh||!!T.eco)&&!ARENAS[id].onaga);
-function arenaDraw(T){if(T.dragao){const m=curMatch(T);if(m&&m.b===T.onaga)return 'tronoLua';}const d=arenaDeck(T);return d[Math.floor(T.rand()*d.length)];}
+const arenaDeck=T=>T.natal?['krampus']:T.dragao?DRAGAO_AR:ARENA_IDS.filter(id=>(!ARENAS[id].kr||T.krArena)&&(!ARENAS[id].bh||!!T.eco)&&!ARENAS[id].onaga&&!ARENAS[id].arma);
+function arenaDraw(T){if(T.arma){const ph=curPhase(T),m=curMatch(T);if(ph&&m&&(ph.boss||(T.armaStage===3&&ph.name==='Final'&&!m.third)))return 'piramide';}if(T.dragao){const m=curMatch(T);if(m&&m.b===T.onaga)return 'tronoLua';}const d=arenaDeck(T);return d[Math.floor(T.rand()*d.length)];}
 function arenaInit(T){const ph=T.phases[0];if(ph)for(const m of ph.matches)if(!m.arena)m.arena=arenaDraw(T);}
 function arenaOpts(id,c,t){const A=ARENAS[id];if(!A)return t;t={...t,arena:id};
   if(A.undeadHp&&['Morto-vivo','Espectro'].includes((kitOf(c)||{}).race))t.plusHp=(t.plusHp||0)+A.undeadHp;
@@ -1747,7 +1954,7 @@ function twUsed(T,b,res){if(!T.tw)return;if(res.w&&res.w.i===T.climber&&res.l&&s
 const ECO_NUM={hunt:100,surv:15,huntBonus:50,kill:20,killHero:10};
 const trait=(c,k)=>!!c&&(ECO[k].includes(c.n)||((k==='selvagem'||k==='nunca')&&!!c.alien));
 const roleNow=(T,i)=>(T.role&&T.role[i])||karmaRole(T.karma[i]);
-function ecoInit(T){if(!(T.fmt==='mata'||T.fmt==='copa')||T.natal)return;
+function ecoInit(T){if(!(T.fmt==='mata'||T.fmt==='copa'||T.dolls)||T.natal)return;
   T.eco={bh:!!T.cacador,smoke:{stock:0,sold:0},jailer:{},gone:new Set(),m:{},bag:{},cap:{},eq:{},mult:{},bty:{},post:{},kills:{},prison:new Set(),hunters:new Set(),huntDone:new Set(),wave:false,lastPh:null,phaseN:0,bought:{},offer:[],
     st:{buy:{},use:{},spent:0,loot:0,lootItems:0,bounty:0,bountyN:0,surv:0,find:0,findN:0,hunt:0,flee:0,fleeLocked:0,prison:0,posters:0,waves:0,hunters:0,hunts:0,huntWin:0,huntLose:0,redeem:0,orfanato:0,swap:0}};
   for(const i of T.ids)ecoAdd(T,i);}
@@ -1757,6 +1964,7 @@ function ecoAdd(T,i){const E=T.eco;if(!E||i==null||E.m[i]!=null||!CARDS[i])retur
   if(T.eco.bh&&(c.tit==='Chefe'||c.role==='v')&&!c.alien&&!isKramp(c)&&!(T.eco.bhReady&&T.eco.bhReady.has(i)))ecoPoster(T,i,posterType(T,i),true);}
 // Amuleto de Shinnok: quem segura o amuleto tem 1 espaço a menos na bolsa
 const hasAmulet=(T,i)=>!!T.amuletoMode&&!T.quanDone&&T.amulet===i;
+for(const k of ['escudoSB','escudoSophitia','escudoCassandra'])if(ITEMS[k])ITEMS[k].wg='escudo';
 const ecoCap=(T,i)=>T.eco.cap[i]-(hasAmulet(T,i)?1:0);
 function ecoAmuletFit(T,i){const E=T.eco;if(!E||E.bag[i]==null)return;while(E.bag[i].length>ecoCap(T,i)){const id=[...E.bag[i]].filter(x=>!isBound(T,i,x)).sort((x,y)=>ITEMS[x].p-ITEMS[y].p)[0];ecoDrop(T,i,id);E.st.amuDrop=(E.st.amuDrop||0)+1;
   T.msgs.push(`${CARDS[i].n} precisa segurar o Amuleto de Shinnok e larga ${ITEMS[id].n} (a bolsa perde 1 espaço).`);}}
@@ -1778,7 +1986,7 @@ function ecoAlive(T){const all=[...T.ids,...CARDS.slice(NB).map(c=>c.i)].filter(
 // compra (o jogador e a IA usam a mesma função)
 function ilog(T,o){const ph=T.phases&&T.phases.length?curPhase(T):null;(T.ilog=T.ilog||[]).push({ph:ph?ph.name:'Início',...o});}
 function ecoBuy(T,i,id){const E=T.eco,it=ITEMS[id],bag=E.bag[i];if(!E.offer.includes(id))return 'O item não está no mercado nesta fase.';const pr=ecoPrice(T,id,i);
-  if(trait(CARDS[i],'selvagem'))return 'Selvagem não usa o mercado.';if(E.m[i]<pr)return 'Moedas insuficientes.';if(it.only&&CARDS[i].n!==it.only)return `Só o ${it.only} pode comprar.`;if(it.kahn){if(!kahnReady(T,i))return 'Ainda não: precisa de 6 mortes, na Divindade, com a forma liberada.';E.m[i]-=pr;E.offer=E.offer.filter(x=>x!==id);E.st.spent+=pr;(E.spentBy=E.spentBy||{})[i]=(E.spentBy[i]||0)+pr;ilog(T,{k:'buy',w:i,id,p:pr});kahnBecome(T,i,'mercado');return null;}if(it.wg&&bag.some(x=>ITEMS[x]&&ITEMS[x].wg===it.wg))return 'Só dá para carregar uma destas armas: Martelo da Ira, Machado do General Shao ou Espada de Obsidiana.';
+  if(trait(CARDS[i],'selvagem'))return 'Selvagem não usa o mercado.';if(E.m[i]<pr)return 'Moedas insuficientes.';if(it.only&&CARDS[i].n!==it.only)return `Só o ${it.only} pode comprar.`;if(it.wg&&bag.some(x=>x!==id&&ITEMS[x]&&ITEMS[x].wg===it.wg))return it.wg==='escudo'?'Escudos não combinam: você já tem um.':'Não combina com um item que você já tem.';if(it.kahn){if(!kahnReady(T,i))return 'Ainda não: precisa de 6 mortes, na Divindade, com a forma liberada.';E.m[i]-=pr;E.offer=E.offer.filter(x=>x!==id);E.st.spent+=pr;(E.spentBy=E.spentBy||{})[i]=(E.spentBy[i]||0)+pr;ilog(T,{k:'buy',w:i,id,p:pr});kahnBecome(T,i,'mercado');return null;}if(it.wg&&bag.some(x=>ITEMS[x]&&ITEMS[x].wg===it.wg))return 'Só dá para carregar uma destas armas: Martelo da Ira, Machado do General Shao ou Espada de Obsidiana.';
   if(it.k==='bag'){if(it.slots<=E.cap[i])return 'Você já tem uma bolsa igual ou maior.';E.cap[i]=it.slots;}
   else{if(bag.length>=ecoCap(T,i))return 'A bolsa está cheia.';if(['eq','esc','sig','arm'].includes(it.k)){E.offer=E.offer.filter(x=>x!==id);}if(it.k==='sig')sigKarma(T,i,id);if(id==='fumaca'){E.smoke.stock=0;E.smoke.sold++;}bag.push(id);if(it.k==='eq'&&!E.eq[i])E.eq[i]=id;}
   E.m[i]-=pr;E.mult[id]=(E.mult[id]||1)*1.05;if(ecoPrice(T,id)>100&&T.ev)T.ev.infl=true;E.bought[id]=1;E.st.buy[id]=(E.st.buy[id]||0)+1;E.st.spent+=pr;(E.spentBy=E.spentBy||{})[i]=(E.spentBy[i]||0)+pr;ilog(T,{k:'buy',w:i,id,p:pr});return null;}
@@ -1883,7 +2091,7 @@ function ecoPhase0(T,E,ph){E.lastPh=ph;E.phaseN++;E.thinkN=0;ecoShopRest(T);
   if(T.deaths.length>=4&&!ecoExists(T,'lanterna'))E.offer.push('lanterna');for(const i of alive){const k=KAHN[CARDS[i].n];if(k&&kahnReady(T,i)&&!E.offer.includes(k.elmo)){E.offer.push(k.elmo);T.msgs.push(`O ${ITEMS[k.elmo].n} aparece no mercado: só o ${CARDS[i].n} pode comprar.`);}}if(E.bh&&!ecoExists(T,'chave'))E.offer.push('chave');
   if((E.phaseN-1)%3===0)E.smoke.stock=1;if(E.smoke.stock>0)E.offer.push('fumaca');if(E.resale&&E.resale.length){for(const id of E.resale)if(!E.offer.includes(id))E.offer.push(id);E.resale=[];}
   // todos passam no mercado em ordem sorteada; quem compra antes muda o preço para quem vem depois
-  const order=shuffle(alive,T.rand),k=T.player!=null?order.indexOf(T.player):-1;
+  const order=T.dolls?[T.climber]:shuffle(alive,T.rand),k=T.player!=null?order.indexOf(T.player):-1;
   if(k<0){for(const i of order)ecoShop(T,i);}
   else{for(const i of order.slice(0,k))ecoShop(T,i);E.shopLater=order.slice(k+1);E.shopPending=true;E.shopPos=[k+1,order.length];}
   return ecoHunt(T,ph);}
@@ -1911,10 +2119,10 @@ function ecoWaveEnd(T){const E=T.eco;if(!E||!E.wave)return;E.wave=false;if(E.hun
 // fim da luta: chance de fuga (só quando nada trava o fim da luta)
 function ecoFlee(T,w,l){if(T.fmt==='torre'||T.natal||typeof l.i!=='number'||CARDS[l.i]!==l||isPlayer(T,l))return false;const res=T.lastRes||{};
   const rv=(w.alien||l.alien)?null:rival(w.n,l.n);
-  const lock=isKramp(w)||isKramp(l)||w.alien||l.alien||(rv&&(rv.k==='morte'||rv.k==='chance'))||(w.n==='Freddy Krueger'&&res.sleepL&&res.l===l)||(akOf(T,w)&&!(rv&&rv.k==='paz'))||(w.n==='Kratos'&&GOD_PAT.includes(l.pat));
+  const lock=isKramp(w)||isKramp(l)||w.alien||l.alien||(rv&&(rv.k==='morte'||rv.k==='chance'))||(w.n==='Freddy Krueger'&&res.sleepL&&res.l===l)||(akOf(T,w)&&w.n!=='Kusaregedo'&&!(rv&&rv.k==='paz'))||(w.n==='Kratos'&&GOD_PAT.includes(l.pat));
   const cov=l.ab.includes('covarde');
   if(lock||(!cov&&(l.tit==='Chefe'||l.ab.includes('arrogante')))){if(T.eco)T.eco.st.fleeLocked++;return false;}
-  let ch=.10+.04*(cardLuck(T,l)-cardLuck(T,w))+(cardSpd(T,l)>cardSpd(T,w)?.10:0)+(cov?.20:0);ch=Math.max(0,Math.min(.4,ch));
+  let ch=.10+.04*(cardLuck(T,l)-cardLuck(T,w))+(cardSpd(T,l)>cardSpd(T,w)?.10:0)+(cov?.20:0)+(w.n==='Kusaregedo'?.10:0)+(T.lastArena==='covil'&&w.n!=='Kusaregedo'?.10:0)+(typeof l.i==='number'?(sigFx(bagOf(T,l.i)).flee||0):0);ch=Math.max(0,Math.min(.4,ch));
   const ok=T.rand()<ch;if(ok&&l.n==='Homelander'&&T.ev)T.ev.covarde=true;if(ok&&T.eco)T.eco.st.flee++;if(ok)T.fleeCount=(T.fleeCount||0)+1;return ok;}
 // decisão da IA quando o perdedor tem cartaz
 function ecoPosterDecide(T,w,l){const E=T.eco;if(!E||typeof l.i!=='number')return null;const p=E.post[l.i];if(!p||trait(w,'selvagem'))return null;const r=roleOf(T,w),R=T.rand;
@@ -1974,7 +2182,15 @@ const ecoSellPrice=(T,i,id)=>Math.max(1,Math.floor(ecoPrice(T,id,i)/2));
 function ecoSell(T,i,id){const E=T.eco;if(!E||!ecoSellable(T,i,id)||!E.bag[i].includes(id))return 0;const v=ecoSellPrice(T,i,id);ecoDrop(T,i,id);E.m[i]+=v;(E.resale=E.resale||[]).push(id);
   E.st.sold=(E.st.sold||0)+1;(E.soldBy=E.soldBy||{})[i]=(E.soldBy[i]||0)+1;ilog(T,{k:'sell',from:i,id,p:v});return v;}
 const FIND_ARM={lamina:[0,0,.01,.03,.07,.12],martelo:[0,0,0,0,.06,.10]},FIND_ARM0=[0,.02,.04,.07,.10,.14],FIND_ANY=[0,.05,.10,.15,.20,.25];
-function ecoFind(T,wi){const E=T.eco;if(!E||trait(CARDS[wi],'selvagem'))return;const A=T.lastArena,AA=ARENAS[A]||{},lk=ecoLuck(T,wi),R=T.rand,nm=CARDS[wi].n;
+var POOL_CH=[.06,.10,.14,.18,.22,.26];
+function ecoFind(T,wi){const E=T.eco,AA=ARENAS[T.lastArena]||{};
+  if(E&&AA.pool&&!trait(CARDS[wi],'selvagem')&&T.rand()<POOL_CH[Math.min(5,ecoLuck(T,wi))]){
+    const free=AA.pool.filter(id=>id==='mimico'?!T.mimicoTaken&&E.cap[wi]<10:!ecoExists(T,id)&&!(ITEMS[id].wg&&E.bag[wi].some(x=>ITEMS[x]&&ITEMS[x].wg===ITEMS[id].wg)));
+    if(free.length){const id=free[Math.floor(T.rand()*free.length)],nm=CARDS[wi].n;
+      if(id==='mimico'){T.mimicoTaken=true;E.cap[wi]=10;(E.mimico=E.mimico||{})[wi]=true;(T.armFound=T.armFound||[]).push(id);T.msgs.push(`${nm} abre um baú na ${AA.n}... e o baú abre a boca! É o BAÚ MÍMICO: agora a bolsa tem 10 espaços, mas ele morde (−10 de Vida) toda vez que for aberto na luta.`);return;}
+      T._from=null;if(ecoTake(T,wi,[id])){E.st.armFound=(E.st.armFound||0)+1;(T.armFound=T.armFound||[]).push(id);T.msgs.push(`TESOURO! ${nm} encontra ${ITEMS[id].n} na ${AA.n}!`);return;}}}
+  return ecoFind0(T,wi);}
+function ecoFind0(T,wi){const E=T.eco;if(!E||trait(CARDS[wi],'selvagem'))return;const A=T.lastArena,AA=ARENAS[A]||{},lk=ecoLuck(T,wi),R=T.rand,nm=CARDS[wi].n;
   if(AA.hidden2&&!ecoExists(T,AA.hidden2.id)&&R()<AA.hidden2.ch){T._from=null;if(ecoTake(T,wi,[AA.hidden2.id])){E.st.armFound=(E.st.armFound||0)+1;(T.armFound=T.armFound||[]).push(AA.hidden2.id);T.msgs.push(`TESOURO RARO! ${nm} encontra ${ITEMS[AA.hidden2.id].n} escondido na ${AA.n}!`);return;}}
   if(AA.hidden&&!ecoExists(T,AA.hidden)&&R()<(FIND_ARM[AA.hidden]||FIND_ARM0)[lk]){T._from=null;if(ecoTake(T,wi,[AA.hidden])){E.st.armFound=(E.st.armFound||0)+1;(T.armFound=T.armFound||[]).push(AA.hidden);
       T.msgs.push(`TESOURO! ${nm} encontra ${ITEMS[AA.hidden].n} escondida no ${AA.n}!`);return;}}
@@ -1990,7 +2206,9 @@ function ecoFind0(T,wi){const E=T.eco;if(!E||E.bag[wi].length>=ecoCap(T,wi)||tra
 function ecoGroup(T,wi,li){const E=T.eco;if(!E)return;ecoAdd(T,wi);ecoAdd(T,li);if(trait(CARDS[wi],'selvagem'))return;
   const coins=trait(CARDS[wi],'ganancioso')||trait(CARDS[wi],'saqueador')?E.m[li]:Math.floor(E.m[li]/2);E.m[li]-=coins;E.st.loot+=coins;if(coins){E.m[wi]+=coins;T.msgs.push(`${CARDS[wi].n} pega ${coins} moedas de ${CARDS[li].n}.`);}if(T.lastArena==='lanternas'){E.m[wi]+=ARENAS.lanternas.coins;E.st.lantern=(E.st.lantern||0)+ARENAS.lanternas.coins;T.msgs.push(`Mercado das Lanternas: ${CARDS[wi].n} ganha +${ARENAS.lanternas.coins} moedas pela vitória.`);}ecoFind(T,wi);}
 // tira da bolsa o que foi usado na luta
-function ecoUsed(T,b,res){T.lastArena=b.arena||(b.m&&b.m.arena)||null;if(T.lastArena)(T.arenaN=T.arenaN||{})[T.lastArena]=(T.arenaN[T.lastArena]||0)+1;bhEscape(T);const ev=T.ev||{};if(T.lastArena==='colmeia'&&res.w&&res.l){if(res.w.alien)ev.donoCasa=true;else if(res.l.alien)ev.respAcido=true;}if(res.fled&&res.l&&res.l.n==='Homelander')ev.covarde=true;
+function ecoUsed(T,b,res){ecoUsed0(T,b,res);const E=T.eco;if(!E)return;
+  for(const [card,other,v0] of [[b.A,b.B,res.stealA],[b.B,b.A,res.stealB]]){if(!v0||typeof card.i!=='number'||typeof other.i!=='number')continue;const v=Math.min(v0,E.m[other.i]||0);if(!v)continue;E.m[other.i]-=v;E.m[card.i]=(E.m[card.i]||0)+v;T.msgs.push(`${card.n} arrancou ${v} moedas de ${other.n} com o Chicote do Cemitério.`);}}
+function ecoUsed0(T,b,res){T.lastArena=b.arena||(b.m&&b.m.arena)||null;if(T.lastArena)(T.arenaN=T.arenaN||{})[T.lastArena]=(T.arenaN[T.lastArena]||0)+1;bhEscape(T);const ev=T.ev||{};if(T.lastArena==='colmeia'&&res.w&&res.l){if(res.w.alien)ev.donoCasa=true;else if(res.l.alien)ev.respAcido=true;}if(res.fled&&res.l&&res.l.n==='Homelander')ev.covarde=true;
   if(res.w&&res.l&&res.w.n==='Starlight'&&res.l.n==='Homelander')ev.luzResta=true;if(res.absSF)ev.curto=true;
   for(const [card,cv] of [[b.A,res.cvA],[b.B,res.cvB]]){if(!cv)continue;if(typeof card.i==='number')(T.cvUsers=T.cvUsers||[]).push(card.i);if(res.w===card){if(cv==='half')ev.colateral=true;else ev.dose=true;}if(cv==='half')T.cvHalfN=(T.cvHalfN||0)+1;}const E=T.eco;if(!E)return;for(const [card,used] of [[b.A,res.usedA],[b.B,res.usedB]]){if(!used||!used.length||typeof card.i!=='number'||!E.bag[card.i])continue;
   for(const id of used){ecoDrop(T,card.i,id);if(id==='compostoV'){E.gone=E.gone||new Set();E.gone.add(id);}E.st.use[id]=(E.st.use[id]||0)+1;}}}
@@ -2104,12 +2322,13 @@ let T=null,busy=false;const picked=new Set();
 const FMT_INFO={
   copa:'Copa do Mundo: 32 campeões em 8 grupos de 4 (por potes de Força). Nos grupos, todos lutam contra todos, ninguém morre e a Vida volta cheia a cada luta: vitória vale 1 ponto e os 2 melhores passam (empate se resolve com nova luta entre os empatados). Depois, mata-mata de 16 com todas as regras, disputa de 3º lugar e final.',
   mata:'Mata-mata: 8, 16 ou 32 campeões, chave sorteada no começo. Perdeu, saiu (nocaute ou morte). Disputa de 3º lugar. É o único formato com os modos do Uno.',
+  arma:'Armagedom: duas partes. 1ª parte: Mata-mata de 32 (no Normal, só comuns; na Divindade, sorteados de todo o elenco). O campeão sobe a Pirâmide de Argus e enfrenta o chefão BLAZE, FORMA FINAL; às vezes o AKUMA aparece, mata o Blaze na hora e o campeão enfrenta o Akuma no lugar dele. 2ª parte: voltam todos os vivos que não estão presos (os nocauteados também), o chefão se sobreviveu, todos os chefes e sub-chefes e quem não jogou. Embaralha, e é mata-mata até sobrar um. Moedas e itens continuam.',
   torre:'Rei da Torre: um campeão sobe 10 andares. Andares 1 a 7: comuns (na Divindade, também sub-chefes). Andares 8 e 9: sub-chefes. Andar 10: um chefe (na Divindade, pode vir até o True Devil Kazuya ou o Omega Rugal). A Vida volta cheia a cada andar. Quem perde, morre. Sem carma e sem pontos do demônio.'};
 const krOk=()=>{try{return localStorage.getItem(KR_KEY)==='1';}catch(e){return false;}};
 const tourPool=()=>{const p=poolIds(DIFF);return DIFF==='divina'&&krOk()?[...p,'K']:p;};
 const pname=x=>x==='K'?'Krampus':CARDS[x].n;
 function fillSizes(){const f=$('#tFmt').value,keep=$('#tSize').value,np=tourPool().length;
-  const esc=f==='mata'||(f==='copa'&&np>32);
+  const esc=f==='mata'||(f==='copa'&&np>32);if(f==='arma'){$('#tSize').innerHTML=`<option value="32">32 ${DIFF==='divina'?'sorteados de todo o elenco':'comuns sorteados'}</option>`;$('#tSize').disabled=true;updModes();$('#fmtInfo').textContent=FMT_INFO.arma+' As regras completas estão na aba Regras.';$('#diffInfo').textContent=DIFF==='divina'?`Divindade: ${poolIds('divina').length} campeões no sorteio da 1ª parte, chefes e deuses incluídos, e você joga com qualquer um. Na 2ª parte entram todos os que sobraram.`:`${poolIds('normal').length} comuns no sorteio da 1ª parte. Na 2ª parte entram também os chefes e sub-chefes.`;renderPicker();return;}
   $('#tSize').innerHTML=f==='torre'?'<option value="10">10 andares</option>':SIZES[f].map(n=>`<option value="${n}">${n} sorteados</option>`).join('')+(esc?`<option value="esc">Escolher campeões</option>`:'');
   if([...$('#tSize').options].some(o=>o.value===keep))$('#tSize').value=keep;
   $('#tSize').disabled=f==='torre';$('#modesBar').hidden=f==='torre';
@@ -2135,7 +2354,7 @@ function setBtns(){const off=!T||T.done||busy;['#btnNext','#btnPhase','#btnAll']
   const nb=$('#nextBelow'),show=!off&&!$('#tArena').classList.contains('off')&&!$('#choice').classList.contains('on');const was=!nb.hidden;nb.hidden=!show;
   if(show){$('#nextB').textContent=T.mode==='voce'?'Próxima luta':'Jogar próxima luta';if(!was)setTimeout(()=>nb.scrollIntoView({block:'nearest',behavior:'smooth'}),60);}}
 $('#nextB').onclick=()=>{$('#nextBelow').hidden=true;(T&&T.mode==='voce'?$('#vlNext'):$('#btnNext')).click();};
-function newTour(){const f=$('#tFmt').value,sz=$('#tSize').value;let ids;const opt={diff:DIFF,alien:$('#tAlien').checked&&!$('#tAlien').disabled&&f==='mata',amuleto:$('#tAmuleto').checked&&!$('#tAmuleto').disabled&&f==='mata',cacador:$('#tCacador').checked&&!$('#tCacador').disabled&&(f==='mata'||f==='copa'),tempv:$('#tTempv').checked&&!$('#tTempv').disabled&&f==='mata'};
+function newTour(){if($('#tFmt').value==='arma')return newArma();const f=$('#tFmt').value,sz=$('#tSize').value;let ids;const opt={diff:DIFF,alien:$('#tAlien').checked&&!$('#tAlien').disabled&&f==='mata',amuleto:$('#tAmuleto').checked&&!$('#tAmuleto').disabled&&f==='mata',cacador:$('#tCacador').checked&&!$('#tCacador').disabled&&(f==='mata'||f==='copa'),tempv:$('#tTempv').checked&&!$('#tTempv').disabled&&f==='mata'};
   if(f==='torre'){ids=[];if(DIFF==='divina'&&krOk())opt.krampus=true;}
   else{if(sz==='esc'){if(!sizeOk(f,picked.size)){$('#criarInfo').textContent=`${FMT[f]} precisa de ${f==='copa'?'32':'8, 16 ou 32'} campeões. Você escolheu ${picked.size}.`;return;}ids=[...picked];}
     else ids=shuffle(tourPool(),Math.random).slice(0,+sz);
@@ -2150,7 +2369,7 @@ function openTour(info){busy=false;$('#mOver').classList.remove('on');$('#meanwh
 const nm=(x,res)=>x==null?'<span class="note">a definir</span>':`<span class="${res?(res.w===x?'w':(T.dead.has(x)?'dead':'lost')):(T.dead.has(x)?'dead':(T.ko.has(x)?'lost':''))}">${CARDS[x].n}${res&&res.l===x&&!res.grp?(T.left.has(x)?' (foi embora)':T.dead.has(x)?' ✝':' (nocaute)'):''}</span>`;
 function matchHtml(m,cur,orig){return `<div class="match${(orig||m)===cur?' now':''}">${m.tag?`<span class="note mt">${m.tag}</span>`:''}${nm(m.a,m.res)} <span class="note">vs</span> ${nm(m.b,m.res)}${m.arena&&ARENAS[m.arena]?` <span class="note atag">· ${ARENAS[m.arena].n}</span>`:''}${m.res&&m.res.wo?' <span class="note">(W.O.)</span>':''}${m.res&&!m.res.wo?` <span class="note">(${m.res.via?`venceu o ${m.res.via} no lugar do Bison, `:''}${m.res.round} rodadas, sobrou ${m.res.whp} de Vida)</span>`:''}</div>`;}
 function renderBracket(){$('#bhBoard').innerHTML=T?bhBoardHTML():'';if(!T){$('#bracket').innerHTML='';$('#tnow').innerHTML='';return;}const cur=curMatch(T),bt=curBout(T);let h='';
-  for(const ph of [...T.phases].reverse()){h+=`<h3 class="phase">${ph.name}</h3>`+(ph.note?`<p class="note">${ph.note}</p>`:'')+(ph.direct&&ph.direct.length?`<p class="note">Já classificados: ${ph.direct.map(i=>CARDS[i].n).join(', ')}.</p>`:'');
+  for(const ph of [...T.phases].reverse()){h+=`<h3 class="phase">${ph.pt?ph.pt+' · ':''}${ph.name}</h3>`+(ph.note?`<p class="note">${ph.note}</p>`:'')+(ph.direct&&ph.direct.length?`<p class="note">Já classificados: ${ph.direct.map(i=>CARDS[i].n).join(', ')}.</p>`:'');
     const red=ph.matches.filter(m=>m.re);if(red.length&&ph.kind==='grupos')h+=`<div class="groups"><div class="bround"><h4>Novo sorteio</h4>${red.map(m=>matchHtml({...m,tag:null},cur,m)).join('')}</div></div>`;
     const inv=ph.matches.filter(m=>m.inv);if(inv.length&&ph.kind==='grupos')h+=`<div class="groups"><div class="bround"><h4>Invasão Alien</h4>${inv.map(m=>matchHtml({...m,tag:null},cur,m)).join('')}</div></div>`;
     if(ph.kind==='grupos'&&ph.pts)h+=`<div class="groups">${ph.groups.map((g,gi)=>{const o=grpOrder(ph,gi),done=!ph.matches.some(m=>m.g===gi&&!m.res);return `<div class="bround"><h4>Grupo ${GL[gi]}</h4><table class="stand"><tr><th>#</th><th>Campeão</th><th>Pts</th></tr>${o.map((i,k)=>`<tr class="${done&&k<2&&!T.gout.has(i)?'q':''}"><td>${k+1}</td><td>${CARDS[i].n}</td><td>${ph.pts[i]||0}${(ph.tbr[gi]||[]).some(r=>r.mem.includes(i))?' <span class="note">(desempate)</span>':''}</td></tr>`).join('')}</table>${ph.matches.filter(m=>m.g===gi).map(m=>matchHtml({...m,tag:m.tb!=null?'desempate':null},cur,m)).join('')}</div>`;}).join('')}</div>`;
@@ -2171,12 +2390,12 @@ function renderBracket(){$('#bhBoard').innerHTML=T?bhBoardHTML():'';if(!T){$('#b
   const lists=dead.length||ko.length||T.left.size?`<details class="huntbox"${window.outOpen?' open':''} ontoggle="window.outOpen=this.open"><summary>Fora do torneio: 💀 ${dead.length} morto${dead.length===1?'':'s'} · 🤕 ${ko.length} nocauteado${ko.length===1?'':'s'}${T.left.size?` · 🚪 ${T.left.size} foi embora`:''}</summary>${dead.length?`<div class="note">💀 ${dead.join(', ')}</div>`:''}${ko.length?`<div class="note">🤕 ${ko.join(', ')}</div>`:''}${T.left.size?`<div class="note">🚪 ${[...T.left].map(i=>CARDS[i].n).join(', ')}</div>`:''}</details>`:'';
   const conq={aliens:'Conquista dos Aliens',predador:'Conquista do Predador',quanchi:'Conquista do Quan Chi'}[T.conquest];const conqH=conq?`<span class="conq">${conq}</span>`:'';
   $('#tnow').innerHTML=(T.done?`<b class="champ">${T.conquest==='aliens'?'Os Aliens tomaram o torneio':T.towerFail?`A Torre venceu: ${CARDS[T.climber].n} caiu no ${floorTag(T.floor)}`:T.fmt==='torre'?'Rei da Torre: '+CARDS[T.champ].n:'Campeão: '+CARDS[T.champ].n}</b>${conqH}`
-    :`<b>${curPhase(T).name}</b>${bt?` · próxima luta: ${bt.A.n} vs ${bt.B.n}${cur.tag?` <span class="note">(${cur.tag})</span>`:''}${bt.note?` <span class="note">· ${bt.note}</span>`:''}`:''}`)+(extra?`<div>${extra}</div>`:'')+lists;}
+    :`<b>${curPhase(T).pt?curPhase(T).pt+' · ':''}${curPhase(T).name}</b>${bt?` · próxima luta: ${bt.A.n} vs ${bt.B.n}${cur.tag?` <span class="note">(${cur.tag})</span>`:''}${bt.note?` <span class="note">· ${bt.note}</span>`:''}`:''}`)+(extra?`<div>${extra}</div>`:'')+lists;}
 // ---------- fim do torneio: conquistas salvas e relatório ----------
 const CONQ_KEY='convergencia_conquistas';
 function loadConq(){try{return JSON.parse(localStorage.getItem(CONQ_KEY)||'{}');}catch(e){return {};}}
 function saveConq(o){try{localStorage.setItem(CONQ_KEY,JSON.stringify(o));}catch(e){}}
-function onTourEnd(T){if(T.endDone)return;T.endDone=true;natalEnd(T);dragaoEnd(T);const got=evalConquests(T),saved=loadConq(),now=new Date().toLocaleDateString('pt-BR');
+function onTourEnd(T){if(T.endDone)return;T.endDone=true;natalEnd(T);dragaoEnd(T);dollsEnd(T);const got=evalConquests(T),saved=loadConq(),now=new Date().toLocaleDateString('pt-BR');
   T.conqGot=got;T.conqNew=got.filter(id=>!saved[id]);for(const id of T.conqNew)saved[id]={date:now,fmt:FMT[T.fmt]};saveConq(saved);renderConq();}
 const roleTag=(i)=>{const k=T.karma[i];if(k==null)return `<span class="note">${ROLE_N[CARDS[i].role]||''} (fixo)</span>`;const r=roleNow(T,i),s=T.startRole[i];
   return `<span class="kr kr-${r}">${ROLE_N[r]} (${k>0?'+':''}${k})</span>${s&&s!==r?` <span class="note">começou ${ROLE_N[s]}</span>`:''}`;};
@@ -2224,7 +2443,9 @@ let mkDone=null,mkMsg='';
 function mkOpen(done){const E=T.eco,i=T.player;E.shopPending=false;if(trait(CARDS[i],'selvagem')){done();return;}mkDone=done;mkMsg='';mkRender();$('#mMarket').classList.add('on');}
 $('#mkDone').onclick=()=>{$('#mMarket').classList.remove('on');const d=mkDone;mkDone=null;vlStatus();if(d)d();};
 function mkNext(){const i=T.player,ph=curPhase(T);if(!ph)return null;const m=ph.matches.find(m=>!m.res&&!m.inv&&(m.a===i||m.b===i));return m?(m.a===i?m.b:m.a):null;}
-function mkRender(){const E=T.eco,i=T.player,bag=E.bag[i],ph=curPhase(T),op=mkNext();
+function mkRender(){mkRender0();const D=!!(T&&T.dolls);$('#mMarket h2').textContent=D?'Delegacia da Interpol':'Mercado da Convergência';$('#mkDone').textContent=D?'Sair da delegacia':'Sair do mercado';
+  if(D)for(const el of [$('#mkSub'),$('#mkBody')])el.innerHTML=el.innerHTML.replace(/moedas insuficientes/g,'fichas insuficientes').replace(/ moedas/g,' fichas de polícia').replace(/ · você é o 1º de 1 na fila do mercado/g,'');}
+function mkRender0(){const E=T.eco,i=T.player,bag=E.bag[i],ph=curPhase(T),op=mkNext();
   const owner={};for(const k in E.bag)for(const id of E.bag[k])if(ITEMS[id].k==='eq'&&!T.out.has(+k))owner[id]=+k;
   const arrow=id=>{const m=E.mult[id]||1;return m>1.001?'<span class="up" title="muito procurado: mais caro">▲</span>':m<.999?'<span class="dn" title="pouco procurado: mais barato">▼</span>':'';};
   const slot=k=>{const id=bag[k];if(id==null)return `<div class="mkslot vazio">vazio</div>`;const it=ITEMS[id],on=it.k==='eq'||it.k==='sig'||it.k==='arm';
@@ -2251,7 +2472,7 @@ function vlActions(y,go){const f=y.f,E=T.eco,p=T.player;
   const its=y.opts.map((o,i)=>[o,i]).filter(([o])=>o.t==='i'),moves=y.opts.map((o,i)=>[o,i]).filter(([o])=>o.t!=='i');
   const eqs=bagOf(T,p).filter(id=>ITEMS[id].k==='eq'||ITEMS[id].k==='sig'||ITEMS[id].k==='arm'),nPot=f.inv.length;
   const main=()=>{$('#actions').innerHTML=`<div class="who">Sua vez: ${f.name} (${Math.max(0,Math.round(f.hp))} de Vida, ${f.en} de Energia)</div>`+moves.map(([o,i])=>btn(o,i)).join('')+
-      ((E||T.tw)?`<button class="act bagbtn" data-bag="1"><img class="aimg" src="img/itens/${E&&E.cap[p]>=8?'bau-de-guerra':E&&E.cap[p]>=5?'mochila':'bolsa'}.png" alt="">Abrir bolsa<small>${nPot?`${nPot} ite${nPot>1?'ns':'m'} · ${2-f.pot} de 2 usos nesta luta`:'sem itens para usar'}</small></button>`:'')+
+      ((E||T.tw)?`<button class="act bagbtn" data-bag="1"><img class="aimg" src="img/itens/${E&&E.mimico&&E.mimico[p]?'bau-mimico':E&&E.cap[p]>=8?'bau-de-guerra':E&&E.cap[p]>=5?'mochila':'bolsa'}.png" alt="">Abrir bolsa<small>${nPot?`${nPot} ite${nPot>1?'ns':'m'} · ${2-f.pot} de 2 usos nesta luta`:'sem itens para usar'}</small></button>`:'')+
       `<button class="act" data-ai="1">Deixar o jogo escolher<small>a melhor jogada da IA</small></button>`;};
   const bag=()=>{$('#actions').innerHTML=`<div class="who">Sua bolsa · usar um item gasta a vez · ${f.pot} de 2 usados nesta luta</div>`+
       (its.length?its.map(([o,i])=>btn(o,i)).join(''):'<span class="note">Nenhuma poção na bolsa.</span>')+
@@ -2367,11 +2588,16 @@ function histList(T,cats,empty){const L=histMsgs(T,cats);if(!L.length)return `<p
   for(const [ph,m] of L){if(ph!==last){h+=`<div class="rph">${ph}</div>`;last=ph;}h+=feedLine(m);}return `<div class="feed long">${h}</div>`;}
 const role0=(T,i)=>T.startRole[i]||CARDS[i].role;
 function karma0(T,i){return T.k0&&T.k0[i]!=null?T.k0[i]:KARMA0[role0(T,i)]??0;}
+function armaReport(T){const n=i=>i==null?'—':CARDS[i].n,a2=T.arma2||{},hasAk=T.akuma!=null;if(T.conquest==='aliens'&&!T.arma2)return `<div class="note" style="margin:.6em 0"><b>Armagedom</b><br>Os Aliens tomaram a 1ª parte: o Armagedom acabou antes da Pirâmide de Argus.</div>`;
+  const boss=hasAk?`O <b>Akuma</b> apareceu e matou o Blaze, Forma Final, com o Shun Goku Satsu. Depois, ${T.akumaBeat?`<b>${n(T.arma1)}</b> derrotou o Akuma${T.dead.has(T.akuma)?' e o matou':''}`:`o Akuma venceu ${n(T.arma1)}${T.dead.has(T.arma1)?' e o matou':''}`}.`
+    :`${T.armaBoss?`<b>${n(T.arma1)}</b> derrotou o Blaze, Forma Final${T.dead.has(T.blazeF)?' e o matou':''}.`:`O Blaze, Forma Final, venceu ${n(T.arma1)}${T.dead.has(T.arma1)?' e o matou':''}.`}`;
+  return `<div class="note" style="margin:.6em 0;line-height:1.6"><b>Armagedom</b><br>1ª parte (só comuns): campeão <b>${n(T.arma1)}</b>.<br>Topo da Pirâmide: ${boss}<br>2ª parte: ${a2.n||0} campeões (${a2.surv||0} sobreviventes, ${a2.boss||0} chefes e sub-chefes, ${a2.fresh||0} que não jogaram)${a2.blaze?', com o Blaze, Forma Final':''}${a2.akuma?', com o Akuma':''}. Campeão: <b>${n(T.champ)}</b>.${T.akumaUnlockedNow?'<br>🔥 Você venceu o Akuma: ele agora aparece na Divindade!':''}${T.tavenNow?'<br><b>Taven, acorda.</b>':''}</div>`;}
 function reportHtml(T){const P=getPodium(T),E=T.eco,medal=['1º','2º','3º'];
   let h=`<div class="report"><h3 class="phase">Fim do Torneio de Uno</h3>`;
   if(T.fmt==='torre')h+=`<p>${T.champ!=null?`<b>${CARDS[T.champ].n}</b> venceu os 10 andares e é o Rei da Torre!`:`<b>${CARDS[T.climber].n}</b> chegou ao ${floorTag(T.floor)} (${T.floor} andar${T.floor===1?'':'es'} vencido${T.floor===1?'':'s'}).`}</p>`;
   else h+=`<div class="podium">${[0,1,2].map(k=>`<div class="pod p${k+1}"><b>${medal[k]}</b><div>${rN(P[k])}</div>${P[k]!=null&&CARDS[P[k]]&&!CARDS[P[k]].temp?roleTag(P[k]):''}</div>`).join('')}</div>`;
   if(T.conquest==='aliens')h+=`<p class="note">Os Aliens tomaram o torneio: não há pódio de campeões.</p>`;
+  if(T.arma)h+=armaReport(T);
   // dados
   const surv=T.kos.filter(k=>k.vi!=null&&!T.dead.has(k.vi)&&!T.kos.slice(T.kos.indexOf(k)+1).some(x=>x.vi===k.vi));
   const kch=Object.keys(T.karma).map(Number).filter(i=>CARDS[i]&&(T.karma[i]!==karma0(T,i)||role0(T,i)!==roleNow(T,i)));
@@ -2423,7 +2649,7 @@ function reportHtml(T){const P=getPodium(T),E=T.eco,medal=['1º','2º','3º'];
 
 // ===================== 1.6.1: GALERIAS DE ARENAS E ITENS =====================
 const ARENA_ONDE={coliseu:'Copa, Mata-mata e Torre',olimpo:'Copa e Mata-mata',lanternas:'Copa e Mata-mata',cemiterio:'Copa e Mata-mata',chuva:'Copa e Mata-mata',ponte:'Copa e Mata-mata',
-  prisao:'Copa e Mata-mata (sempre no baralho)',krampus:'Só no evento Natal Sombrio',colmeia:'Copa e Mata-mata',vought:'Copa e Mata-mata',eclipse:'Copa e Mata-mata',dojo:'Copa e Mata-mata',fenda:'Copa e Mata-mata',ringue:'Copa e Mata-mata',patio:'Copa e Mata-mata',floresta:'Copa e Mata-mata',patioSolar:'Copa, Mata-mata e Torre do Dragão',cripta:'Copa, Mata-mata e Torre do Dragão',forja:'Copa, Mata-mata e Torre do Dragão',ponteCorrentes:'Copa, Mata-mata e Torre do Dragão',bastiao:'Copa, Mata-mata e Torre do Dragão',tronoLua:'Só na Torre do Dragão (luta contra o Onaga)'};
+  prisao:'Copa e Mata-mata (sempre no baralho)',krampus:'Só no evento Natal Sombrio',colmeia:'Copa e Mata-mata',vought:'Copa e Mata-mata',eclipse:'Copa e Mata-mata',dojo:'Copa e Mata-mata',fenda:'Copa e Mata-mata',ringue:'Copa e Mata-mata',patio:'Copa e Mata-mata',floresta:'Copa e Mata-mata',patioSolar:'Copa, Mata-mata e Torre do Dragão',cripta:'Copa, Mata-mata e Torre do Dragão',forja:'Copa, Mata-mata e Torre do Dragão',ponteCorrentes:'Copa, Mata-mata e Torre do Dragão',bastiao:'Copa, Mata-mata e Torre do Dragão',tronoLua:'Só na Torre do Dragão (luta contra o Onaga)',piramide:'Só no Armagedom (chefão e final da 2ª parte)',masmorra:'Copa e Mata-mata',cemdrag:'Copa e Mata-mata',covil:'Copa e Mata-mata'};
 function renderArenas(){$('#arenaList').innerHTML=ARENA_IDS.map(id=>{const a=ARENAS[id],lock=a.kr&&!krOk(),fx=!/^(A arena[^.]*\. )?Sem efeito\./.test(a.x);
   return lock?`<article class="agal lock"><div class="aimg"><span class="qq">???</span></div><div><h3>???</h3><p class="note">Arena bloqueada: libera junto com um campeão secreto.</p></div></article>`
    :`<article class="agal"><div class="aimg"><img src="img/arenas/${a.img}.jpg" alt="" loading="lazy"></div><div><h3>${a.n}</h3><span class="st ${fx?'buff':''}">${fx?'Tem modificador':'Sem modificador'}</span>${a.stage?' <span class="st weak">💀 Morte na Arena</span>':''}${a.hidden?` <span class="st buff">🎁 ${ITEMS[a.hidden].n}</span>`:''} <span class="note">· ${ARENA_ONDE[id]||''}</span><p>${a.x}</p></div></article>`;}).join('');}
@@ -2451,7 +2677,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.0.1';
+const VERSION='2.1.0';
 const TITLES={eventos:'Eventos',criar:'Criar Torneio',regras:'Regras',personagens:'Campeões',conquistas:'Conquistas',arenas:'Arenas',itens:'Itens',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   const top=v!=='splash'&&v!=='menu';$('#topbar').hidden=!top;$('#scrTitle').textContent=TITLES[v]||'';$('#bell').hidden=v==='splash';
@@ -2549,6 +2775,19 @@ const NEWS={novas:[
   ['Universo DC','Superman, Batman e companhia chegam ao torneio.'],['Killer Instinct','A Ultratech e novos campeões.'],
   ['Invasão Viltrumita','Os viltrumitas querem conquistar o torneio.'],['Roubar itens na luta','Campeões que roubam itens do rival no meio da batalha.'],
   ['Mecânicas de universo','Uma marca própria para cada universo, como o Golpe Fatal no Mortal Kombat.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.0',t.replace(/\s*\((\d+\.\d+(?:\.\d+)?)\)\s*$/,''),x]),...NEWS.antes];
+ NEWS.novas=[['Armagedom','Formato novo em duas partes. 1ª parte: Mata-mata de 32 (no Normal, só comuns; na Divindade, sorteados de todo o elenco). O campeão sobe a Pirâmide de Argus e enfrenta o BLAZE, FORMA FINAL. Às vezes o AKUMA aparece, mata o Blaze na hora e enfrenta o campeão. 2ª parte: voltam todos os vivos que não estão presos, mais quem não jogou, num novo chaveamento até sobrar um. Os modos Alien, Amuleto, Caçador e Temp V também valem no Armagedom.'],
+  ['Blaze e Akuma','O Blaze entra como titã comum. O Akuma é chefe secreto: quem vence o Akuma jogando o libera na Divindade. Rivalidades novas do Akuma: Ryu, M. Bison, Kazuya e Heihachi.'],
+  ['Operação Shadaloo','Evento novo, só com a Chun-Li, agente da Interpol: 12 andares na Base da Shadaloo para prender o M. Bison. Quem ela derrota vai preso. Ela começa com 200 Fichas de Polícia, cada inimigo carrega 100, e a Delegacia abre antes de cada andar. A cada vitória o Bison foge e uma Doll é libertada; na 6ª, ele é preso.'],
+  ['Dolls da Shadaloo','Enero, Février, März, Aprile, Satsuki e Juni viram campeãs quando são libertadas. Elas, a Cammy e a Killer Bee têm a passiva Animadoras da Shadaloo: +10% de Velocidade e 5% de esquiva.'],
+  ['Samurai Shodown','Universo novo: o Kusaregedo, yokai canibal que sempre mata (mas dá para fugir dele) e cresce a cada morte. Arena Covil do Kusaregedo e o Osso do Kusaregedo, que só sai matando ele.'],
+  ['Campeões novos','Yu (The Boxer), rápido e com muita Energia. Daegon, semideus e líder do Dragão Vermelho, na Divindade.'],
+  ['Masmorra e Cemitério dos Dragões','Duas arenas da Caverna do Dragão. Na Masmorra acham-se os equipamentos dos heróis (Arco do Hank, Escudo do Eric, Bastão da Diana, Capa da Sheila, Chapéu do Presto, Porrete do Bobby) e o Baú Mímico, que dá 10 espaços mas morde. No Cemitério, as 6 Relíquias: Espada, Tridente, Rede, Chicote, Cetro e Mangual.'],
+  ['Regras novas','Escudos não combinam: só dá para ter um. Ninguém mata o Orochi: ele é a própria força da Terra. Os eventos agora começam com a sua história.'],
+  ['Conquistas novas','25 conquistas: do Armagedom, da Operação Shadaloo, do Kusaregedo, dos campeões novos, da Masmorra e do Cemitério.']];
+ NEWS.breve=[['Operação Shadaloo, parte 2','As outras 6 Dolls invadem a prisão para soltar o M. Bison.'],['Versão para celular','O jogo no navegador do celular e, depois, um app Android com botão Atualizar.'],
+  ['Forja dos Deuses','As armas de Zeus, Hades, Poseidon e outros deuses.'],['Universo DC','Superman, Batman e companhia chegam ao torneio.'],['Killer Instinct','A Ultratech e novos campeões.'],
+  ['Invasão Viltrumita','Os viltrumitas querem conquistar o torneio.'],['Caverna do Dragão','O Vingador e a Tiamat.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -2612,7 +2851,7 @@ function openDetail(c){const [tn,tc]=tierOf(c.forca),u=UNI[c.u];
 // ---------- criar torneio ----------
 var PLAY='livre',DIFF='normal',ME='rand';
 const alienOn=()=>$('#tAlien').checked&&!$('#tAlien').disabled;
-function meBlock(i){if(i==='K')return !krOk()?'Libere no evento Natal Sombrio':DIFF!=='divina'?'Sub-chefe: só na Divindade':'';const c=CARDS[i];if(DIFF==='normal'&&isDivine(c))return `${c.tit||'Divino'}: só na Divindade`;if(alienOn()&&(c.alien||c.pred))return 'No Modo Alien você não pode ser o Alien nem o Predador';if(amuOn()&&(c.alien||c.pred))return 'No Modo Amuleto você carrega o amuleto (ou é o Quan Chi), e o Alien e o Predador não podem carregá-lo';return '';}
+function meBlock(i){if(i==='K')return !krOk()?'Libere no evento Natal Sombrio':DIFF!=='divina'?'Sub-chefe: só na Divindade':'';const c=CARDS[i];if(DIFF==='normal'&&isDivine(c))return `${c.tit||'Divino'}: só na Divindade`;if($('#tFmt')&&$('#tFmt').value==='arma'&&DIFF==='normal'&&isDivine(c))return 'Armagedom: no Normal, a 1ª parte é só de comuns';if(alienOn()&&(c.alien||c.pred))return 'No Modo Alien você não pode ser o Alien nem o Predador';if(amuOn()&&(c.alien||c.pred))return 'No Modo Amuleto você carrega o amuleto (ou é o Quan Chi), e o Alien e o Predador não podem carregá-lo';return '';}
 const amuOn=()=>$('#tAmuleto').checked&&!$('#tAmuleto').disabled;
 function renderMe(){$('#voceBox').hidden=PLAY!=='voce';document.querySelectorAll('[data-play]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.play===PLAY));
   document.querySelectorAll('[data-diff]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.diff===DIFF));
@@ -2631,6 +2870,10 @@ $('#voceBox').addEventListener('click',e=>{
 $('#meRand').onclick=()=>{ME='rand';renderMe();};
 $('#fmtChips').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;$('#tFmt').value=b.dataset.fmt;fillSizes();renderMe();};
 $('#tAlien').addEventListener('change',renderMe);$('#tAmuleto').addEventListener('change',renderMe);$('#tSize').addEventListener('change',renderMe);
+function newArma(){const mo=id=>$('#'+id).checked&&!$('#'+id).disabled;const opt={diff:DIFF,arma:true,alien:mo('tAlien'),amuleto:mo('tAmuleto'),cacador:mo('tCacador'),tempv:mo('tTempv')},div=DIFF==='divina';let ids=shuffle(poolIds(div?'divina':'normal'),Math.random).slice(0,32);
+  if(PLAY==='voce'){const p=pickPlayer();if(!div&&isDivine(CARDS[p])){$('#criarInfo').textContent='No Armagedom você joga a 1ª parte, que é só de comuns: escolha um campeão comum.';return;}opt.player=p;if(!ids.includes(p))ids[0]=p;}
+  T=newTourState(Math.random,'mata',ids,opt);T.mode=PLAY==='voce'?'voce':'livre';
+  setTimeout(deckOpen,50);openTour(`Armagedom${div?' (Divindade)':''}: 1ª parte com 32 ${div?'campeões de todo o elenco':'comuns'}. ${T.mode==='voce'?`Você é ${CARDS[T.player].n}. Clique em "Próxima luta".`:'Clique em "Jogar próxima luta" ou simule.'}`);}
 function pickPlayer(){if(ME!=='rand'&&!meBlock(ME))return ME;const pool=baseCards().map(c=>c.i).filter(i=>!meBlock(i));return pool[Math.floor(Math.random()*pool.length)];}
 function setBars(){const v=!!(T&&T.mode==='voce');$('#livreBar').hidden=v;$('#vlBar').hidden=!v;}
 
@@ -2644,6 +2887,13 @@ Object.assign(GUIA,{
   Skarlet:{r:'Guerreira feita de sangue, criada por Shao Kahn.',b:'suga 15% do dano que causa, bate em dobro em quem está Sangrando e nunca fica Sangrando.',m:'tem pouca Vida e pouca Defesa. É fraca contra Luz.'},
   Reiko:{r:'General de Shinnok, ambicioso e cruel.',b:'a Investida atordoa e os Shurikens fazem sangrar. É imune a Confuso.',m:'tem pouca magia e quase nenhuma defesa especial.'},
   'Cole Young':{r:'Lutador de MMA, descendente de Hanzo Hasashi, com o poder Arcana.',b:'tem boa Defesa e começa com a Armadura Arcana: quando recebe um estado ruim, o próximo golpe dele devolve o mesmo estado.',m:'tem pouca magia. No nocaute ele sempre foge com a armadura; só quem o mata consegue pegá-la.'},
+  Yu:{r:'O boxeador gênio de The Boxer, frio e quase impossível de acertar.',b:'é muito rápido e tem muita Energia. O Jab Relâmpago acerta três vezes, o Contra-ataque Perfeito atordoa, os Olhos do Gênio esquivam de golpes físicos e a Presença Assustadora pode enfraquecer o adversário logo no começo.',m:'tem pouca Vida, pouca Defesa e quase nenhuma magia.'},
+  Daegon:{r:'Filho de Argus e Delia e líder do Clã do Dragão Vermelho. Semideus.',b:'a Lâmina do Dragão Vermelho faz sangrar, a Chama de Argus queima, e o Sangue de Argus o protege do fogo e bate mais forte em deuses.',m:'o irmão, Taven, é seu inimigo mortal, e o Kratos nunca poupa um semideus.'},
+  Taven:{r:'Filho de Argus e Delia, o irmão que despertou depois. Semideus.',b:'o Golpe do Semideus atordoa, a Chama de Argus queima, e o Sangue de Argus o protege do fogo e bate mais forte em deuses.',m:'o irmão, Daegon, é seu inimigo mortal, e o Kratos nunca poupa um semideus.'},
+  Kusaregedo:{r:'Yokai gigante e canibal de Samurai Shodown. Já foi um homem pobre e bondoso.',b:'sempre mata quem vence. Tem muita Vida, a Mordida Canibal recupera Vida e a Cabeça Voadora confunde. Cada morte no torneio dá +5 de Vida máxima (+10 no Covil dele, até +25).',m:'é lento, tem pouca magia e é fraco contra Luz. O medo deixa os rivais fugirem no fim da luta. Quem o mata arranca o Osso do Kusaregedo.'},
+  Blaze:{r:'Elemental de fogo, guardião da Pirâmide de Argus. Titã comum.',b:'a Bola de Fogo e o Soco em Chamas queimam; quem bate nele com golpe físico se queima. Resiste a Fogo e nunca fica Queimado.',m:'tem pouca Defesa. No Armagedom, se for campeão da 1ª parte, enfrenta a própria Forma Final.'},
+  'Blaze, Forma Final':{r:'O Blaze gigante no topo da Pirâmide de Argus. Chefão do Armagedom.',b:'o Pisão do Titã atordoa, o corpo em chamas fere quem o acerta e, com menos de metade da Vida, a Ascensão aumenta o dano dele.',m:'é lento. Não fica liberado para jogar.'},
+  Akuma:{r:'O mestre do Satsui no Hado. Chefe secreto.',b:'o Gou Hadoken e o Goshoryuken batem forte, e o Shun Goku Satsu dobra o dano em quem está quase caindo.',m:'tem pouca Resistência Mágica. Só aparece no Armagedom (10%): mata o Blaze, Forma Final, na hora e enfrenta o campeão da 1ª parte. Vencendo ele jogando, ele entra na Divindade.'},
   Onaga:{r:'O Rei Dragão, primeiro imperador de Exoterra. Chefão da Torre do Dragão.',b:'tem Vida e Defesa enormes, garras que fazem sangrar e fogo que queima. Resiste a Fogo e nunca fica Queimado. Na primeira vez que cairia, se levanta com 20% da Vida.',m:'é lento. Não fica liberado para jogar.'}});
 // ---------- EVENTOS: Natal Sombrio ----------
 var KR_KEY='convergencia_krampus',BELL_KEY='convergencia_sinos';
@@ -2659,7 +2909,7 @@ function renderEventos(){const ok=krOk(),play=NATAL_PLAY.map(n=>CARDS.findIndex(
     <p class="note">Só jogando (Você Luta). Mata-mata de 8 com as regras de sempre (carma, nocaute ou morte, rivalidades). Quem vencer enfrenta o Krampus na luta final, com a Vida restaurada. A Bênção do Natal ajuda o seu campeão. Perder não apaga os seus sininhos.</p>
     <div class="evpick">${play.map(i=>{const c=CARDS[i];return `<button class="me" data-ev="${i}" aria-pressed="${EVME===i}"><div class="art" style="--u:${UNI[c.u].c}"><span class="mono">${initials(c.n)}</span>${pic(c)}</div><div class="nm">${c.n}</div><span class="bells">${bellsHTML(bellsOf(c.n))}</span></button>`;}).join('')}</div>
     <button class="btn big" id="evGo" ${EVME==null?'disabled':''}>${EVME==null?'Escolha o seu campeão':'Começar o Natal Sombrio com '+CARDS[EVME].n}</button>`}
-  </div></div>`+dragaoCard();}
+  </div></div>`+dragaoCard()+dollsCardHtml();}
 let DGME=null;
 function dragaoCard(){const d=dragaoLoad(),gens=['General Shao','General Kotal'].map(n=>CARDS.findIndex(c=>c.n===n));
   return `<div class="evcard"><div class="art" style="--u:#3d6b3a"><img src="img/onaga.jpg" alt="Onaga" onerror="this.remove()"></div><div>
@@ -2669,9 +2919,24 @@ function dragaoCard(){const d=dragaoLoad(),gens=['General Shao','General Kotal']
     <div class="evpick">${gens.map(i=>{const c=CARDS[i],k=KAHN[c.n],w=Math.min(2,d[k.form]||0);return `<button class="me" data-dg="${i}" aria-pressed="${DGME===i}"><div class="art" style="--u:${UNI[c.u].c}"><span class="mono">${initials(c.n)}</span>${pic(c)}</div><div class="nm">${c.n}</div><span class="bells">${[0,1].map(x=>`<span class="${x<w?'bell-on':'bell-off'}">🐉</span>`).join('')}</span>${w>=2?`<small class="note">${FORMS[k.form].n} liberado</small>`:''}</button>`;}).join('')}</div>
     <button class="btn big" id="dgGo" ${DGME==null?'disabled':''}>${DGME==null?'Escolha o seu General':'Subir a Torre do Dragão com o '+CARDS[DGME].n}</button> <button class="btn ghost" id="dgSeeO">Ver o Onaga</button>
   </div></div>`;}
-function startDragao(p){T=newTourState(Math.random,'torre',null,{dragao:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
+function dollsCardHtml(){const fr=dollsFreed(),nx=dollsNext();
+  return `<div class="evcard"><div class="art" style="--u:${UNI.SF.c}"><img src="img/enero.jpg" alt="Dolls" onerror="this.remove()"></div><div>
+    <h3>Operação Shadaloo</h3><p class="quote">O M. Bison sequestrou garotas pelo mundo. A Chun-Li, da Interpol, invade a Base da Shadaloo para prendê-lo.</p>
+    <p><b>${fr.length>=6?'M. BISON PRESO: 1ª parte concluída.':fr.length?`O M. Bison já escapou ${fr.length} ${fr.length>1?'vezes':'vez'}. Prenda o Bison!`:'Prenda o M. Bison!'}</b></p>
+    <p class="note">Só jogando (Você Luta), só com a Chun-Li. 12 andares: 7 lutadores do Street Fighter (entre eles, garotas que lutam pela Shadaloo sem saber que foram sequestradas), Vega, Balrog, Sagat, a Killer Bee (sub-chefe) e o M. Bison no topo. A Chun-Li não mata ninguém: todo mundo que ela derrota é preso. Se ela perder, a missão fracassa e ela morre. Cada vez que ela vence o Bison, ele foge, e no caos uma Doll é libertada (${DOLL_N.join(' → ')}). Na 6ª vez, o Bison é preso.</p>
+    <div class="evpick">${DOLL_N.map(n=>{const ok=fr.includes(n),img=DOLLS_RAW.find(r=>r.startsWith(n+'|')).split('|').pop();return `<div class="me" aria-pressed="${n===nx}" style="cursor:default"><div class="art" style="--u:${UNI.SF.c};${ok?'':'filter:grayscale(1) brightness(.55)'}"><span class="mono">${initials(n)}</span><img src="img/${img}.jpg" alt="" onerror="this.remove()"></div><div class="nm">${n}</div><small class="note">${ok?'libertada':n===nx?'próxima':'presa'}</small></div>`;}).join('')}</div>
+    <button class="btn big" id="dlGo">${nx?'Invadir a Base da Shadaloo':'Invadir de novo (sem prêmio)'}</button>
+  </div></div>`;}
+const STORY={dolls:{t:'Operação Shadaloo',x:'Chun-Li, agente da Interpol, está atrás de um grande criminoso: o M. Bison, o homem que sequestrou 12 garotas pelo mundo.\n\nA pista leva à Base da Shadaloo. Ela entra sozinha, com 200 Fichas de Polícia para se equipar na Delegacia, e quem ela derrota vai preso.\n\nSalve as garotas. Prenda o Bison.'},
+  dragao:{t:'Torre do Dragão',x:'O grande imperador Onaga governa e reina sobre Outworld.\n\nPorém, com a crise da Convergência, dois de seus generais mais ambiciosos, o General Shao e o General Kotal, querem o poder.\n\nQuem conseguirá tomar o trono do Rei Dragão?'}};
+function storyShow(k,done){const s=STORY[k];$('#stT').textContent=s.t;$('#stX').textContent=s.x;$('#mStory').classList.add('on');$('#stGo').onclick=()=>{$('#mStory').classList.remove('on');if(done)done();};}
+function startDolls(){storyShow('dolls',startDolls0);}
+function startDolls0(){const p=CARDS.findIndex(c=>c.n==='Chun-Li');T=newTourState(Math.random,'torre',null,{dolls:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
+  openTour(`Operação Shadaloo: você é a Chun-Li, da Interpol, com 200 Fichas de Polícia. Antes de cada andar, a Delegacia abre para você se equipar. Cada inimigo carrega 100 fichas. Suba os 12 andares e prenda o M. Bison. Clique em "Próxima luta".`);}
+function startDragao(p){storyShow('dragao',()=>startDragao0(p));}
+function startDragao0(p){T=newTourState(Math.random,'torre',null,{dragao:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
   openTour(`Torre do Dragão: você é o ${CARDS[p].n} (${Math.min(2,dragaoLoad()[KAHN[CARDS[p].n].form]||0)}/2 vitórias). 10 andares e, no topo, o Onaga. Clique em "Próxima luta".`);}
-$('#evList').addEventListener('click',e=>{{const g=e.target.closest('[data-dg]');if(g){DGME=+g.dataset.dg;renderEventos();return;}if(e.target.closest('#dgGo')&&DGME!=null){startDragao(DGME);return;}if(e.target.closest('#dgSeeO')){openDetail(ONAGA);return;}}const m=e.target.closest('[data-ev]');if(m){EVME=+m.dataset.ev;renderEventos();return;}
+$('#evList').addEventListener('click',e=>{{const g=e.target.closest('[data-dg]');if(g){DGME=+g.dataset.dg;renderEventos();return;}if(e.target.closest('#dgGo')&&DGME!=null){startDragao(DGME);return;}if(e.target.closest('#dgSeeO')){openDetail(ONAGA);return;}if(e.target.closest('#dlGo')){startDolls();return;}}const m=e.target.closest('[data-ev]');if(m){EVME=+m.dataset.ev;renderEventos();return;}
   if(e.target.closest('#evGo')&&EVME!=null)startNatal(EVME);if(e.target.closest('#evSeeK'))openDetail(KRAMPUS);});
 function startNatal(p){if(krOk())return;const pn=CARDS[p].n,field=shuffle(NATAL_FIELD.filter(n=>n!==pn).map(n=>CARDS.findIndex(c=>c.n===n)),Math.random).slice(0,7);
   T=newTourState(Math.random,'mata',[p,...field],{natal:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
@@ -2730,12 +2995,13 @@ function vlAfter(bt,side,res){noteSeen(res,bt.A,bt.B);const won=res.w.i===T.play
     `<button class="act spare" data-c="spare">Poupar<small>carma +1, ${res.l.n} sai vivo${T.eco?' · fica com metade das moedas e 1 ou 2 itens':''}</small></button>`+(k!=null?`<span class="note">Seu carma agora: ${k>0?'+':''}${k} (${ROLE_N[roleNow(T,T.player)]})</span>`:'');
   $('#actions').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;$('#actions').onclick=null;apply(b.dataset.c);};}
 function vlCheckEnd(){if(!T||T.mode!=='voce')return;const p=T.player;let t='',x='';
-  const nat=T.natal?natalMsg(T):T.dragao?dragaoMsg(T):'';
-  if(T.dead.has(p)){const d=T.deaths.find(d=>d.vi===p);t='Você morreu';x=`${CARDS[p].n} foi morto por ${d?d.by:'um rival'}${d?' ('+(T.fmt==='torre'?floorTag(T.floor):d.phase)+')':''}. ${T.fmt==='torre'?'Na Torre, quem perde morre.':'No Modo Você Luta, perder é morrer.'}${nat}`;}
+  const nat=T.natal?natalMsg(T):T.dolls?dollsMsg(T):T.dragao?dragaoMsg(T):'';
+  if(T.dead.has(p)&&T.dolls){const d=T.deaths.find(d=>d.vi===p);t='A Chun-Li fracassou';x=`A missão fracassou: a Chun-Li morreu no ${floorTag(T.floor)}${d?', derrotada por '+d.by:''}. O M. Bison continua solto.${nat}`;}
+  else if(T.dead.has(p)){const d=T.deaths.find(d=>d.vi===p);t='Você morreu';x=`${CARDS[p].n} foi morto por ${d?d.by:'um rival'}${d?' ('+(T.fmt==='torre'?floorTag(T.floor):d.phase)+')':''}. ${T.fmt==='torre'?'Na Torre, quem perde morre.':'No Modo Você Luta, perder é morrer.'}${nat}`;}
   else if(T.gout&&T.gout.has(p)){t='Fora da Copa';x=`${CARDS[p].n} não terminou entre os 2 primeiros do grupo. Para ganhar a Copa, faça a Copa de novo.`;}
   else if(T.sacked.has(p)){t='No saco do Krampus';x=`${CARDS[p].n} foi levado no saco do Krampus e sai do torneio vivo.${nat}`;}
   else if(T.out.has(p)){t='Você saiu do torneio';x=T.conquest==='quanchi'&&p===QUAN.i?'Você pegou o Amuleto de Shinnok e deixou o torneio: Conquista do Quan Chi!':`${CARDS[p].n} deixou o torneio.`;}
-  else if(T.done){if(T.champ===p){t=T.natal?'Você venceu o Krampus!':T.dragao?'Você derrotou o Onaga!':T.fmt==='torre'?'Você é o Rei da Torre!':'Você é o campeão!';x=T.natal?`${CARDS[p].n} sobreviveu ao Natal Sombrio.${nat}`:T.dragao?`${CARDS[p].n} venceu a Torre do Dragão.${nat}`:T.fmt==='torre'?`${CARDS[p].n} venceu os 10 andares${T.diff==='divina'?' na Divindade':''}.`:`${CARDS[p].n} venceu o Torneio de Uno${T.diff==='divina'?' na Divindade':''}.`;}else{t='Fim do torneio';x=`${CARDS[p].n} sobreviveu até o fim.`;}}
+  else if(T.done){if(T.champ===p){t=T.natal?'Você venceu o Krampus!':T.dolls?(T.dollFreedNow&&dollsFreed().length>=6?'O M. Bison foi preso!':T.dollFreedNow?'O M. Bison fugiu!':'Você derrotou o M. Bison!'):T.dragao?'Você derrotou o Onaga!':T.fmt==='torre'?'Você é o Rei da Torre!':'Você é o campeão!';x=T.natal?`${CARDS[p].n} sobreviveu ao Natal Sombrio.${nat}`:T.dolls?`${CARDS[p].n} derrotou o M. Bison.${nat}`:T.dragao?`${CARDS[p].n} venceu a Torre do Dragão.${nat}`:T.arma?`${CARDS[p].n} venceu o Armagedom.${T.akumaUnlockedNow?' Você venceu o Akuma: ele agora aparece na Divindade!':''}`:T.fmt==='torre'?`${CARDS[p].n} venceu os 10 andares${T.diff==='divina'?' na Divindade':''}.`:`${CARDS[p].n} venceu o Torneio de Uno${T.diff==='divina'?' na Divindade':''}.`;}else{t='Fim do torneio';x=`${CARDS[p].n} sobreviveu até o fim.`;}}
   else return;
   $('#overT').textContent=t;$('#overX').textContent=x;$('#overWatch').hidden=T.done;$('#overReport').hidden=!T.done;$('#mOver').classList.add('on');}
 $('#overWatch').onclick=()=>{$('#mOver').classList.remove('on');T.mode='livre';setBars();setBtns();$('#actions').innerHTML='';$('#tourInfo').textContent='Você agora assiste ao resto do torneio. Jogue luta por luta ou simule.';};
