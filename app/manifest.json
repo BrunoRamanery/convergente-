@@ -1,5 +1,5 @@
 {
-"version": "2.2.0",
+"version": "2.2.1",
 "files": {
 "img/ac-current.jpg": "c978833b6e6632fe0b662ffa570a4a10bc5c776a",
 "img/akuma.jpg": "c9ce1d85a39e4b8465d3be949b5d0e49b0162120",
@@ -242,6 +242,6 @@
 "img/violent-ken.jpg": "fc25ba59b7fa569842812d41d6bb7db4cfe732b8",
 "img/voldo.jpg": "97e553c3269057cda764036a1ed183fd99585dee",
 "img/yu.jpg": "75da1516e50f26ab06c5906eaa3ac92c5e6fd708",
-"index.html": "a7e089a246b9fd6b4eab94ee950c759f1971033f"
+"index.html": "1af992a28f745587823ff5875092bd359792db13"
 }
 }

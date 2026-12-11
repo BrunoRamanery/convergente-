@@ -380,6 +380,139 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0 24px}
 .gloss div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .gloss b{align-self:flex-start;padding:3px 10px;border-radius:14px;font-size:13px;border:1px solid currentColor}
+
+/* ===== 2.2.1: Jogar em passos ===== */
+#v-criar .wz-head p{margin:0 0 14px;color:#9aa1b2;font-size:16px}
+.wz-steps{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wz-steps li{flex:1 1 180px}
+.wz-steps button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-align:left}
+.wz-steps button em{font-style:normal;font-family:var(--logo);width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--panel2);color:#9aa1b2}
+.wz-steps button span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wz-steps button small{color:#9aa1b2;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-steps button.on{border-color:var(--accent);background:rgba(226,74,63,.10)}
+.wz-steps button.on em{background:var(--accent);color:#fff}
+.wz-steps button.ok em{background:rgba(242,179,43,.18);color:var(--gold)}
+.wz-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.wz-main{flex:999 1 560px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.wz-main h2{margin:0;font-size:22px}
+.wz-pane{display:flex;flex-direction:column;gap:16px}
+.wz-pane[hidden]{display:none}
+.wz-block h4{margin:0 0 8px;font-size:12.5px;letter-spacing:1.2px;color:#9aa1b2;font-family:inherit;font-weight:700}
+.wz-block h4 label{cursor:default}
+#v-criar .modepick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#fmtChips{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wz-card{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px!important;border-radius:12px!important;border:2px solid var(--line)!important;background:var(--panel2)!important;color:var(--ink)!important;cursor:pointer;height:auto!important;white-space:normal!important}
+.wz-card b{font-family:var(--logo);font-weight:400;font-size:18px}
+.wz-card span{font-size:14px;line-height:1.45;color:#c9cdd8}
+.wz-card i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--gold)}
+.wz-card[aria-pressed="true"],.wz-mode:has(input:checked){border-color:var(--gold)!important;background:rgba(242,179,43,.08)!important}
+.wz-card[hidden]{display:none!important}
+.wz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.wz-modes[hidden]{display:none}
+.wz-mode{position:relative}
+.wz-mode input{position:absolute;top:16px;right:16px;width:20px;height:20px;accent-color:var(--gold)}
+.wz-mode b{padding-right:30px}
+.wz-mode.off{opacity:.45;cursor:not-allowed}
+.wz-mode.off::after{content:attr(title);font-size:12.5px;color:var(--accent)}
+.wz-nav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.wz-sum{flex:1 1 280px;position:sticky;top:76px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.wz-sum h3{margin:0;font-size:20px}
+.wz-sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px}
+.wz-sum dt{color:#9aa1b2}
+.wz-sum dd{margin:0;font-weight:700;text-align:right}
+.wz-sum #btnTour{width:100%;background:var(--accent);color:#fff;font-family:var(--logo);font-weight:400;letter-spacing:1px}
+.wz-sum #criarInfo:empty{display:none}
+
+/* ===== 2.2.1: Campeões e ficha ===== */
+#v-personagens .search{min-width:280px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.pchips button{padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:14px}
+.pchips button i{font-style:normal;color:#9aa1b2;margin-left:6px;font-size:12.5px}
+.pchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pchips button.on i{color:#ffe1dd}
+.pc.lock .pn b::after{content:''}
+#v-ficha .ftop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+#v-ficha .ftop .lnk{background:none;border:0;color:var(--gold);font-weight:700;font-size:15px;padding:6px 0}
+#v-ficha .ftop .nb{display:flex;gap:8px}
+#v-ficha .ftop .nb button{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600}
+.fwrap{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.faside{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:16px}
+.faside .art{aspect-ratio:4/5;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.fmain{flex:999 1 540px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.fbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.fbox h2{margin:0;font-size:19px}
+.fkick{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase}
+.fname{margin:4px 0 6px;font-size:clamp(36px,5vw,54px);line-height:1}
+.flead{margin:0;max-width:680px;font-size:17px;line-height:1.55;color:#c9cdd8}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fchips span{padding:6px 12px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.ftiles{display:flex;flex-wrap:wrap;gap:12px}
+.ftiles div{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ftiles span{font-size:13px;color:#9aa1b2}.ftiles b{font-family:var(--logo);font-weight:400;font-size:24px}.ftiles small{font-size:12px;color:#9aa1b2}
+.fgolpes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fg{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;border:1px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,#888) 12%,transparent)}
+.fg .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px}
+.fg .h em{font-style:normal;color:var(--c)}.fg .h small{color:var(--esp);font-size:13px;letter-spacing:0}
+.fg b{font-size:16.5px}.fg p{margin:0;font-size:14px;line-height:1.45;color:#c9cdd8}
+.fpass{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.fpass div{padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.fpass b{display:block;margin-bottom:4px}.fpass p{margin:0;font-size:14px;color:#c9cdd8;line-height:1.45}
+.fbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}
+.fbar{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+.fbar span{color:#9aa1b2}.fbar i{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}.fbar i::before{content:'';display:block;height:100%;width:var(--w);background:var(--gold)}
+.fbar b{text-align:right}
+.fitem{display:flex;gap:14px;align-items:center}
+.fitem img{width:72px;height:72px;object-fit:contain;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.fitem b{display:block}.fitem p{margin:2px 0;font-size:14px;color:#c9cdd8}.fitem small{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gold)}
+.friv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.friv b{display:block}.friv small{font-size:13px;color:#9aa1b2}
+.friv em{font-style:normal;padding:4px 10px;border-radius:6px;font-weight:700;font-size:12px;letter-spacing:1px;flex:none}
+.friv em.paz{background:rgba(31,122,77,.2);color:#5fd39a}.friv em.morte{background:rgba(226,74,63,.18);color:#ff8a80}.friv em.chance{background:rgba(242,179,43,.16);color:var(--gold)}
+#mDetail .fmodal{max-width:1180px}
+.fmain>.guia{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+#v-ficha{padding-top:4px}
+
+/* ===== 2.2.1: Torneio, Mercado e Relatório ===== */
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.thead h2{margin:0 8px 0 0;font-size:24px}
+.thead span{padding:6px 12px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.thead span.hot{border-color:var(--accent);color:#ff8a80}
+.youp{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.youp .who{flex:1 1 100%;font-size:13px;font-weight:700;letter-spacing:1.2px;color:var(--accent)}
+.youp .t{flex:1 1 120px;display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.youp .t span{font-size:12.5px;color:#9aa1b2}.youp .t b{font-family:var(--logo);font-weight:400;font-size:21px}.youp .t small{font-size:11.5px;color:#9aa1b2}
+.youp .bag{flex:2 1 240px}
+.youp .bag div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.youp .bag img{width:34px;height:34px;object-fit:contain;border-radius:6px;background:var(--panel2);border:1px solid var(--line)}
+#bracket .phase{font-size:20px;color:var(--gold)}
+.mkbox{max-width:1180px!important;width:96vw}
+.mkhead{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.mkhead div{flex:1 1 140px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.mkhead span{display:block;font-size:12.5px;color:#9aa1b2}.mkhead b{font-family:var(--logo);font-weight:400;font-size:20px}.mkhead small{font-size:12px;color:#9aa1b2}
+.mkgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.mkgrid>#mkBody{flex:999 1 560px;min-width:0}
+.mkq{flex:1 1 240px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto}
+.mkq h4{margin:0;font-family:var(--logo);font-weight:400;font-size:17px}
+.mkq p{margin:0;font-size:12.5px;color:#9aa1b2}
+.mkq .q{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;background:var(--bg);font-size:13.5px}
+.mkq .q i{font-style:normal;color:#9aa1b2;font-weight:700}.mkq .q small{display:block;color:#9aa1b2;font-size:11.5px}
+.mkq .q em{font-style:normal;font-size:11.5px;color:#9aa1b2}
+.mkq .q.qme{outline:1px solid var(--gold)}.mkq .q.qme em{color:var(--gold);font-weight:700}
+.mkq .q.done em{color:#5fd39a}
+.rhero{padding:26px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(242,179,43,.14),rgba(226,74,63,.10) 60%,transparent);margin:0 0 16px}
+.rhero .k{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--gold)}
+.rhero h2{margin:6px 0;font-size:clamp(30px,4.5vw,46px)}
+.rhero p{margin:0;color:#c9cdd8;font-size:16px}
+.rstats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.rstats div{flex:1 1 110px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.rstats b{display:block;font-family:var(--logo);font-weight:400;font-size:26px}.rstats span{font-size:12.5px;color:#9aa1b2}
+.report .podium{display:flex;justify-content:center;align-items:flex-end;gap:12px}
+.report .pod{flex:0 1 200px;text-align:center;border-radius:12px 12px 0 0;background:var(--panel2);border:1px solid var(--line);padding:14px 10px}
+.report .pod.p1{order:2;min-height:150px;border-color:var(--gold);background:rgba(242,179,43,.10)}
+.report .pod.p2{order:1;min-height:115px}.report .pod.p3{order:3;min-height:95px}
+.report .pod b{font-family:var(--logo);font-weight:400;font-size:24px;color:var(--gold)}
+#mDetail .mbox{max-width:1200px!important;width:96vw}
+#mDetail .faside{flex:1 1 280px;max-width:320px}
 </style>
 </head>
 <body>
@@ -423,68 +556,81 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 </section>
 
 <section id="v-criar">
-  <div class="cstep">
-    <h3>1. Como você quer jogar</h3>
-    <div class="modepick">
+  <div class="wz-head"><p>Monte o torneio em 4 passos. O resumo mostra tudo o que você escolheu.</p></div>
+  <ol class="wz-steps" id="wzSteps">
+    <li><button data-wz="1"><em>1</em><span><b>Formato</b><small id="wzS1"></small></span></button></li>
+    <li><button data-wz="2"><em>2</em><span><b>Regras</b><small id="wzS2"></small></span></button></li>
+    <li><button data-wz="3"><em>3</em><span><b>Modos</b><small id="wzS3"></small></span></button></li>
+    <li><button data-wz="4"><em>4</em><span><b>Campeões</b><small id="wzS4"></small></span></button></li>
+  </ol>
+  <div class="wz-wrap">
+    <div class="wz-main">
+      <div class="wz-pane" data-pane="1">
+        <h2>1 · Como jogar</h2>
+        <div class="modepick">
       <button class="mcard" data-play="livre" aria-pressed="true"><b>Modo Livre</b><span>Você assiste ao torneio. O Uno sorteia as lutas e o jogo luta por todos; você só escolhe as recompensas.</span></button>
       <button class="mcard" data-play="voce" aria-pressed="false"><b>Modo Você Luta</b><span>Você escolhe um campeão e controla cada turno dele. As outras lutas acontecem ao mesmo tempo. Perdeu, morreu.</span></button>
       <button class="mcard" id="go1v1" type="button"><b>1 contra 1</b><span>Uma luta só: escolha os dois lutadores e veja quem vence. Com Morte na Arena.</span></button>
     </div>
-  </div>
-  <div class="cstep" id="diffBox">
-    <h3>2. Dificuldade</h3>
-    <div class="bar">
+        <h2>Formato</h2>
+        <div class="chips" id="fmtChips">
+        <button class="chip tip" data-fmt="copa" aria-pressed="false" hidden data-tip="Copa do Mundo: 32 campeões em 8 grupos de 4, todos contra todos, sem mortes. Os 2 melhores de cada grupo vão para o mata-mata.">Copa do Mundo</button>
+        <button class="chip wz-card" data-fmt="mata" aria-pressed="true" data-tip="Mata-mata: 16 ou 32 campeões (64 só na Divindade). Perdeu, saiu (nocaute ou morte)."><b>Mata-mata</b><span>16 ou 32 campeões (64 só na Divindade). Perdeu, saiu.</span><i>CLÁSSICO</i></button>
+        <button class="chip wz-card" data-fmt="arma" aria-pressed="false" data-tip="Armagedom: 1ª parte com 32 comuns (o Daegon é o único elite que pode entrar). O campeão sobe a Pirâmide de Argus e enfrenta o Blaze, Forma Final. Na 2ª parte entram os sobreviventes e os divinos (chefes, sub-chefes e semideuses); se faltar gente para 64, quem tem mais Fama passa direto. Medo, Fama e Karma continuam."><b>Armagedom</b><span>2 partes: 32 comuns sobem a pirâmide; depois entram os divinos.</span><i>ÉPICO</i></button>
+        <button class="chip tip" data-fmt="torre" aria-pressed="false" hidden data-tip="Rei da Torre: um campeão sobe 10 andares, com a Vida cheia a cada luta. No topo, um chefe. Quem perde, morre.">Rei da Torre</button>
+      </div>
+        <select id="tFmt" hidden><option value="mata" selected>Mata-mata</option><option value="arma">Armagedom</option><option value="copa">Copa do Mundo</option><option value="torre">Rei da Torre</option></select>
+      </div>
+      <div class="wz-pane" data-pane="2" hidden>
+        <h2>2 · Regras do torneio</h2>
+        <div class="wz-block" id="diffBox"><h4>DIFICULDADE</h4><div class="bar">
       <button class="chip tip" data-diff="normal" aria-pressed="true" data-tip="Normal: só campeões comuns. Sem chefes, sub-chefes e divinos (deuses, semideuses e titãs).">Normal</button>
       <button class="chip tip" data-diff="divina" aria-pressed="false" data-tip="Divindade: todos os campeões, com chefes, sub-chefes e divinos (e a Krampus, se você já o liberou). Se você lutar, o Uno fortalece seus rivais conforme o seu patamar.">Divindade</button>
       <span class="note" id="diffInfo"></span>
-    </div>
-  </div>
-  <div class="cstep" id="voceBox" hidden>
-    <h3>Seu campeão</h3>
+    </div></div>
+        <div class="wz-block"><h4><label for="tSize" id="lSize">CAMPEÕES</label></h4><div class="bar"><select id="tSize"></select></div></div>
+        <div class="wz-block"><h4>MORTE NA ARENA</h4><label class="wz-card wz-mode wz-morte"><input type="checkbox" id="tMorte" checked><b>Morte na Arena</b><span>Em algumas arenas, quem vence pode usar a arena para acabar com o adversário. Vale até o fim do torneio.</span></label></div>
+        <p class="note" id="fmtInfo"></p>
+      </div>
+      <div class="wz-pane" data-pane="3" hidden>
+        <h2>3 · Modos do Uno</h2>
+        <p class="note">Opcional. Marque quantos quiser; os que não combinam com o formato ficam trancados.</p>
+        <div class="wz-modes" id="modesBar"><label class="wz-card wz-mode" id="lAlien"><input type="checkbox" id="tAlien"><b>Modo Alien</b><span>Mata-mata de 32 ou 64 e Armagedom. Quem perde para o Alien vira Alien e herda uma habilidade. Se só restarem Aliens, eles vencem.</span></label><label class="wz-card wz-mode" id="lCacador"><input type="checkbox" id="tCacador"><b>Modo Caçador</b><span>Mata-mata de 32 ou 64 e Armagedom. Quem tem karma negativo ganha cartaz de recompensa; a cada 3 cartazes entram 2 mercenários.</span></label><label class="wz-card wz-mode" id="lTempv"><input type="checkbox" id="tTempv"><b>Modo Temp V</b><span>Só no Mata-mata de 32 ou 64. Antes de cada luta todos tomam Composto V: 50% dobra o dano, 50% perde metade da Vida.</span></label><label class="wz-card wz-mode" id="lAmuleto"><input type="checkbox" id="tAmuleto"><b>Modo Amuleto</b><span>Mata-mata e Armagedom. O Amuleto de Shinnok dá +6 de Poder Mágico e Res. Mágica. Se o Quan Chi pegar, Shinnok volta e o torneio acaba.</span></label></div>
+      </div>
+      <div class="wz-pane" data-pane="4" hidden>
+        <h2>4 · Campeões</h2>
+        <div class="wz-block" id="voceBox" hidden>
+    
     <div class="bar">
       <button class="btn ghost" id="meRand">Aleatório</button>
       <span id="meName" class="note"></span>
     </div>
     <div class="mepick" id="meList"></div>
   </div>
-  <div class="cstep">
-    <h3>3. Formato e modos</h3>
-    <div class="bar">
-      <span class="note">Formato:</span>
-      <div class="chips" id="fmtChips">
-        <button class="chip tip" data-fmt="copa" aria-pressed="false" hidden data-tip="Copa do Mundo: 32 campeões em 8 grupos de 4, todos contra todos, sem mortes. Os 2 melhores de cada grupo vão para o mata-mata.">Copa do Mundo</button>
-        <button class="chip tip" data-fmt="mata" aria-pressed="true" data-tip="Mata-mata: 16 ou 32 campeões (64 só na Divindade). Perdeu, saiu (nocaute ou morte).">Mata-mata</button>
-        <button class="chip tip" data-fmt="arma" aria-pressed="false" data-tip="Armagedom: 1ª parte com 32 comuns (o Daegon é o único elite que pode entrar). O campeão sobe a Pirâmide de Argus e enfrenta o Blaze, Forma Final. Na 2ª parte entram os sobreviventes e os divinos (chefes, sub-chefes e semideuses); se faltar gente para 64, quem tem mais Fama passa direto. Medo, Fama e Karma continuam.">Armagedom</button>
-        <button class="chip tip" data-fmt="torre" aria-pressed="false" hidden data-tip="Rei da Torre: um campeão sobe 10 andares, com a Vida cheia a cada luta. No topo, um chefe. Quem perde, morre.">Rei da Torre</button>
-      </div>
-      <select id="tFmt" hidden><option value="mata" selected>Mata-mata</option><option value="arma">Armagedom</option><option value="copa">Copa do Mundo</option><option value="torre">Rei da Torre</option></select>
-      <label class="note" for="tSize" id="lSize">Campeões</label>
-      <select id="tSize"></select>
-      <label class="note tip" data-tip="Morte na Arena: em algumas arenas, quem mata pode usar a arena para acabar com o adversário. Vale até o fim do torneio."><input type="checkbox" id="tMorte" checked> Morte na Arena</label>
-    </div>
-    <div class="bar" id="modesBar">
-      <span class="note">Modos do Uno:</span>
-      <label class="note mode tip" id="lAlien" data-tip="Modo Alien (Mata-mata de 16 ou 32): o Alien e o Predador entram. Quem perde para um Alien vira hospedeiro e nasce outro Alien. Se o primeiro Alien vencer, chega o Super Predador."><input type="checkbox" id="tAlien"> Modo Alien</label>
-      <label class="note mode tip" id="lCacador" data-tip="Modo Caçador de Recompensas (Copa e Mata-mata): todo vilão já começa procurado. Quem mata vira procurado. Quando as cabeças somam mais de 100 moedas, chegam os caçadores (Erron Black, Sol Badguy, Bayman e os Mercenários). Presos podem fugir da Prisão e voltar como renegados. Com o Modo Alien, vira a Caçada à Colmeia."><input type="checkbox" id="tCacador"> Modo Caçador de Recompensas</label>
-      <label class="note mode tip" id="lTempv" data-tip="Modo Temp V (só no Mata-mata): todo campeão começa o torneio com uma dose de Composto V na bolsa (na Divindade, ganha uma dose nova a cada fase). Na luta, quem usa tira cara ou coroa: 50% o dano dobra até o fim da luta, 50% perde metade da Vida. Os Aliens não recebem dose."><input type="checkbox" id="tTempv"> Modo Temp V</label>
-      <label class="note mode tip" id="lAmuleto" data-tip="Modo Amuleto de Shinnok (Mata-mata): o Quan Chi entra e um campeão recebe o amuleto (+6 Poder Mág. e Res. Mág.). Quem vence o portador fica com ele. Se o Quan Chi pegar o amuleto, sai com a Conquista do Quan Chi."><input type="checkbox" id="tAmuleto"> Modo Amuleto de Shinnok</label>
-    </div>
-    <p class="note" id="fmtInfo"></p>
-    <div class="picker" id="picker">
+        <div class="picker" id="picker">
       <div class="bar"><b id="pickCount">0 escolhidos</b><button class="chip" id="pickAll">Todos</button><button class="chip" id="pickNone">Limpar</button><button class="chip" id="pickRand">Sortear</button></div>
       <div class="chips" id="pickList"></div>
     </div>
-    <p class="note" id="criarInfo"></p>
-    <button class="btn big" id="btnTour">Começar torneio</button>
+        <p class="note" id="wzNo4">No Modo Livre o Uno sorteia os campeões. Para escolher quem entra, volte ao passo 2 e escolha "Escolher" em Campeões.</p>
+      </div>
+      <div class="wz-nav"><button class="btn ghost" id="wzBack">Voltar</button><button class="btn" id="wzNext">Avançar</button></div>
+    </div>
+    <aside class="wz-sum">
+      <h3>Resumo</h3>
+      <dl id="wzSum"></dl>
+      <p class="note" id="criarInfo"></p>
+      <button class="btn big" id="btnTour">COMEÇAR TORNEIO</button>
+    </aside>
   </div>
 </section>
 
 <section id="v-personagens">
   <div class="bar">
     <input class="search" id="pSearch" type="search" placeholder="Buscar campeão..." aria-label="Buscar campeão">
-    <button class="chip" id="pUnis" hidden>← Todos os universos</button>
+    <button class="chip" id="pUnis" hidden>Limpar busca</button>
     <span class="note" id="pCount"></span>
   </div>
+  <div class="pchips" id="pChips"></div>
   <div id="pBody"></div>
 </section>
 
@@ -500,11 +646,12 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 <div class="modal" id="mTorre" role="dialog" aria-modal="true"><div class="mbox mkbox twbox"><h2>Antes de subir</h2><p id="twSub"></p><div id="twBody"></div>
   <div class="btns"><button class="btn ghost" id="twSkip">Não quero nenhum</button></div></div></div>
 <div class="modal" id="mStory" role="dialog" aria-modal="true"><div class="mbox"><h2 id="stT"></h2><p id="stX" style="line-height:1.6;white-space:pre-line"></p><div class="btns"><button class="btn big" id="stGo">Vamos à luta!</button></div></div></div>
-<div class="modal" id="mMarket" role="dialog" aria-modal="true"><div class="mbox mkbox"><h2>Mercado da Convergência</h2><p id="mkSub"></p><div id="mkBody"></div>
+<div class="modal" id="mMarket" role="dialog" aria-modal="true"><div class="mbox mkbox"><h2>Mercado da Convergência</h2><p id="mkSub"></p><div class="mkhead" id="mkHead"></div><div class="mkgrid"><div id="mkBody"></div><aside class="mkq" id="mkQ"></aside></div>
   <div class="btns"><button class="btn" id="mkDone">Sair do mercado</button></div></div></div>
 <div class="modal" id="mOver" role="dialog" aria-modal="true"><div class="mbox overbox"><h2 id="overT"></h2><p id="overX"></p>
   <div class="btns"><button class="btn" id="overWatch">Assistir o resto</button><button class="btn ghost" id="overReport">Ver relatório</button><button class="btn ghost" id="overHome">Voltar ao início</button></div></div></div>
 
+<section id="v-ficha"><div id="fichaBody"></div></section>
 <section id="v-cartas">
   <div class="slots">
     <div class="slot" id="slotA">Clique numa carta</div>
@@ -543,6 +690,8 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 </section>
 
 <section id="v-torneio">
+  <div class="thead" id="tHead" hidden></div>
+  <div class="youp" id="youP" hidden></div>
   <div class="youbar" id="vlBar" hidden><button class="btn" id="vlNext">Próxima luta</button><span id="vlInfo" class="note"></span></div>
   <div class="bar" id="livreBar">
     <button class="btn ghost" id="btnNext" disabled>Jogar próxima luta</button>
@@ -595,95 +744,7 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 <section id="v-regras">
   <div class="rules">
   <h3 class="phase">Novidades da 2.2 (regras)</h3><ul><li><b>4 tipos de golpe:</b> Físico (Ataque × Defesa), Agarrão (não pode ser esquivado nem bloqueado; quem voa esquiva 50% e quem flutua 20%), Especial (Atq. Especial × Def. Especial) e Magia (Poder Mágico × Res. Mágica).</li><li><b>Crítico:</b> Sorte × 1,5% + Velocidade × 0,25% + Ataque × 0,15% (máximo 25%; com Fama, itens e passivas, até 35%). Dano em dobro.</li><li><b>Medo:</b> enfrentar quem causa medo dá os pontos dele (+1, +2 ou +3). Com 5 pontos você erra 25% dos golpes; com 10, 40%; com 15, 60%. Vencer quem causa medo tira metade dos pontos dele.</li><li><b>Fama (vale só no torneio):</b> vencer sub-chefe +1, chefe ou deus +2, matar chefe, deus ou titã +3; fugir −1. Com 3, 6 e 10 de fama: mais moedas por vitória, itens mais baratos e mais crítico.</li><li><b>Karma:</b> Lenda Pura (+25), Honrado (+15), Neutro, Cruel (−10) e Monstro (−20) mudam a Sorte, a Fama, o Medo e o preço do mercado. A IA pensa no karma antes de matar.</li><li><b>Bônus de classe:</b> Guerreiro +5% físico, Assassino +3% crítico, Atirador +5% especial, Tanque +10% Vida, Mago +5% Magia, e cada subclasse tem o seu.</li><li><b>Bolsa:</b> itens iguais ocupam 1 espaço; os 2 primeiros itens de fama não ocupam espaço. Bolsa 3, Mochila 5, Baú de Guerra 10, Baú Mímico 15.</li><li><b>Mercado:</b> 10 itens por fase; quanto mais compram, mais caro fica. Compra primeiro quem tem mais Fama, depois mais Velocidade, mais Sorte e menos Karma.</li></ul><h3 class="phase">Glossário dos estados</h3><div class="gloss"><div><b style="color:#f08a3c">Queimado</b><span>Perde 8 de Vida por turno. Na chuva, apaga em 1 rodada.</span></div><div><b style="color:#e24a3f">Sangrando</b><span>Perde 7 por turno e mais 5 quando age.</span></div><div><b style="color:#7bc96f">Envenenado</b><span>Perde 6 por turno; as curas fazem só metade. Antídoto ou Panaceia curam.</span></div><div><b style="color:#9bd34a">Corroído</b><span>Perde 5 por turno e tira Defesa.</span></div><div><b style="color:#8aa0ff">Dormindo</b><span>A cada turno, 25%, depois 50%, depois 100% de chance de acordar. Só um golpe crítico acorda.</span></div><div><b style="color:#f2b32b">Atordoado</b><span>Perde 1 turno.</span></div><div><b style="color:#7fd3f2">Congelado</b><span>Perde 1 turno; ao descongelar fica Lento.</span></div><div><b style="color:#f2e04a">Paralisado</b><span>50% de chance de não agir.</span></div><div><b style="color:#d68af2">Confuso</b><span>30% de chance de errar ou de se acertar.</span></div><div><b style="color:#ff8ac8">Encantado</b><span>Causa 20% menos de dano em quem encantou. A Encantadora também tem 20% por turno de o adversário não bater.</span></div><div><b style="color:#9aa1b2">Lento</b><span>−3 de Velocidade.</span></div><div><b style="color:#9aa1b2">Enfraquecido</b><span>−3 de Defesa.</span></div><div><b style="color:#c9cdd8">Fraturado</b><span>Só de agarrão: Lento e −3 de Defesa.</span></div><div><b style="color:#a86be8">Amaldiçoado</b><span>−2 em todos os atributos.</span></div><div><b style="color:#4a8fe7">Escorregadio</b><span>Pode tropeçar.</span></div><div><b style="color:#5fd39a">Fortalecido</b><span>Estado bom: +30% de dano.</span></div></div>
-  <h3 class="phase">Modos de jogo</h3>
-  <ul>
-    <li><b>Modo Livre:</b> você assiste. O Uno sorteia as lutas e o jogo controla todos os campeões. Você pode ver luta por luta, simular a fase ou simular até o fim, e escolhe as recompensas (Colecionador do Rugal, prêmios de quem vence Evil Ryu, Violent Ken e Killer Bee).</li>
-    <li><b>Modo Você Luta:</b> você escolhe um campeão (ou sorteia) e controla cada turno dele: ataque físico, especial, mágico ou uma habilidade. As outras lutas acontecem ao mesmo tempo e aparecem no "Enquanto isso...". As formas que fogem do controle (Evil Ryu) e os capturados pelo Bison lutam sozinhos.</li>
-    <li><b>Perdeu, morreu:</b> no Modo Você Luta, perder a luta é morrer. Depois você escolhe assistir o resto do torneio ou voltar ao início.</li>
-    <li><b>Matar ou Poupar:</b> quando você vence, decide o destino do rival. A escolha fica travada quando a regra manda: Shao Kahn e Kratos contra deuses só matam, rivalidades mortais só matam, amizades só poupam, Alien derrotado sempre morre. Matar ou poupar mexe no seu karma (veja Karma abaixo).</li>
-    <li><b>Restrições:</b> no Modo Alien você não pode ser o Alien nem o Predador. No Modo Amuleto de Shinnok você começa com o amuleto, ou escolhe ser o Quan Chi e caçá-lo.</li>
-    <li><b>Dificuldade Normal:</b> só campeões comuns, em todos os formatos. Chefes, sub-chefes e divinos (deuses, semideuses e titãs) não entram.</li>
-    <li><b>Dificuldade Divindade:</b> todos os campeões entram, com chefes, sub-chefes, divinos e a Krampus (se você já o liberou). Se você lutar, o Uno fortalece cada rival seu conforme o seu patamar: comum +3%, sub-chefe +5%, chefe +12% em todos os atributos e na Vida (para cada luta ficar perto de 50%).</li>
-  </ul>
-  <h3 class="phase">Formatos</h3>
-  <ul>
-    <li><b>Copa do Mundo (32):</b> 8 grupos de 4, montados por potes de Força. Nos grupos, todos lutam contra todos: vitória vale 1 ponto, ninguém morre, não tem karma e a Vida volta cheia a cada luta. Os 2 melhores de cada grupo passam. Empate: os empatados lutam entre si (2 empatados, 1 luta; 3, todos contra todos de novo) até o 1º e o 2º lugar estarem definidos. No Você Luta, se você não passar do grupo, tem que fazer a Copa de novo. Depois vem o mata-mata de 16, com todas as regras, disputa de 3º lugar e final.</li>
-    <li><b>Mata-mata (8, 16 ou 32):</b> chave sorteada no começo. Perdeu, saiu (nocaute ou morte). Disputa de 3º lugar. Todas as regras valem, e é o único formato com os modos do Uno.</li>
-    <li><b>Rei da Torre (10 andares):</b> um campeão sobe a torre (no Modo Livre, o Uno sorteia quem sobe). Andares 1 a 7: comuns (na Divindade, também sub-chefes). Andares 8 e 9: sub-chefes (Shang Tsung, Sagat, Jin, Quan Chi, Kratos, Vega, Balrog; a Krampus na Divindade, se liberado, chega com 1 ou 2 habilidades roubadas dos andares de baixo). Andar 10: um chefe (Shao Kahn, M. Bison, Gargos, Orochi ou Eyedol; na Divindade, também o True Devil Kazuya ou o Omega Rugal). A Vida volta cheia a cada andar. Quem perde, morre. Não tem karma, rivalidades, pontos do demônio nem troféus do Predador. As transformações acontecem normalmente. Os andares 1 a 7 vão do mais fraco ao mais forte. A Vida volta cheia a cada andar. Sem dinheiro: antes de cada andar, 3 itens sorteados e você escolhe 1 (ou nenhum); do 7º andar em diante saem mais Poção Grande, Panaceia e equipamentos. Bolsa de 3 espaços no Normal e 5 na Divindade (cheia, troca).</li>
-  </ul>
-  <h3 class="phase">Eventos</h3>
-  <ul>
-    <li><b>Natal Sombrio:</b> só jogando. Escolha Sub-Zero, Scorpion, Freddy Krueger, Sabrewulf, Spinal ou Kasumi. Mata-mata de 8 só com os campeões da lista do evento, com as regras de sempre. Quem vencer enfrenta a Krampus, o Castigo do Natal (titã), com a Vida restaurada. A Bênção do Natal fortalece o seu campeão só no evento.</li>
-    <li><b>Sininhos:</b> cada vitória sobre a Krampus vale um sininho 🔔 para aquele campeão. Perder não apaga os sininhos. Com 3 no mesmo campeão, a Krampus é liberado, e o evento não pode mais ser refeito.</li>
-    <li><b>Krampus liberado:</b> entra na Divindade (inclusive na Torre) como sub-chefe e semideus. Nunca mata: quem ele vence vai para o saco e sai do torneio vivo, e ele rouba uma habilidade (ativa ou passiva, no dado) de cada vítima. Quem vence a Krampus sempre o mata e herda tudo o que estava no saco, até o fim do torneio. O Kratos sempre o mata. Quando ele morre, só os Aliens rasgam o saco e voltam.</li>
-  </ul>
-  <h3 class="phase">Combate (Reforma das Habilidades)</h3>
-  <ul>
-    <li><b>Ordem:</b> quem tem mais Velocidade age primeiro (empate: sorteio). Alguns golpes fazem agir primeiro no turno seguinte.</li>
-    <li><b>Na sua vez:</b> o ataque normal (sem custo; cortante pode Sangrar, contundente pode Atordoar, 10%) ou uma das habilidades do campeão. Todos ganham +10 de Energia por turno.</li>
-    <li><b>Tipos de golpe:</b> Físico (usa Ataque contra Defesa), Agarrão (passa por bloqueios, contra-golpes e esquivas; pode Fraturar) e Especial (Atq. Especial contra Def. Especial). O Poder Mágico entrou no Atq. Especial e a Res. Mágica na Def. Especial.</li>
-    <li><b>Dano:</b> Ataque × 2 − Defesa do alvo (mínimo 5) × força do golpe, com variação de ±10%.</li>
-    <li><b>Elementos:</b> golpe forte contra o elemento do alvo: ×1,5 ("É super efetivo!"); fraco: ×0,5; imune: 0. Luz é forte contra Demônios, Mortos-vivos e Espectros. A ficha de cada campeão mostra contra quem ele é forte e fraco.</li>
-    <li><b>Golpe crítico:</b> 5% + Sorte, dano em dobro. Garantido no golpe contundente em quem está Congelado ou acabou de descongelar. Quebra o Fortificado e acorda quem dorme.</li>
-    <li><b>Esquiva:</b> cada ponto de Velocidade acima do rival dá +2% (até 20%). Graça 15%, Contorção 20%, Voar 12% (físicos e agarrões), Levitar 8% (físicos e especiais).</li>
-    <li><b>Estados de dano (no máximo 2 juntos):</b> Queimado −8 por turno · Sangrando −7 por turno e −5 quando age · Corroído −5 por turno e tira Defesa.</li>
-    <li><b>Perde a vez:</b> Atordoado e Congelado (1 turno; ao descongelar fica Lento e gelado) · Dormindo (2 turnos; um golpe acorda). Depois de perder a vez, fica imune no turno seguinte.</li>
-    <li><b>Outros estados:</b> Lento (−3 Velocidade) · Enfraquecido (−3 Defesa) · Fraturado (só de agarrão: Lento e −3 Defesa) · Amaldiçoado (−2 em tudo) · Paralisado (50% de não agir) · Confuso (30% de errar ou se acertar) · Provocado (+20% de dano, −3 Defesa) · Escorregadio (pode tropeçar) · Silenciado (só ataque normal) · Encantado (causa 20% menos de dano em quem encantou). Os estados duram até o fim da luta.</li>
-    <li><b>Sorte (1 a 5):</b> quase todos têm 3. Sorte 5: Ghostface, Faust e Kasumi. Sorte 4: Taki, Mai, Orchid, Cammy e Predador. Sorte 2: Shao Kahn, M. Bison, Rugal e Homelander. Sorte 1: Spinal e Freddy. Cada ponto dá +1% de crítico (base 5%), +3% de resistir a um estado (até 15%), +5% de achar algo na arena depois de vencer (moedas largadas a partir da 2ª luta, ou poções; as armas escondidas têm chance própria) e ajuda a fugir. Cada Trevo dá +1 (o mercado tem 2).</li>
-    <li><b>Fuga:</b> o Homelander é Covarde: perdendo e com menos de 25% de Vida, pode fugir no meio da luta. No fim de toda luta, quem perdeu ainda pode fugir: 10% + 4% por ponto de Sorte a mais que o vencedor + 10% se for mais rápido (Covarde +20%), de 0% a 40%. Chefes e Arrogantes nunca fogem. Não dá para fugir de rivalidade mortal, do Freddy (se terminou Dormindo), do Alien, do Krampus, do Shao Kahn e do Kratos contra deuses. Quem foge sai do torneio vivo, com tudo o que tinha. Não vale no Natal Sombrio nem na Torre.</li>
-  </ul>
-  <h3 class="phase">Torneio</h3>
-  <ul>
-    <li><b>Nocaute ou Morte:</b> no fim da luta, o vencedor mata com chance de Herói 10%, Anti-herói 35%, Vilão 60%. O Shao Kahn mata 100%. O Kratos sempre mata Deuses, Semideuses e Titãs. O Freddy sempre mata quem termina a luta Dormindo. Se não matar, é nocaute: sai do torneio vivo.</li>
-    <li><b>Karma:</b> herói começa com +10, anti-herói +5, vilão −5. Matar: −2 (rival: −1; Shang Tsung e Kratos contra quem não é deus: −3). Poupar: +1. O papel muda com folga: o vilão vira anti-herói ao chegar a +5; o anti-herói vira herói com +10; o herói vira anti-herói ao cair a +5; o anti-herói vira vilão com −5. O Bison perde 2 ao capturar o Ken ou a Cammy, e quem liberta ganha 2.</li>
-    <li><b>Rivalidades:</b> Scorpion × Sub-Zero, Kazuya × Heihachi, Jin × Heihachi, Chun-Li × M. Bison, Kitana × Shao Kahn, Orchid × Fulgore e Predador × Alien sempre se matam. A Cammy sempre mata o Bison, mas o Bison nunca mata a Cammy. Quan Chi × Scorpion: 80% de chance de um matar o outro. O Soldier Boy mata o Homelander em 80% das vezes (mesmo se ele fugir); o Homelander nunca mata o pai.</li>
-    <li><b>Amizades (nunca se matam):</b> Ryu × Ken, Ryu × Sagat, Ryu × Chun-Li, Chun-Li × Cammy, Sophitia Alexandra × Cassandra Alexandra, Sonya × Kitana, Sub-Zero × Sonya, Terry × Mai.</li>
-    <li><b>Lutas não oficiais:</b> invasões de Alien, chegada do Super Predador e capturados lutando antes do Bison. Quem vence recupera 40% da Vida e entra na luta oficial com essa Vida.</li>
-    <li><b>Karma:</b> todos têm karma de −10 a +10 (Herói começa em +6, Anti-herói em 0, Vilão em −6). +4 ou mais = Herói; −3 a +3 = Anti-herói; −4 ou menos = Vilão. Matar um herói −3, um anti-herói −2, um vilão −1; morte por rivalidade −1; matar em forma demoníaca −3; poupar +1 (poupar um vilão +2). O papel atual define a chance de matar. Shao Kahn, Orochi, Gargos e os Aliens não mudam. Formas e capturados (Violent Ken, Killer Bee, Evil Ryu...) mexem no karma do personagem original. Ryu com karma ruim tem mais chance de virar Evil Ryu.</li>
-    <li><b>Disputa de 3º lugar:</b> os dois perdedores da semifinal disputam o 3º lugar se estiverem vivos (luta normal, pode haver morte). Se só um estiver vivo, ele fica em 3º.</li>
-    <li><b>Quando alguém sai no meio da fase,</b> o Uno refaz o sorteio das lutas que faltam (sem W.O.).</li>
-  </ul>
-  <h3 class="phase">Dinheiro, mercado e itens (Copa do Mundo e Mata-mata)</h3>
-  <ul>
-    <li><b>Moedas de Uno:</b> cada campeão entra com 100 (Rico 200: Ken, Heihachi, Kazuya, Rugal, Bison, Shao Kahn, Homelander, Helena e Vega; Humilde 50: Ryu, Dhalsim e King). Vencer não cria moedas: quem mata fica com todas as moedas e itens do morto; quem poupa fica com metade das moedas e 1 ou 2 itens; quem foge leva tudo. Moedas novas: +15 por fase que o campeão passa vivo.</li>
-    <li><b>Mercado:</b> abre antes do torneio e no começo de cada fase, para todos, numa fila sorteada. A Poção de Vida e as bolsas sempre aparecem, mais 6 itens sorteados. Cada compra deixa o item 5% mais caro, sem limite; o item que ninguém compra fica 10% mais barato a cada fase. O Faust (Médico) paga 25% menos nas poções de Vida.</li>
-    <li><b>Bolsa:</b> Bolsa 3 espaços (todos começam com ela), Mochila 5 (80 moedas), Baú de Guerra 8 (180). Cada espaço guarda uma poção ou um equipamento.</li>
-    <li><b>Poções:</b> Poção de Vida (+60), Poção Grande (+120), Elixir (+50 de Energia), Bandagem (tira Sangrando e Corroído), Pomada Gelada (Queimado), Energético (Dormindo, Atordoado, Paralisado), Água Benta (Amaldiçoado, Confuso), Aquecedor (Congelado, Lento, Gelado), Panaceia (todos). Na luta, "Abrir bolsa": usar gasta a vez, sem limite por luta. Itens iguais ficam juntos num espaço só da bolsa (por exemplo, Poção de Vida ×3). O jogo usa sozinho abaixo de 35% de Vida ou para tirar um estado.</li>
-    <li><b>Equipamentos:</b> Luvas de Ferro (+2 Ataque), Armadura Leve (+2 Defesa), Pergaminho Antigo (+2 Atq. Esp.), Manto Encantado (+2 Def. Esp.), Botas Velozes (+2 Velocidade), Trevo de Quatro Folhas (+1 Sorte). Só existe 1 de cada: para ter um que já foi comprado, derrote quem está com ele. Todos os da bolsa valem ao mesmo tempo (combo).</li>
-    <li><b>Itens de personagem:</b> alguns campeões começam com o item deles (Copa, Mata-mata e Torre; não no Natal Sombrio). O item fica preso ao dono (ele nunca joga fora) e soma com os itens do mercado; quem vence o dono pode pegar. Martelo da Ira e Luva de Lâminas dão −3 de karma a quem pega; Porrete e Lâminas do Caos, −2; Escudos da Sophitia e da Cassandra, +2.</li>
-    <li><b>Traços:</b> Ganancioso (Balrog) e Saqueador (Spinal) levam todas as moedas mesmo poupando. Caridoso (King) doa metade do que ganha ao orfanato e ganha +1 de karma. Selvagem (Alien, Predalien, Riptor) não usa o mercado nem itens e luta com +10% de Vida.</li>
-    <li><b>Natal Sombrio:</b> evento fechado, sem dinheiro, itens e fuga.</li>
-  </ul>
-  <h3 class="phase">Arenas</h3>
-  <ul>
-    <li><b>Sorteio:</b> no começo do torneio as arenas vão para o baralho, são embaralhadas e cada luta da 1ª rodada cai numa arena. Depois de cada luta as arenas voltam ao baralho e são sorteadas de novo: você só descobre a próxima na hora. No Natal Sombrio a luta é sempre no Campanário do Krampus; depois de vencer o evento e liberar a Krampus, o Campanário entra no baralho dos outros torneios.</li>
-    <li><b>Coliseu de Uno</b> e <b>Templo do Olimpo:</b> sem efeito. <b>Mercado das Lanternas:</b> quem vence ganha +20 moedas além do que pega do derrotado. <b>Cemitério das Almas Errantes:</b> mortos-vivos e espectros (Spinal, Scorpion) +10 de Vida.</li>
-    <li><b>Distrito da Chuva Eterna:</b> sempre chove: Elétrico +10%, Fogo −10%, o Queimado apaga depois de 1 rodada. <b>Ponte Entre Reinos:</b> Fogo e Gelo +20%; estados negativos com +10% de chance; queimadura, sangramento e ácido tiram 50% a mais.</li>
-    <li><b>Armagedom:</b> 1ª parte com 32 comuns. O campeão enfrenta o Blaze, Forma Final, na Pirâmide de Argus (às vezes o Akuma aparece, mata o Blaze na hora e o campeão enfrenta o Akuma). Na 2ª parte voltam todos os vivos que não estão presos, o chefão se sobreviveu, os chefes, os sub-chefes e quem não jogou. Quem vence o Akuma jogando libera o Akuma na Divindade.</li>
-    <li><b>Prisão da Fortaleza de Uno</b> (Copa e Mata-mata): quem perde aqui não morre, fica preso e o vencedor leva tudo (até o Alien). No Modo Caçador, em toda luta aqui cada preso rola o dado: Sorte 4 ou 5 foge com 50% e volta como renegado; Sorte 3 ou menos, 5%.</li>
-    <li><b>Colmeia Xenomorfa:</b> quem não é Alien fica Corroído a luta inteira (5 de Vida por rodada, nenhum item ou habilidade cura). Alien e Predalien ganham a Brutalidade: +1 Ataque e +1 Atq. Esp.</li>
-  </ul>
-  <h3 class="phase">Progresso no torneio</h3>
-  <ul>
-    <li><b>Ryu:</b> +1 de Ataque por vitória (até +5). Com menos de 30% de Vida pode virar Evil Ryu (20% + 5% por vitória). Se o Evil Ryu cair, o Ryu se levanta com 50 de Vida e o oponente recupera 40.</li>
-    <li><b>Jin:</b> com menos de 10% de Vida, 50% de chance de virar Devil Jin (volta com 30%). Contra o Kazuya, os dois viram demônio no começo. Contra o True Devil Kazuya, vira Angel Jin.</li>
-    <li><b>Kazuya:</b> pontos do demônio: 1 por vitória, 2 por vencer o Jin, 0 se venceu com Despertar. Com 3 (Mata-mata de 8), 4 (de 16) ou 5 (de 32 e na Copa, contando a fase de grupos), vira True Devil Kazuya até o fim. Na Torre não vale ponto.</li>
-    <li><b>Rugal:</b> ao vencer, escolhe uma habilidade do derrotado. Se vencer o Orochi, vira Omega Rugal até o fim (perde 5 de Vida por turno).</li>
-    <li><b>Kratos:</b> ao matar um deus, ganha uma habilidade dele até o fim.</li>
-    <li><b>Predador:</b> +1 de Ataque por campeão que matar (troféu); no Modo Alien, +2 por Alien morto.</li>
-    <li><b>M. Bison:</b> se vencer o Ken sem matar, ele vira Violent Ken. Se vencer a Cammy, ela vira Killer Bee. Os capturados viram vilões e lutam pelo Bison: na luta seguinte dele, um capturado sorteado (50/50 se houver dois) entra primeiro. Se vencer, o Bison avança. Se perder, o adversário recupera 40% da Vida e enfrenta o Bison; o outro capturado continua com ele. Derrotada, a Killer Bee liberta a Cammy, que sai do torneio. Derrotado, o Violent Ken liberta o Ken, que volta ao torneio na fase seguinte (rival do Ryu). Se o Bison sair, todos se libertam.</li>
-    <li><b>Recompensas (o jogador escolhe):</b> quem vence o Evil Ryu: Intenção Assassina (+25% de chance de matar) ou Eco do Raging Demon · quem vence o Violent Ken: Mente Inquebrável ou Chama do Shoryuken · quem vence a Killer Bee: Mente Inquebrável ou Tática Militar.</li>
-  </ul>
-  <h3 class="phase">Modos do Uno</h3>
-  <ul>
-    <li><b>Modo Caçador de Recompensas</b> (Copa e Mata-mata; junta com o Amuleto): todo vilão começa procurado (cartaz MORTO, cabeça 25; chefes 50). Quem mata vira procurado (sub-chefe com 2 mortes, comum com 3): herói SÓ VIVO, anti-herói VIVO OU MORTO, vilão MORTO. Cada morte soma +20 na cabeça (+10 se o morto era herói). Quando as cabeças somam mais de 100 moedas, chegam os caçadores: Erron Black, Sol Badguy e Bayman (fora da chave) e nocauteados que voltam (Mercenários sempre). Eles emboscam os procurados antes das lutas oficiais. Mercenários causam +15% de dano em procurados. Vencer um procurado: Prender (vai para a Prisão; você escolhe os itens dele, o resto some) ou Matar. Fugitivos com Sorte 4 ou 5 voltam como renegados atrás do próprio item, de quem os prendeu ou do rival; chefes e Arrogantes tomam a vaga na chave. Com o Modo Alien: Caçada à Colmeia (o Predador Caçador chega quando a colmeia converte 3 e só caça Aliens; +15 de Vida e +1 de Ataque por Alien; ao cair, deixa a Armadura de Camuflagem na arena).</li>
-    <li><b>Modo Alien</b> (Mata-mata de 16 ou 32): o Alien e o Predador sempre entram, e o primeiro Alien começa com +10 em Ataque, Defesa, Atq. Esp., Def. Esp., Poder Mág., Res. Mág., Vida e Energia.
-      Quem perde para um Alien morre ou vira hospedeiro; nasce um novo Alien com uma habilidade da vítima, que invade a fase seguinte. Todo Alien derrotado morre; quem o mata ganha Sobrevivente (Predadores ganham +2 de Ataque por troféu).
-      Se o primeiro Alien vencer, chega o Super Predador. Se um Alien vencer um Predador sem matar, nasce o Predalien.
-      <b>Conquista dos Aliens:</b> só sobram Aliens. <b>Conquista do Predador:</b> todos os Aliens mortos por Predadores. Quando os Aliens acabam, os Predadores vão embora.</li>
-    <li><b>Modo Amuleto de Shinnok</b> (Mata-mata, qualquer tamanho): o Quan Chi sempre entra e um campeão sorteado recebe o amuleto (+6 Poder Mágico, +6 Res. Mágica). Nunca o Quan Chi, o Alien ou o Predador.
-      Quem vence o portador fica com o amuleto. Se o Quan Chi vencer o portador, pega o amuleto e sai do torneio: <b>Conquista do Quan Chi</b>.</li>
-  </ul>
+  <h3 class="phase">Como jogar</h3><ul><li><b>Modo Livre:</b> você assiste. O Uno sorteia as lutas e o jogo controla todos os campeões. Dá para ver luta por luta, simular a fase ou simular até o fim.</li><li><b>Modo Você Luta:</b> você escolhe um campeão (ou sorteia) e controla cada turno dele. As outras lutas acontecem ao mesmo tempo. No Você Luta, perder é morrer.</li><li><b>1 contra 1:</b> uma luta só: escolha os dois lutadores (ou embaralhe). Com Morte na Arena ligada, a luta cai numa arena que mata e termina com o golpe final.</li></ul><h3 class="phase">Formatos</h3><ul><li><b>Mata-mata:</b> 16 ou 32 campeões (64 só na Divindade). Perdeu, saiu: por nocaute ou morte. Disputa de 3º lugar se os dois estiverem vivos. Mercado antes do torneio e depois de cada fase.</li><li><b>Armagedom:</b> 1ª parte com 32 comuns (o Daegon é o único elite que pode entrar). O campeão sobe a Pirâmide de Argus e enfrenta o Blaze, Forma Final (às vezes o Akuma aparece). Na 2ª parte entram os sobreviventes e os divinos (chefes, sub-chefes e semideuses); se faltar gente para 64, quem tem mais Fama passa direto da primeira rodada. Medo, Fama e Karma continuam; o mercado abre entre as partes.</li><li><b>Normal e Divindade:</b> no Normal só entram os comuns; na Divindade entram também os chefes, sub-chefes, deuses e titãs. O Armagedom não tem Normal nem Divindade.</li><li><b>Morte na Arena:</b> liga e desliga no começo de cada torneio (já vem ligada). Em algumas arenas, quem vence pode usar a arena para acabar com o adversário.</li></ul><h3 class="phase">Combate</h3><ul><li><b>Turnos:</b> quem tem mais Velocidade age primeiro. Todos ganham +10 de Energia por turno. Cada campeão tem 3 ou 4 golpes; o golpe comum é grátis.</li><li><b>Físico:</b> Ataque contra Defesa. Contundente ou cortante.</li><li><b>Agarrão:</b> Ataque contra Defesa; não pode ser esquivado nem bloqueado e pode Fraturar. Quem voa esquiva 50% (30% contra quem também voa); quem flutua, 20% (15%).</li><li><b>Especial:</b> Atq. Especial contra Def. Especial.</li><li><b>Magia:</b> Poder Mágico contra Res. Mágica. Escudos e barreiras que pegam especiais também pegam magias.</li><li><b>Crítico:</b> Sorte × 1,5% + Velocidade × 0,25% + Ataque × 0,15% (até 25%). Com Fama, itens e passivas, até 35%. O crítico causa dano em dobro e é o único golpe que acorda quem está Dormindo.</li><li><b>Contra-golpe:</b> passiva de alguns campeões: 15% de chance de anular um golpe físico e devolver o dano. Não pega agarrões nem especiais.</li><li><b>Elementos:</b> golpe forte contra o elemento do alvo faz ×1,5 (É super efetivo!); fraco, ×0,5.</li><li><b>Bônus de classe:</b> Guerreiro +5% de dano físico · Assassino +3% de crítico · Atirador +5% de dano especial · Tanque +10% de Vida · Mago +5% de dano de Magia. Cada subclasse tem um bônus próprio (veja na ficha do campeão).</li></ul><h3 class="phase">Medo, Fama e Karma</h3><ul><li><b>Medo:</b> enfrentar quem causa medo dá os pontos dele (+1, +2 ou +3) já nessa luta. Com 5 pontos você erra 25% dos golpes; com 10, 40%; com 15, 60%. Vencer quem causa medo tira metade dos pontos dele. Alguns campeões nunca sentem medo.</li><li><b>Fama:</b> vale só dentro do torneio. Vencer sub-chefe +1, chefe ou deus +2, matar chefe, deus ou titã +3; fugir −1; perder para alguém bem mais fraco −1; itens de fama. Com 3, 6 e 10: +5, +10 e +20 moedas por vitória, itens 10%, 20% e 30% mais baratos e +2%, +4% e +6% de crítico. Com fama negativa, tudo fica 10% mais caro.</li><li><b>Karma:</b> herói começa com +10, anti-herói +5, vilão −5. Matar −2, poupar +1. Níveis: Lenda Pura (+25: +2 Sorte, +1 fama por vitória, nunca sente medo), Honrado (+15: +1 Sorte, poupar dá fama), Neutro, Cruel (−10: −1 Sorte, mercado +10%, causa medo) e Monstro (−20: −2 Sorte, mercado +20%, causa +2 de medo). A IA pensa no karma antes de matar.</li></ul><h3 class="phase">Torneio</h3><ul><li><b>Nocaute ou morte:</b> no fim da luta o vencedor decide se mata. Heróis quase nunca matam; vilões matam mais. Alguns sempre matam (Shao Kahn, Kratos contra deuses, Freddy contra quem dorme) e outros nunca (Pacifistas e quem fez Juramento). Quem não morre sai vivo.</li><li><b>Fuga:</b> quem está perdendo pode tentar fugir (−1 de fama). Chefes, Arrogantes, Predadores e os Implacáveis nunca fogem.</li><li><b>Rivalidades:</b> rivalidade de morte, de paz ou de chance mudam a chance de matar. Veja as rivalidades na ficha de cada campeão.</li></ul><h3 class="phase">Bolsa, mercado e itens</h3><ul><li><b>Bolsa:</b> tudo ocupa espaço, mas itens iguais ficam juntos num espaço só. Os 2 primeiros itens de fama não ocupam espaço. Bolsa 3, Mochila 5, Baú de Guerra 10 e Baú Mímico 15 (só existem 3, e ele morde).</li><li><b>Mercado:</b> 10 itens por fase. Quanto mais compram um item, mais caro ele fica. Compra primeiro quem tem mais Fama, depois mais Velocidade, mais Sorte e menos Karma. Existem 4 Trevos: cada compra dobra o preço dos outros. O Composto V custa 500.</li><li><b>Itens de campeão:</b> cada campeão começa com o próprio item. A maioria só sai matando o dono; alguns também saem no nocaute. Item que dá golpe: vendeu, perdeu o golpe.</li><li><b>Quem pode usar:</b> alguns itens pedem karma (escudos das irmãs: +3 ou mais; Escudo do Spinal: −3 ou pior), fama (Coroa: 3 ou mais) ou outra condição. O Machado do Shao e a Espada de Obsidiana deixam Lento quem não é o dono. Aliens nunca usam itens.</li><li><b>Itens escondidos:</b> algumas arenas escondem itens que só aparecem para quem tem Sorte suficiente. A Sorte pode passar de 5 com karma e itens.</li></ul><h3 class="phase">Eventos</h3><ul><li><b>Natal Sombrio:</b> só jogando, com Sub-Zero, Scorpion, Freddy Krueger, Sabrewulf, Spinal, Kasumi ou Ghostface. Mata-mata de 8; quem vence enfrenta a Krampus titã. Três sininhos no mesmo campeão libertam a Krampus. O karma conta.</li><li><b>O Grande Imperador Onaga:</b> só jogando, com o General Shao ou o General Kotal. Andares 1 a 7 com comuns do Mortal Kombat, depois o outro General, o Quan Chi, o Shang Tsung e o Onaga no topo. A cada 3 andares, escolha 1 entre 3 itens. Duas vitórias com um General liberam a forma Kahn dele.</li><li><b>Operação Shadaloo:</b> só com a Chun-Li. Quem ela derrota vai preso. Karma, medo e fama (a reputação na Interpol) valem. Cada Doll libertada vira campeã e entrega a arma dela à Chun-Li.</li></ul><h3 class="phase">Modos do Uno</h3><ul><li><b>Modo Alien:</b> Mata-mata de 32 ou 64 e Armagedom. Quem perde para o Alien vira Alien e herda uma habilidade. Se só restarem Aliens, eles vencem. Não combina com o Amuleto nem com o Temp V.</li><li><b>Modo Amuleto:</b> Mata-mata de 16, 32 ou 64 e Armagedom. Quem carrega o Amuleto de Shinnok ganha +6 de Poder Mágico e de Res. Mágica e causa medo. Se o Quan Chi pegar, Shinnok ressuscita e o torneio acaba.</li><li><b>Modo Caçador:</b> Mata-mata de 32 ou 64 e Armagedom. Quem tem karma negativo ganha cartaz de recompensa (25, 50 ou 100 moedas). A cada 3 cartazes entram 2 mercenários. Com o Modo Alien, os Predadores caçam as cabeças.</li><li><b>Modo Temp V:</b> só no Mata-mata de 32 ou 64. Antes de cada luta, todos tomam uma dose de Composto V: 50% dobra o dano, 50% perde metade da Vida.</li></ul><h3 class="phase">Transformações</h3><ul><li><b>Ryu:</b> com menos de 30% de Vida pode virar Evil Ryu (20% + 5% por vitória). Se o Evil Ryu cair, o Ryu se levanta.</li><li><b>Jin e Kazuya:</b> o Jin vira Devil Jin com pouca Vida; o Kazuya junta pontos do demônio (1 por vitória, 2 por vencer o Jin) e com 5 vira True Devil Kazuya.</li><li><b>Rugal:</b> vencendo o Orochi vira Omega Rugal.</li><li><b>M. Bison:</b> vencendo o Ken sem matar, cria o Violent Ken; vencendo a Cammy, a Killer Bee.</li><li><b>Generais:</b> o General Shao e o General Kotal viram Shao Kahn e Kotal Kahn ao achar o elmo da arena (o Elmo de Shao Kahn e o Elmo de Kotal Kahn).</li></ul>
   </div>
 </section>
 
@@ -858,6 +919,7 @@ Object.assign(AB,{
   contraPerfeito:{n:'Contra-ataque Perfeito',t:'A',c:30,k:'off',p:{cat:'fis',sub:'cont',m:1.4,st:['stun',.3]},x:'Físico contundente: dano ×1,4. 30% de chance de deixar o adversário Atordoado.'},
   marcaSono:{n:'Marca do Sono',t:'A',c:25,k:'off',p:{cat:'mag',m:.9,st:['sleep',.4]},x:'Magia da tatuagem: dano ×0,9. 40% de chance de deixar o adversário Dormindo.'},
   tatuagemMagica:{n:'Tatuagem Mágica',t:'P',x:'Bebeu o Elixir da Tatuagem: +3 de Res. Mágica e o golpe Marca do Sono até o fim do torneio.'},
+  cacadorColmeia:{n:'Caçador da Colmeia',t:'P',x:'O Predador mais forte: +20% de dano contra Aliens e Predalien.'},
   urroP:{n:'Urro do Predalien',t:'P',x:'A Fúria Yautja herdada do hospedeiro, misturada com o urro dele: causa medo.'},
   barreiraP:{n:'Barreira Sombria',t:'P',x:'Uma vez por luta, devolve automaticamente o primeiro golpe especial que receber para quem atacou.'},
   contraGolpeP:{n:'Contra-golpe',t:'P',x:'15% de chance de anular um golpe físico do adversário e devolver o dano. Não pega agarrões nem especiais.'},
@@ -913,7 +975,8 @@ Object.assign(KIT14,{
   'Rhina':{sex:'F',race:'Humano',el:[],imm:[],weak:[],res:[],norm:'cont',st:null,ab:[]},
   'Koldan':{sex:'M',race:'Humano',el:['Trevas'],imm:[],weak:[],res:[],norm:'cort',st:null,ab:[]}});
   Object.assign(AB,F22AB);for(const g in F22PATCH){const q=F22PATCH[g],a=AB[g];if(!a)continue;if(q.x)a.x=q.x;if(q.n)a.n=q.n;if(q.c!=null&&a.t!=='P')a.c=q.c;if(q.p){if(q.p.__spec)a.p={...q.p.__spec};else a.p=Object.assign(a.p||{},q.p);}}
-for(const n in F22){const k=KIT14[n];if(!k)continue;k.ab=[...F22[n].ab];k.st={...F22[n].st};if(F22[n].norm)k.norm=F22[n].norm;}})();
+for(const n in F22){const k=KIT14[n];if(!k)continue;k.ab=[...F22[n].ab];k.st={...F22[n].st};if(F22[n].norm)k.norm=F22[n].norm;}
+  if(KIT14['Predador']){const pr=KIT14['Predador'];KIT14['Predador Caçador']={...pr,ab:[...pr.ab,'cacadorColmeia'],st:pr.st?{...pr.st}:pr.st};}})();
 [...CARDS,...Object.values(FORMS)].forEach(c=>{const k=KIT14[c.n];if(!k)return;c.kit=k;c.ab=[...k.ab];if(k.st){Object.assign(c.st,k.st);c.forca=Object.values(c.st).reduce((a,b)=>a+b,0);}});
 // equilíbrio da 2.0
 {const BAL20={'Sonya Blade':{hp:215,st:{atk:14}},'Chun-Li':{hp:215},'Orchid':{hp:205,st:{sat:17}},'Ivy Valentine':{hp:210,st:{def:10}},'I-No':{hp:235,st:{mag:21}},'Gargos':{hp:280},
@@ -1089,6 +1152,7 @@ function* fightG(cA,cB,opt){
     if(has(d,'mascara')&&!d.fl.msc)dmg*=.85;
     const em=emult(o.el,d);dmg*=em;if(a.ifx&&a.ifx.dmg&&a.ifx.dmg!==1)dmg*=a.ifx.dmg;if(a.ifx&&a.ifx.alien&&isAlienF(d))dmg*=a.ifx.alien;if(a.t&&a.t.huntBonus)dmg*=a.t.huntBonus;if(AR.el&&o.el&&AR.el[o.el]&&!(d.ifx&&d.ifx.dry)&&!(a.ifx&&a.ifx.dry))dmg*=AR.el[o.el];if(AR.phys&&!esp)dmg*=AR.phys;if(a.fl&&a.fl.cv==='dbl')dmg*=2;if(a.ifx&&a.ifx.supe&&d.c&&d.c.u==='TB')dmg*=a.ifx.supe;if(a.ifx&&a.ifx.vs&&a.ifx.vs[d.name])dmg*=a.ifx.vs[d.name];if(has(a,'sangueSkarlet')&&d.dots.includes('bleed'))dmg*=2;
     if(a.ifx&&a.ifx.evil&&EVIL.includes(d.k.race))dmg*=a.ifx.evil;
+    if(has(a,'cacadorColmeia')&&isAlienF(d))dmg*=1.2;
     if(has(a,'cego'))dmg*=1.5;if(has(a,'arrogante'))dmg*=1.1;if(has(a,'furiaDemoniaca'))dmg*=1.15;if(has(a,'superarPai')&&d.c&&d.c.n==='Lau Chan')dmg*=1.15;
     if(has(a,'odioSatsui')&&a.hp<a.maxhp*.2)dmg*=1.3;if(has(a,'instintoLetal')&&stat(a,'spd')>stat(d,'spd'))dmg*=1.3;if(has(a,'faroSangue')&&d.dots.includes('bleed'))dmg*=1.15;
     if(has(a,'necromante')&&d.s.curse)dmg*=1.15;if(has(a,'sedeVinganca')&&d.t&&(d.t.kills||0)>0)dmg*=1.15;
@@ -1333,9 +1397,9 @@ function* fightG(cA,cB,opt){
 // ---------- ITENS, SORTE e traços da economia (v1.5) ----------
 const ITEMS={
  bolsa:{n:'Bolsa',k:'bag',slots:3,p:0,img:'bolsa',x:'A bolsa de todo campeão: 3 espaços.'},
- mimico:{n:'Baú Mímico',k:'bag',slots:10,p:0,img:'bau-mimico',noShop:true,x:'Achado na Masmorra. Troca a sua bolsa por 10 espaços... mas o baú está vivo: toda vez que você o abre para usar um item na luta, ele morde e você perde 10 de Vida.'},
+ mimico:{n:'Baú Mímico',k:'bag',slots:15,p:0,img:'bau-mimico',noShop:true,x:'Achado na Masmorra (só existem 3). Troca a sua bolsa por 15 espaços... mas o baú está vivo: toda vez que você o abre para usar um item na luta, ele morde e você perde 10 de Vida.'},
  mochila:{n:'Mochila',k:'bag',slots:5,p:80,img:'mochila',x:'Troca a bolsa por uma de 5 espaços.'},
- bau:{n:'Baú de Guerra',k:'bag',slots:8,p:180,img:'bau-de-guerra',x:'Troca a bolsa por uma de 10 espaços.'},
+ bau:{n:'Baú de Guerra',k:'bag',slots:10,p:180,img:'bau-de-guerra',x:'Troca a bolsa por uma de 10 espaços.'},
  vida:{n:'Poção de Vida',k:'pot',p:30,hp:60,img:'pocao-de-vida',x:'Recupera 60 de Vida.'},
  grande:{n:'Poção Grande',k:'pot',p:60,hp:120,img:'pocao-grande',x:'Recupera 120 de Vida.'},
  elixir:{n:'Elixir',k:'pot',p:25,en:50,img:'elixir',x:'Recupera 50 de Energia.'},
@@ -1550,7 +1614,7 @@ const isKramp=c=>!!(c&&c.krampus);
 // Natal Sombrio: quem pode jogar, quem pode aparecer no torneio, e a Bênção do Natal (ajustada para ~50% de vencer tudo)
 const NATAL_PLAY=['Sub-Zero','Scorpion','Freddy Krueger','Sabrewulf','Spinal','Kasumi','Ghostface'];
 const NATAL_FIELD=[...NATAL_PLAY,'Ryu','Ken Masters','Chun-Li','Taki','Sophitia Alexandra','Voldo','Ivy Valentine','King'];
-let NATAL_BLESS={'Sub-Zero':.21,'Freddy Krueger':.24,'Sabrewulf':.15,'Scorpion':.25,'Spinal':.21,'Kasumi':.47};
+let NATAL_BLESS={'Sub-Zero':.21,'Freddy Krueger':.24,'Sabrewulf':.15,'Scorpion':.25,'Spinal':.21,'Kasumi':.47,'Ghostface':.25};
 const TITA_COMUM=['Blaze'];const isDivine=c=>!!c.tit||(GOD_PAT.includes(c.pat)&&!TITA_COMUM.includes(c.n));
 function poolIds(diff){return [...Array(NB).keys()].filter(i=>diff==='divina'||!isDivine(CARDS[i]));}
 // Rei da Torre
@@ -2182,7 +2246,13 @@ CONQ.push(['paralisado','Paralisado de Medo','Um campeão chega a 15 pontos de m
  ['marcaKoldan','A Marca do Koldan','Alguém acha e bebe o Elixir da Tatuagem no Templo de Koldan.'],['devoradorAlmas','Devorador de Almas','O Shang Tsung rouba 3 habilidades no mesmo torneio.'],
  ['colmeiaPiramide','A Colmeia Sobe a Pirâmide','Armagedom com o Modo Alien: um Alien vence o Blaze, Forma Final.'],['mercenarios','Chegaram os Mercenários','Modo Caçador: os mercenários entram na caçada.'],
  ['tattoo','Assassino Tatuado','Um campeão do Tattoo Assassins vence um torneio.'],['passeDireto','Passe Direto','Armagedom: na 2ª parte, quem tem mais Fama passa direto da primeira rodada.']);
+CONQ.push(['cacaColmeia','Caçador da Colmeia','Modo Alien + Modo Caçador: o Predador Caçador mata um Alien.'],['panicoNatal','Pânico no Natal','Vença o Natal Sombrio jogando com o Ghostface.'],
+ ['bauCheio','Mímico Lotado','Alguém termina o torneio com o Baú Mímico cheio (15 espaços).']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  {const AL=n=>/Alien|Predalien/.test(n||'');
+   ok('cacaColmeia',(T.deaths||[]).some(d=>d.by==='Predador Caçador'&&AL(d.v)));
+   ok('panicoNatal',!!T.natal&&T.done&&T.player!=null&&T.champ===T.player&&CARDS[T.player]&&CARDS[T.player].n==='Ghostface');
+   ok('bauCheio',!!T.eco&&Object.keys(T.eco.bag||{}).some(i=>!T.dead.has(+i)&&ecoCap(T,+i)>=15&&slotN(T.eco.bag[i])>=15));}
   {const fe=Object.values(T.fear||{}),fa=Object.values(T.fame||{}),ka=Object.values(T.karma||{}),dv=Object.values(T.devor||{});
    ok('paralisado',fe.some(v=>v>=15));ok('lendaViva',fa.some(v=>v>=10));ok('lendaPura',ka.some(v=>v>=25));ok('monstro22',ka.some(v=>v<=-20));
    ok('shinnokVolta',!!T.shinnok);ok('marcaKoldan',Object.keys(T.tatu||{}).length>0);ok('devoradorAlmas',dv.some(l=>l.length>=3));
@@ -2410,7 +2480,7 @@ function ecoPhase0(T,E,ph){E.lastPh=ph;E.phaseN++;E.thinkN=0;ecoShopRest(T);
   if(T.deaths.length>=4&&!ecoExists(T,'lanterna'))E.offer.push('lanterna');for(const i of alive){const k=KAHN[CARDS[i].n];if(k&&kahnReady(T,i)&&!E.offer.includes(k.elmo)){E.offer.push(k.elmo);T.msgs.push(`O ${ITEMS[k.elmo].n} aparece no mercado: só o ${CARDS[i].n} pode comprar.`);}}if(E.bh&&!ecoExists(T,'chave'))E.offer.push('chave');
   if((E.phaseN-1)%3===0)E.smoke.stock=1;if(E.smoke.stock>0)E.offer.push('fumaca');if(E.resale&&E.resale.length){for(const id of E.resale)if(!E.offer.includes(id))E.offer.push(id);E.resale=[];}
   // todos passam no mercado em ordem sorteada; quem compra antes muda o preço para quem vem depois
-  const order=T.dolls?[T.climber]:shuffle(alive,T.rand).sort((a,b)=>(fame22(T,b)-fame22(T,a))||(combatSt(CARDS[b].st).spd-combatSt(CARDS[a].st).spd)||(ecoLuck(T,b)-ecoLuck(T,a))||((T.karma[a]??0)-(T.karma[b]??0))),k=T.player!=null?order.indexOf(T.player):-1;
+  const order=T.dolls?[T.climber]:shuffle(alive,T.rand).sort((a,b)=>(fame22(T,b)-fame22(T,a))||(combatSt(CARDS[b].st).spd-combatSt(CARDS[a].st).spd)||(ecoLuck(T,b)-ecoLuck(T,a))||((T.karma[a]??0)-(T.karma[b]??0))),k=T.player!=null?order.indexOf(T.player):-1;E.shopOrder=order;
   if(k<0){for(const i of order)ecoShop(T,i);}
   else{for(const i of order.slice(0,k))ecoShop(T,i);E.shopLater=order.slice(k+1);E.shopPending=true;E.shopPos=[k+1,order.length];}
   return ecoHunt(T,ph);}
@@ -2513,7 +2583,7 @@ function ecoFindOld(T,wi){const E=T.eco,AA=ARENAS[T.lastArena]||{};
   if(E&&AA.pool&&!trait(CARDS[wi],'selvagem')&&T.rand()<POOL_CH[Math.min(5,ecoLuck(T,wi))]){
     const free=AA.pool.filter(id=>id==='mimico'?!T.mimicoTaken&&E.cap[wi]<10:!ecoExists(T,id)&&!(ITEMS[id].wg&&E.bag[wi].some(x=>ITEMS[x]&&ITEMS[x].wg===ITEMS[id].wg)));
     if(free.length){const id=free[Math.floor(T.rand()*free.length)],nm=CARDS[wi].n;
-      if(id==='mimico'){T.mimicoTaken=true;E.cap[wi]=10;(E.mimico=E.mimico||{})[wi]=true;(T.armFound=T.armFound||[]).push(id);T.msgs.push(`${nm} abre um baú na ${AA.n}... e o baú abre a boca! É o BAÚ MÍMICO: agora a bolsa tem 10 espaços, mas ele morde (−10 de Vida) toda vez que for aberto na luta.`);return;}
+      if(id==='mimico'){T.mimicoTaken=true;E.cap[wi]=10;(E.mimico=E.mimico||{})[wi]=true;(T.armFound=T.armFound||[]).push(id);T.msgs.push(`${nm} abre um baú na ${AA.n}... e o baú abre a boca! É o BAÚ MÍMICO: agora a bolsa tem 15 espaços, mas ele morde (−10 de Vida) toda vez que for aberto na luta.`);return;}
       T._from=null;if(ecoTake(T,wi,[id])){E.st.armFound=(E.st.armFound||0)+1;(T.armFound=T.armFound||[]).push(id);T.msgs.push(`TESOURO! ${nm} encontra ${ITEMS[id].n} na ${AA.n}!`);return;}}}
   return ecoFind0(T,wi);}
 function ecoFind0(T,wi){const E=T.eco;if(!E||trait(CARDS[wi],'selvagem'))return;const A=T.lastArena,AA=ARENAS[A]||{},lk=ecoLuck(T,wi),R=T.rand,nm=CARDS[wi].n;
@@ -2566,7 +2636,7 @@ function bhAmbush(T,ph,inPh){const E=T.eco;if(!E||!E.bh||ph.kind!=='ko'||ph.name
     busy.add(r);busy.add(tg.to);ph.matches.unshift({a:r,b:tg.to,res:null,inv:true,hunt:true,ren:true,why:tg.k,tag:'Renegado (não oficial)'});E.st.renAmb++;added=true;
     T.msgs.push(`O renegado ${CARDS[r].n} embosca ${CARDS[tg.to].n} (${tg.k==='item'?'quer o item de volta':tg.k==='vinganca'?'vingança: foi quem o prendeu':'rival'}).`);}
   // Caçada à Colmeia: Modo Alien + Caçador; o Predador Caçador chega quando a colmeia já converteu 3
-  if(T.alienMode){if(E.pc==null&&!E.pcGone&&T.aliens>=3){const c={...PRED,i:CARDS.length,temp:true,key:'predCac',n:'Predador Caçador',img:'predador-cacador',orig:'Caçada à Colmeia',pred:true,pc:true};CARDS.push(c);E.pc=c.i;E.pcB={hp:0,atk:0};ecoAdd(T,c.i);E.st.pcIn++;
+  if(T.alienMode){if(E.pc==null&&!E.pcGone&&T.aliens>=3){const c={...PRED,ab:[...FORMS.predCac.ab],st:{...FORMS.predCac.st},i:CARDS.length,temp:true,key:'predCac',n:'Predador Caçador',img:'predador-cacador',orig:'Caçada à Colmeia',pred:true,pc:true};CARDS.push(c);E.pc=c.i;E.pcB={hp:0,atk:0};ecoAdd(T,c.i);E.st.pcIn++;
       T.msgs.push('CAÇADA À COLMEIA! A colmeia já converteu 3: chega o PREDADOR CAÇADOR, que só caça Aliens.');}
     if(E.pc!=null&&!T.dead.has(E.pc)&&!T.out.has(E.pc)&&!busy.has(E.pc)){const al=shuffle([...inPh].filter(i=>CARDS[i]&&CARDS[i].alien&&!busy.has(i)&&(CARDS[i].bornPh==null||CARDS[i].bornPh<E.phaseN)),T.rand)[0];
       if(al!=null){busy.add(al);ph.matches.unshift({a:E.pc,b:al,res:null,inv:true,hunt:true,pcHunt:true,tag:'Caçada à Colmeia (não oficial)'});added=true;T.msgs.push(`O Predador Caçador vai atrás de ${CARDS[al].n}.`);}}}
@@ -2662,7 +2732,7 @@ function fillSizes(){if(!['mata','arma'].includes($('#tFmt').value)){$('#tFmt').
   $('#fmtInfo').textContent=FMT_INFO[f]+(f==='copa'&&!esc?` Com ${np} campeões disponíveis nesta dificuldade, entram todos os sorteados.`:'')+' As regras completas estão na aba Regras.';
   $('#diffInfo').textContent=DIFF==='divina'?`${np} campeões no sorteio${krOk()?' (com a Krampus)':''}.`:`${np} campeões comuns no sorteio.`;renderPicker();updModes();}
 function tourSize(){const v=$('#tSize').value;return v==='esc'?picked.size:+v;}
-const sizeOk=(f,n)=>f==='copa'?n===32:f==='mata'?[8,16,32].includes(n):true;
+const sizeOk=(f,n)=>f==='copa'?n===32:f==='mata'?([16,32].includes(n)||(n===64&&DIFF==='divina')):true;
 function updModes(){const f=$('#tFmt').value,n=tourSize();$('#modesBar').hidden=f==='torre';
   for(const [k,id] of [['alien','tAlien'],['amuleto','tAmuleto'],['cacador','tCacador'],['tempv','tTempv']]){const ok=modeOk(k,f,n),el=$('#'+id),lb=$('#l'+id.slice(1));el.disabled=!ok;lb.classList.toggle('off',!ok);
     lb.title=ok?'':`${MODES[k].n}: só no ${MODES[k].fmts.map(x=>FMT[x]).join(' ou ')}, com ${MODES[k].min} campeões ou mais.`;}
@@ -2673,7 +2743,7 @@ function renderPicker(){const on=$('#tSize').value==='esc';$('#picker').classLis
   const pool=tourPool();for(const x of [...picked])if(!pool.includes(x))picked.delete(x);
   $('#pickList').innerHTML=pool.map(x=>`<button class="chip" data-i="${x}" aria-pressed="${picked.has(x)}">${pname(x)}</button>`).join('');
   const f=$('#tFmt').value,n=picked.size;
-  $('#pickCount').textContent=`${n} escolhido${n===1?'':'s'}`+(sizeOk(f,n)?'':f==='copa'?' (precisa de 32)':' (precisa de 8, 16 ou 32)');}
+  $('#pickCount').textContent=`${n} escolhido${n===1?'':'s'}`+(sizeOk(f,n)?'':f==='copa'?' (precisa de 32)':' (precisa de 16 ou 32)');}
 $('#tFmt').onchange=fillSizes;$('#tAlien').onchange=fillSizes;$('#tAmuleto').onchange=fillSizes;$('#tSize').onchange=()=>{renderPicker();updModes();};
 $('#pickList').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=b.dataset.i==='K'?'K':+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);renderPicker();updModes();};
 $('#pickAll').onclick=()=>{tourPool().forEach(x=>picked.add(x));renderPicker();updModes();};
@@ -2686,7 +2756,7 @@ function setBtns(){const off=!T||T.done||busy;['#btnNext','#btnPhase','#btnAll']
 $('#nextB').onclick=()=>{$('#nextBelow').hidden=true;(T&&T.mode==='voce'?$('#vlNext'):$('#btnNext')).click();};
 function newTour(){if($('#tFmt').value==='arma')return newArma();const f=$('#tFmt').value,sz=$('#tSize').value;let ids;const opt={diff:DIFF,alien:$('#tAlien').checked&&!$('#tAlien').disabled&&f==='mata',amuleto:$('#tAmuleto').checked&&!$('#tAmuleto').disabled&&f==='mata',cacador:$('#tCacador').checked&&!$('#tCacador').disabled&&(f==='mata'||f==='copa'),tempv:$('#tTempv').checked&&!$('#tTempv').disabled&&f==='mata'};
   if(f==='torre'){ids=[];if(DIFF==='divina'&&krOk())opt.krampus=true;}
-  else{if(sz==='esc'){if(!sizeOk(f,picked.size)){$('#criarInfo').textContent=`${FMT[f]} precisa de ${f==='copa'?'32':'8, 16 ou 32'} campeões. Você escolheu ${picked.size}.`;return;}ids=[...picked];}
+  else{if(sz==='esc'){if(!sizeOk(f,picked.size)){$('#criarInfo').textContent=`${FMT[f]} precisa de ${f==='copa'?'32':'16 ou 32'} campeões. Você escolheu ${picked.size}.`;return;}ids=[...picked];}
     else ids=shuffle(tourPool(),Math.random).slice(0,+sz);
     if(ids.includes('K')){ids=ids.filter(x=>x!=='K');opt.krampus=true;opt.krampusSlot=true;}}
   if(PLAY==='voce'&&ME==='K'&&!meBlock('K')){opt.player='K';opt.playerKr=true;if(f!=='torre'&&!opt.krampus){opt.krampus=true;opt.krampusSlot=true;ids=ids.slice(0,ids.length-1);}}
@@ -3008,9 +3078,9 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.2.0';
-const TITLES={eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
-const NAV_OF={arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
+const VERSION='2.2.1';
+const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
+const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   {const nv=NAV_OF[v]||v;document.querySelectorAll('#topnav [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===nv&&nv!=='menu'));document.querySelectorAll('.ctabs [data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));}
   if(v==='menu')try{renderHome();}catch(e){console.error(e);}if(v==='conquistas')try{renderConq();}catch(e){}
@@ -3129,7 +3199,7 @@ const NEWS={novas:[
   ['Dolls da Shadaloo','Enero, Février, März, Aprile, Satsuki e Juni viram campeãs quando são libertadas. Elas, a Cammy e a Killer Bee têm a passiva Animadoras da Shadaloo: +10% de Velocidade e 5% de esquiva.'],
   ['Samurai Shodown','Universo novo: o Kusaregedo, yokai canibal que sempre mata (mas dá para fugir dele) e cresce a cada morte. Arena Covil do Kusaregedo e o Osso do Kusaregedo, que só sai matando ele.'],
   ['Campeões novos','Yu (The Boxer), rápido e com muita Energia. Daegon, semideus e líder do Dragão Vermelho, na Divindade.'],
-  ['Masmorra e Cemitério dos Dragões','Duas arenas da Caverna do Dragão. Na Masmorra acham-se os equipamentos dos heróis (Arco do Hank, Escudo do Eric, Bastão da Diana, Capa da Sheila, Chapéu do Presto, Porrete do Bobby) e o Baú Mímico, que dá 10 espaços mas morde. No Cemitério, as 6 Relíquias: Espada, Tridente, Rede, Chicote, Cetro e Mangual.'],
+  ['Masmorra e Cemitério dos Dragões','Duas arenas da Caverna do Dragão. Na Masmorra acham-se os equipamentos dos heróis (Arco do Hank, Escudo do Eric, Bastão da Diana, Capa da Sheila, Chapéu do Presto, Porrete do Bobby) e o Baú Mímico, que dá 15 espaços mas morde. No Cemitério, as 6 Relíquias: Espada, Tridente, Rede, Chicote, Cetro e Mangual.'],
   ['Regras novas','Escudos não combinam: só dá para ter um. Ninguém mata o Orochi: ele é a própria força da Terra. Os eventos agora começam com a sua história.'],
   ['Conquistas novas','25 conquistas: do Armagedom, da Operação Shadaloo, do Kusaregedo, dos campeões novos, da Masmorra e do Cemitério.']];
  NEWS.breve=[['Operação Shadaloo, parte 2','As outras 6 Dolls invadem a prisão para soltar o M. Bison.'],['Versão para celular','O jogo no navegador do celular e, depois, um app Android com botão Atualizar.'],
@@ -3151,6 +3221,13 @@ const NEWS={novas:[
   ['Conquistas novas','11 conquistas: Paralisado de Medo, Lenda Viva, Lenda Pura, Monstro, Shinnok Ressuscitado, A Marca do Koldan, Devorador de Almas, A Colmeia Sobe a Pirâmide, Chegaram os Mercenários, Assassino Tatuado e Passe Direto.']];
  NEWS.breve=[['Equilíbrio (2.3)','O grande teste de equilíbrio, com ajustes nos campeões mais fortes e mais fracos.'],['Operação Shadaloo, parte 2','As outras 6 Dolls invadem a prisão para soltar o M. Bison.'],['Versão para celular','O jogo no navegador do celular e, depois, um app Android.'],
   ['Copa do Mundo e Rei da Torre','Os dois formatos voltam melhorados.'],['Forja dos Deuses','As armas de Zeus, Hades, Poseidon e outros deuses.'],['Universo DC','Superman, Batman e companhia chegam ao torneio.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.2',t,x]),...NEWS.antes];
+ NEWS.novas=[['Jogar em 4 passos','Formato, Regras, Modos e Campeões, um passo de cada vez, com o resumo do lado e o botão para começar.'],
+  ['Campeões','Todos os campeões numa grade só, com filtro por universo e busca. A ficha agora é uma página: item, rivalidades, karma inicial, fama, medo, crítico, golpes coloridos pelo tipo, passivas e atributos. Dá para passar para o próximo campeão.'],
+  ['Torneio, Mercado e Relatório','O torneio mostra o formato e os modos no topo e, no Você Luta, o seu painel com Medo, Fama, Karma, moedas, crítico e bolsa. O mercado mostra a fila de compra. O relatório abre com o campeão e os números do torneio.'],
+  ['Regras','A página de Regras foi reescrita com as regras da 2.2 (combate, Medo, Fama e Karma, bolsa e mercado, eventos e modos).'],
+  ['Correções','Baú de Guerra com 10 espaços e Baú Mímico com 15, como foi anunciado. Mata-mata escolhendo os campeões: 16 ou 32 (64 na Divindade). O Predador Caçador ganhou a passiva Caçador da Colmeia (+20% de dano contra Aliens). O Ghostface ganhou a Bênção do Natal.'],
+  ['Conquistas novas','Caçador da Colmeia, Pânico no Natal e Mímico Lotado.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -3386,6 +3463,125 @@ if(window.cvg&&window.cvg.update){const b=$('#btnUpd');b.hidden=false;
       else{b.textContent='Você já tem a mais nova';setTimeout(()=>{b.textContent='Atualizar';b.disabled=false;},2500);}}
     catch(e){b.textContent='Sem conexão';setTimeout(()=>{b.textContent='Atualizar';b.disabled=false;},2500);}};}
 renderFilters();renderGrid();renderSlots();renderForms();renderConq();fillSizes();
+
+// ===== 2.2.1: Jogar em passos =====
+(function(){let WZ=1;const v=$('#v-criar');if(!v)return;
+  const txt=sel=>{const e=$(sel);return e?e.textContent.trim():'';};
+  function wzSum(){const f=$('#tFmt').value,sz=$('#tSize');const so=sz&&sz.selectedOptions[0];const modes=[...v.querySelectorAll('.wz-mode:not(.wz-morte)')].filter(l=>{const i=l.querySelector('input');return i&&i.checked&&!i.disabled;}).map(l=>l.querySelector('b').textContent.replace('Modo ',''));
+    const play=PLAY==='voce'?'Você Luta':'Livre',fm=(typeof FMT!=='undefined'&&FMT[f])||f,dif=f==='arma'?'Armagedom':(DIFF==='divina'?'Divindade':'Normal');
+    const camp=$('#tSize').value==='esc'?`${picked.size} escolhidos`:(so?so.textContent:'');
+    const me=PLAY==='voce'?((txt('#meName')||'Aleatório').replace(/^Você:\s*/,'').replace(/\.$/,'')):'—';
+    const rows=[['Como jogar',play],['Formato',fm],['Dificuldade',dif],['Campeões',camp],['Morte na Arena',$('#tMorte').checked?'Ligada':'Desligada'],['Modos',modes.length?modes.join(', '):'Nenhum'],['Seu campeão',me]];
+    $('#wzSum').innerHTML=rows.map(([k,x])=>`<dt>${k}</dt><dd>${x}</dd>`).join('');
+    const sub={1:`${play} · ${fm}`,2:`${dif} · ${camp}`,3:modes.length?modes.join(', '):'Nenhum',4:PLAY==='voce'?me:($('#tSize').value==='esc'?camp:'Sorteados')};
+    for(const k in sub){const e=$('#wzS'+k);if(e)e.textContent=sub[k];}
+    const need4=PLAY==='voce'||$('#tSize').value==='esc';const n4=$('#wzNo4');if(n4)n4.hidden=need4;}
+  function wzGo(n){WZ=Math.max(1,Math.min(4,n));v.querySelectorAll('.wz-pane').forEach(p=>p.hidden=+p.dataset.pane!==WZ);
+    v.querySelectorAll('#wzSteps [data-wz]').forEach(b=>{const k=+b.dataset.wz;b.classList.toggle('on',k===WZ);b.classList.toggle('ok',k<WZ);});
+    $('#wzBack').style.visibility=WZ===1?'hidden':'visible';$('#wzNext').style.visibility=WZ===4?'hidden':'visible';wzSum();}
+  window.wzGo=wzGo;window.wzSum=wzSum;
+  $('#wzSteps').addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(b)wzGo(+b.dataset.wz);});
+  $('#wzBack').onclick=()=>wzGo(WZ-1);$('#wzNext').onclick=()=>wzGo(WZ+1);
+  v.addEventListener('click',()=>setTimeout(wzSum,0));v.addEventListener('change',()=>setTimeout(wzSum,0));
+  wzGo(1);
+})();
+
+// ===== 2.2.1: Campeões em grade + ficha em página =====
+let PLIST=[],FICHA_FROM='personagens';
+renderPers=function(){const q=$('#pSearch').value.trim(),seen=loadSeen(),forms=Object.values(FORMS);
+  const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const unis=Object.entries(UNI).filter(([k])=>baseCards().some(c=>c.u===k)||forms.some(f=>f.u===k));
+  $('#pChips').innerHTML=`<button data-pu=""${!pUni?' class="on"':''}>Todos<i>${baseCards().length}</i></button>`+unis.map(([k,u])=>`<button data-pu="${k}"${pUni===k?' class="on"':''}>${u.n}<i>${baseCards().filter(c=>c.u===k).length}</i></button>`).join('');
+  $('#pUnis').hidden=!q;
+  const inU=c=>!pUni||c.u===pUni,hit=c=>!q||norm(c.n).includes(norm(q));
+  const open=[...baseCards().filter(c=>inU(c)&&hit(c)),...forms.filter(f=>seen.has(f.key)&&inU(f)&&hit(f)),...(krOk()&&inU(KRAMPUS)&&hit(KRAMPUS)?[KRAMPUS]:[])];
+  const locked=q?[]:[...forms.filter(f=>!seen.has(f.key)&&pUni&&f.u===pUni),...(!krOk()&&(!pUni||pUni===KRAMPUS.u)?[KRAMPUS]:[])];
+  PLIST=open;const tot=NB+forms.length+1,un=NB+forms.filter(f=>seen.has(f.key)).length+(krOk()?1:0);
+  $('#pCount').textContent=q?`${open.length} encontrado${open.length===1?'':'s'}`:`${un} de ${tot} desbloqueados`;
+  $('#pBody').innerHTML=open.length||locked.length?`<div class="pgrid">${open.map(c=>persTile(c,false)).join('')}${locked.map(c=>persTile(c,true)).join('')}</div>`:'<p class="note">Nenhum campeão com esse nome neste universo. As formas especiais só aparecem depois de desbloqueadas.</p>';};
+$('#pChips').onclick=e=>{const b=e.target.closest('[data-pu]');if(!b)return;pUni=b.dataset.pu||null;renderPers();};
+$('#pUnis').onclick=()=>{$('#pSearch').value='';renderPers();};
+$('#pBody').onclick=e=>{const p=e.target.closest('[data-k]');if(!p||p.classList.contains('lock'))return;const k=p.dataset.k,c=k==='kr'?KRAMPUS:k.startsWith('f:')?FORMS[k.slice(2)]:CARDS[+k];openFicha(c);};
+const CATC={fis:['FÍSICO','var(--fis)'],esp:['ESPECIAL','var(--esp)'],mag:['MAGIA','var(--mag)'],grab:['AGARRÃO','var(--grab)']};
+function fichaHTML(c){const [tn]=tierOf(c.forca),u=UNI[c.u]||{n:c.orig,c:'#555'},cs=combatSt(c.st),luck=SORTE[c.n]??3,g=GUIA[c.n];
+  const k0=c.role==='v'?-5:c.role==='a'?5:10,fe=FEAR[c.n]||0,fa=FAME0[c.n]||0;
+  const crit=Math.round(100*Math.min(.25,luck*.015+cs.spd*.0025+cs.atk*.0015));
+  const chips=[u.n,`${c.cls} · ${c.sub}`,c.race,c.role?ROLE_N[c.role]:'',SEXN&&SEXN[c.sex]||'',c.pat!=='Mortal'?c.pat:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  const tiles=`<div><span>Karma inicial</span><b style="color:${k0>0?'#5fd39a':'#ff8a80'}">${k0>0?'+':''}${k0}</b><small>${ROLE_N[c.role||'h']}</small></div>`+
+    `<div><span>Fama inicial</span><b style="color:var(--gold)">${fa>0?'+'+fa:fa}</b><small>vale no torneio</small></div>`+
+    `<div><span>Causa medo</span><b style="color:${fe?'var(--mag)':'#9aa1b2'}">${fe?'+'+fe:'Não'}</b><small>${fe?'pontos de medo':'—'}</small></div>`+
+    `<div><span>Crítico base</span><b style="color:var(--accent)">${crit}%</b><small>Sorte, Vel. e Atq.</small></div>`;
+  const act=c.ab.filter(id=>AB[id]&&AB[id].t==='A'),pas=c.ab.filter(id=>AB[id]&&AB[id].t!=='A');
+  const gcard=(cat,cost,n,x)=>{const cc=CATC[cat]||['HABILIDADE','var(--gold)'];return `<div class="fg" style="--c:${cc[1]}"><div class="h"><em>${cc[0]}</em><small>${cost} de Energia</small></div><b>${n}</b><p>${x}</p></div>`;};
+  const golpes=(c.noNorm?'':gcard('fis',0,'Golpe comum',c.norm==='cort'?'Cortante: pode deixar Sangrando.':'Contundente: pode deixar Atordoado.'))+act.map(id=>{const a=AB[id];return gcard(a.p&&a.p.cat,a.c||0,a.n,a.x);}).join('');
+  const pass=pas.map(id=>`<div><b>${AB[id].n}</b><p>${AB[id].x}</p></div>`).join('');
+  const bars=[['Vida',c.hp,300],['Energia',c.en,160],['Ataque',cs.atk,25],['Defesa',cs.def,25],['Atq. Esp.',cs.sat,25],['Def. Esp.',cs.sdef,25],['Poder Mág.',cs.mag,25],['Res. Mág.',cs.res,25],['Velocidade',cs.spd,25],['Sorte',luck,5]].map(([n,v,m])=>`<div class="fbar"><span>${n}</span><i style="--w:${Math.min(100,Math.round(100*v/m))}%"></i><b>${v}</b></div>`).join('');
+  const its=Object.entries(ITEMS).filter(([id,it])=>it.own===c.n);
+  const item=its.map(([id,it])=>`<div class="fitem"><img src="${ITIMG(id)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${it.n}</b><p>${it.x||''}</p><small>${it.fame?'ITEM DE FAMA · ':''}${it.p?it.p+' MOEDAS':'NÃO SE VENDE'}</small></div></div>`).join('');
+  const rv=Object.keys(RIVAL).filter(k=>k.startsWith(c.n+'|')).map(k=>{const r=RIVAL[k],o=k.split('|')[1];const t=r.k==='paz'?['paz','PAZ']:r.k==='morte'?['morte','MORTE']:['chance',Math.round(r.p*100)+'%'];return `<div class="friv"><span><b>${o}</b><small>${r.x||''}</small></span><em class="${t[0]}">${t[1]}</em></div>`;}).join('');
+  return `<div class="fwrap"><aside class="faside"><div class="art" style="--u:${u.c}"><span class="mono">${initials(c.n)}</span>${pic(c)}</div>
+    ${item?`<div class="fbox"><h2>Item</h2>${item}</div>`:''}${rv?`<div class="fbox"><h2>Rivalidades</h2>${rv}</div>`:''}</aside>
+   <div class="fmain"><div><div class="fkick">${u.n} · ${c.tit||(c.form?'Forma especial':tn)}</div><h1 class="fname">${c.n}</h1>${g?`<p class="flead">${g.r}</p>`:''}<div class="fchips">${chips}</div></div>
+    <div class="ftiles">${tiles}</div>
+    ${c.how?`<p class="note"><b>Como surge:</b> ${c.how}</p>`:''}
+    <div class="fbox"><h2>Golpes</h2><div class="fgolpes">${golpes}</div></div>
+    ${pass?`<div class="fbox"><h2>Passivas</h2><div class="fpass">${pass}</div></div>`:''}
+    <div class="fbox"><h2>Atributos</h2><div class="fbars">${bars}</div></div>
+    ${g?`<div class="fbox"><h2>Guia do campeão</h2><p class="g-b" style="margin:0"><b>Bom:</b> ${g.b}</p><p class="g-m" style="margin:0"><b>Ruim:</b> ${g.m}</p></div>`:''}
+    ${elemHTML(c)}</div></div>`;}
+function openFicha(c){const i=PLIST.indexOf(c),pv=i>0?PLIST[i-1]:null,nx=i>=0&&i<PLIST.length-1?PLIST[i+1]:null;
+  $('#fichaBody').innerHTML=`<div class="ftop"><button class="lnk" id="fBack">← Todos os campeões</button><div class="nb">${pv?`<button id="fPrev">‹ ${pv.n}</button>`:''}${nx?`<button id="fNext">${nx.n} ›</button>`:''}</div></div>`+fichaHTML(c);
+  $('#fBack').onclick=()=>show('personagens');if(pv)$('#fPrev').onclick=()=>openFicha(pv);if(nx)$('#fNext').onclick=()=>openFicha(nx);
+  show('ficha');window.scrollTo(0,0);}
+openDetail=function(c){$('#detailBody').innerHTML=`<div class="fmodal">${fichaHTML(c)}</div>`;$('#mDetail').classList.add('on');};
+
+// ===== 2.2.1: Torneio, Mercado e Relatório =====
+function tHeadRender(){const h=$('#tHead'),y=$('#youP');if(!h)return;if(!T){h.hidden=true;y.hidden=true;return;}
+  const ph=curPhase(T),fm=T.natal?'Natal Sombrio':T.dragao?'O Grande Imperador Onaga':T.dolls?'Operação Shadaloo':T.arma?'Armagedom':(FMT[T.fmt]||T.fmt);
+  const n=(T.ids||[]).length,tags=[];
+  if(!T.natal&&!T.dragao&&!T.dolls&&!T.arma)tags.push(T.diff==='divina'?'Divindade':'Normal');
+  tags.push(T.mode==='voce'?'Você Luta':'Modo Livre');
+  if(!T.dragao&&!T.dolls)tags.push(T.noMorte?'Morte na Arena desligada':'Morte na Arena ligada');
+  const md=[];if(T.alienMode)md.push('Modo Alien');if(T.cacador)md.push('Modo Caçador');if(T.tempV)md.push('Modo Temp V');if(T.amuletoMode)md.push('Modo Amuleto');
+  h.innerHTML=`<h2>${fm}${n&&!T.dragao&&!T.dolls?' '+n:''}${ph?' · '+ph.name:''}</h2>`+tags.map(t=>`<span>${t}</span>`).join('')+md.map(t=>`<span class="hot">${t}</span>`).join('')+(T.done?'<span class="hot">Fim</span>':'');h.hidden=false;
+  const p=T.player;if(T.mode!=='voce'||p==null||!CARDS[p]){y.hidden=true;return;}
+  const c=CARDS[p],cs=combatSt(c.st),fe=(T.fear&&T.fear[p])||0,fa=(T.fame&&T.fame[p])||0,ka=T.karma[p],lv=ka!=null?KLV_N[KLV(ka)]:'—';
+  let luck=SORTE[c.n]??3;try{luck=ecoLuck(T,p);}catch(e){}
+  const crit=Math.round(100*Math.min(.35,Math.min(.25,luck*.015+cs.spd*.0025+cs.atk*.0015)+(fa>=10?.06:fa>=6?.04:fa>=3?.02:0)));
+  const bag=T.eco&&T.eco.bag?bagOf(T,p):[],G=[...new Set(bag)];
+  y.innerHTML=`<div class="who">VOCÊ · ${c.n.toUpperCase()}${T.out&&T.out.has(p)?' · FORA DO TORNEIO':''}</div>`+
+   `<div class="t"><span>Medo</span><b style="color:${fe>=5?'var(--accent)':'inherit'}">${fe}</b><small>${fe>=15?'erra 60%':fe>=10?'erra 40%':fe>=5?'erra 25%':'nada até 5'}</small></div>`+
+   `<div class="t"><span>Fama</span><b style="color:var(--gold)">${fa}</b><small>${fa>=10?'nível 3':fa>=6?'nível 2':fa>=3?'nível 1':'3 dá desconto e crítico'}</small></div>`+
+   (ka!=null?`<div class="t"><span>Karma</span><b style="color:${ka>=0?'#5fd39a':'#ff8a80'}">${ka>0?'+':''}${ka}</b><small>${lv}</small></div>`:'')+
+   (T.eco&&T.eco.m[p]!=null?`<div class="t"><span>Moedas</span><b>${T.eco.m[p]}</b><small>&nbsp;</small></div>`:'')+
+   `<div class="t"><span>Crítico</span><b style="color:var(--accent)">${crit}%</b><small>Sorte ${luck}</small></div>`+
+   (T.eco&&T.eco.bag?`<div class="t bag"><span>Bolsa · ${slotN(bag)} de ${ecoCap(T,p)} espaços</span><div>${G.map(id=>{const q=bag.filter(x=>x===id).length;return `<img src="${ITIMG(id)}" title="${ITEMS[id].n}${q>1?' ×'+q:''}" alt="">`;}).join('')||'<small>vazia</small>'}</div></div>`:'');
+  y.hidden=false;}
+{const _rb=renderBracket;renderBracket=function(){_rb.apply(this,arguments);try{tHeadRender();}catch(e){console.error(e);}};}
+{const _vs=vlStatus;vlStatus=function(){_vs.apply(this,arguments);try{tHeadRender();}catch(e){console.error(e);}};}
+{const _mr=mkRender;mkRender=function(){_mr.apply(this,arguments);try{
+  const E=T.eco,p=T.player,fa=(T.fame&&T.fame[p])||0,ka=T.karma[p],D=!!T.dolls;
+  const disc=fa>=10?'30% de desconto':fa>=6?'20% de desconto':fa>=3?'10% de desconto':fa<0?'tudo 10% mais caro':'sem desconto';
+  const lv=ka!=null?KLV(ka):'neutro',kp=lv==='monstro'?'preços +20%':lv==='cruel'?'preços +10%':'preço normal';
+  $('#mkHead').innerHTML=`<div><span>Fama</span><b style="color:var(--gold)">${fa}</b> <small>${disc}</small></div>`+(ka!=null?`<div><span>Karma</span><b style="color:${ka>=0?'#5fd39a':'#ff8a80'}">${ka>0?'+':''}${ka}</b> <small>${KLV_N[lv]} · ${kp}</small></div>`:'')+`<div><span>${D?'Fichas':'Moedas'}</span><b>${E.m[p]}</b></div>`;
+  const ord=(E.shopOrder||[]).filter(i=>CARDS[i]&&!trait(CARDS[i],'selvagem')),k=ord.indexOf(p);
+  $('#mkQ').innerHTML=D||!ord.length?'':`<h4>Fila de compra</h4><p>Mais Fama compra primeiro. Empate: mais Velocidade, depois mais Sorte, depois menos Karma.</p>`+ord.map((i,n)=>`<div class="q${i===p?' qme':n<k?' done':''}"><i>${n+1}</i><span>${CARDS[i].n}<small>Fama ${(T.fame&&T.fame[i])||0}</small></span><em>${i===p?'sua vez':n<k?'já comprou':'esperando'}</em></div>`).join('');
+  $('#mkQ').hidden=D||!ord.length;}catch(e){console.error(e);}};}
+{const _rh=reportHtml;reportHtml=function(T){let h=_rh.apply(this,arguments);try{
+  if(T.fmt==='torre'&&!T.dragao)return h;
+  const ch=T.champ,me=T.player,fm=T.natal?'Natal Sombrio':T.dragao?'O Grande Imperador Onaga':T.dolls?'Operação Shadaloo':T.arma?'Armagedom':(FMT[T.fmt]||T.fmt);
+  const k=[fm.toUpperCase()+(T.ids&&!T.dragao&&!T.dolls?' '+T.ids.length:''),T.natal||T.dragao||T.dolls||T.arma?'':(T.diff==='divina'?'DIVINDADE':'NORMAL')];
+  if(T.alienMode)k.push('MODO ALIEN');if(T.cacador)k.push('MODO CAÇADOR');if(T.tempV)k.push('MODO TEMP V');if(T.amuletoMode)k.push('MODO AMULETO');
+  const cn=ch!=null&&CARDS[ch]?CARDS[ch].n:null;
+  const title=T.conquest==='aliens'?'Os Aliens tomaram o torneio':me!=null&&ch===me?'Você é o campeão!':cn?`${cn} é o campeão!`:'Fim do torneio';
+  const kills=ch!=null&&T.killCount?(T.killCount[ch]||0):0;
+  const sub=cn?`${cn} levou o torneio ${kills?`matando ${kills} campeã${kills===1?'o':'os'}`:'sem matar ninguém'}.`+(me!=null&&ch!==me&&CARDS[me]?` Você jogou com ${CARDS[me].n}${T.dead.has(me)?' e morreu':''}.`:''):'';
+  const fights=(T.phases||[]).reduce((a,ph)=>a+ph.matches.filter(m=>m.res).length,0);
+  const surv=(T.kos||[]).filter(x=>x.vi!=null&&!T.dead.has(x.vi)).length;
+  const stats=[[(T.ids||[]).length,'lutadores'],[fights,'lutas'],[(T.deaths||[]).length,'mortes'],[surv,'saíram vivos'],[(T.conqGot||[]).length,'conquistas']];
+  const top=`<div class="rhero"><div class="k">${k.filter(Boolean).join(' · ')}</div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="rstats">${stats.map(([v,n])=>`<div><b>${v}</b><span>${n}</span></div>`).join('')}</div>`;
+  h=h.replace('<div class="report"><h3 class="phase">Fim do Torneio de Uno</h3>','<div class="report">'+top);
+  }catch(e){console.error(e);}return h;};}
 </script>
 </body>
 </html>
