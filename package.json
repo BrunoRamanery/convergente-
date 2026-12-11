@@ -1,7 +1,7 @@
 {
   "name": "convergencia",
   "productName": "Convergência",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Convergência: o Torneio de Uno",
   "author": "Bruno Ramanery",
   "main": "main.js",
