@@ -1,5 +1,5 @@
 {
-"version": "2.3.0",
+"version": "2.3.1",
 "files": {
 "img/ac-current.jpg": "c978833b6e6632fe0b662ffa570a4a10bc5c776a",
 "img/akuma.jpg": "c9ce1d85a39e4b8465d3be949b5d0e49b0162120",
@@ -243,6 +243,10 @@
 "img/violent-ken.jpg": "fc25ba59b7fa569842812d41d6bb7db4cfe732b8",
 "img/voldo.jpg": "97e553c3269057cda764036a1ed183fd99585dee",
 "img/yu.jpg": "75da1516e50f26ab06c5906eaa3ac92c5e6fd708",
-"index.html": "dc47fbb2c7189c5bdadbfaf7056eb8d98278545f"
+"index.html": "19542dad6e8cb9d2cb177c57abcf4ea2dee8afbe",
+"mock/base.css": "a73edb7f383a69520c85af70076a15a7e06ef735",
+"mock/luta.html": "fdf95c08725657ce083e05fafe075ff2a743ce16",
+"mock/mercado.html": "484ce8a39b10cb42350d48720eefd6dfa2d86e46",
+"mock/torneio.html": "90275dec3aed3f2e490caac122960e3adc9de5f3"
 }
 }

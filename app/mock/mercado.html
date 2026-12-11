@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.mk{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0d1017}
+.mk .bgimg{position:absolute;inset:0;background:url(../img/arenas/mercado-das-lanternas.jpg) center/cover;opacity:.16}
+.mk .in{position:relative;padding:22px 26px;display:flex;flex-direction:column;gap:16px}
+.mhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.mhead h1{font-size:34px}.mhead p{margin:4px 0 0;color:var(--mut)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.queue{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:rgba(242,179,43,.08);border:1px solid rgba(242,179,43,.35)}
+.queue b.n{font-family:var(--logo);font-weight:400;color:var(--gold);font-size:22px}
+.queue .who{display:flex;gap:8px;align-items:center;color:#c9cdd8;font-size:14px}
+.queue .pp{width:26px;height:26px}
+.queue .q2{margin-left:auto;font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs b{padding:8px 16px;border-radius:20px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}.tabs b.on{background:var(--ink);color:#111;border-color:var(--ink)}.tabs b i{font-style:normal;color:var(--mut);margin-left:6px;font-size:12px}
+.body{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.it{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px 14px;border-radius:14px;background:rgba(23,27,37,.92);border:1px solid var(--line);height:250px}
+.it img{width:92px;height:92px;object-fit:contain}
+.it h4{margin:2px 0 0;font-size:16px}.it p{margin:0;font-size:13px;color:var(--mut);line-height:1.35;height:36px;overflow:hidden}
+.it .pr{margin-top:auto;display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+.it .pr small{font-weight:600;font-size:12px}
+.it .tag{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:3px 7px;border-radius:6px;background:var(--panel2);color:var(--mut)}
+.it .cnt{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;background:rgba(242,179,43,.15);color:var(--gold)}
+.it.no{opacity:.55}.it.no .pr{color:#ff8a80}
+.it.hov{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;transform:translateY(-2px)}
+.it .buy{position:absolute;bottom:-1px;left:-1px;right:-1px;height:40px;border-radius:0 0 14px 14px;background:var(--gold);color:#111;font-family:var(--logo);display:flex;align-items:center;justify-content:center;font-size:14px}
+.sb{padding:5px 16px;border-radius:8px;background:var(--gold);color:#111;font-weight:800;font-size:13px}
+.it.has .pr{margin-top:auto}
+.up{color:#ff8a80;font-size:12px}
+.tip{position:absolute;z-index:5;width:330px;padding:16px;border-radius:14px;background:#0b0e14;border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}
+.tip .h{display:flex;gap:12px;align-items:center}.tip .h img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:var(--panel2)}
+.tip .h b{font-size:17px;display:block}.tip .h small{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.8px}
+.tip ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.4}
+.tip li{display:flex;gap:8px}.tip li i{font-style:normal;flex:none;width:20px}
+.tip .foot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{padding:16px;border-radius:14px;background:rgba(23,27,37,.94);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.box h3{font-size:16px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;position:relative}
+.slot img{width:70%;height:70%;object-fit:contain}.slot.f{border-style:solid;background:var(--panel2)}
+.slot em{position:absolute;bottom:3px;right:5px;font-style:normal;font-size:11px;font-weight:800;color:var(--gold)}
+.side .note{font-size:12.5px;color:var(--mut)}
+.foot2{display:flex;justify-content:flex-end;gap:10px}
+</style></head><body>
+<div class="top"><span class="logo">CONVERGÊNCIA</span><nav><b class="on">JOGAR</b><b>EVENTOS</b><b>CAMPEÕES</b><b>COLEÇÃO</b><b>REGRAS</b></nav></div>
+<div class="wrap"><div class="mk"><div class="bgimg"></div><div class="in">
+ <div class="mhead"><div><h1>Mercado</h1><p>Depois dos 16 avos de final · 10 itens nesta fase</p></div>
+  <div class="stats"><div class="tile"><span>Moedas</span><b>26</b><small>&nbsp;</small></div><div class="tile"><span>Fama</span><b style="color:var(--gold)">1</b><small>sem desconto</small></div><div class="tile"><span>Karma</span><b style="color:var(--ok)">+5</b><small>Neutro · preço normal</small></div><div class="tile"><span>Bolsa</span><b>1/3</b><small>2 espaços livres</small></div></div></div>
+ <div class="queue"><span>Você compra em</span><b class="n">3º</b><span class="who">Antes de você: <span class="pp" style="width:26px;height:26px"><img src="../img/sol-badguy.jpg"></span> Sol Badguy <span style="color:var(--mut)">(Fama 4)</span> · <span class="pp" style="width:26px;height:26px"><img src="../img/bayman.jpg"></span> Bayman <span style="color:var(--mut)">(Fama 2)</span></span><span class="q2">Ordem: Fama → Velocidade → Sorte → menos Karma</span></div>
+ <div class="tabs"><b class="on">Todos<i>10</i></b><b>Poções<i>4</i></b><b>Arremesso<i>2</i></b><b>Bolsas<i>2</i></b><b>Sorte<i>1</i></b><b>Equipamentos<i>1</i></b></div>
+ <div class="body"><div class="grid" style="position:relative">
+  <div class="it"><span class="tag">POÇÃO</span><img src="../img/itens/pocao-de-vida.png"><h4>Poção de Vida</h4><p>Recupera 60 de Vida.</p><div class="pr">🪙 40 <span class="up">▲ subiu</span></div><span class="sb">Comprar</span></div>
+  <div class="it no"><span class="tag">BOLSA</span><img src="../img/itens/mochila.png"><h4>Mochila</h4><p>Troca a bolsa por uma de 5 espaços.</p><div class="pr">🪙 88 <small>faltam 62</small></div></div>
+  <div class="it no"><span class="tag">BOLSA</span><img src="../img/itens/bau-de-guerra.png"><h4>Baú de Guerra</h4><p>Troca a bolsa por uma de 10 espaços.</p><div class="pr">🪙 180 <small>faltam 154</small></div></div>
+  <div class="it no"><span class="tag">POÇÃO</span><img src="../img/itens/panaceia.png"><h4>Panaceia</h4><p>Tira todos os estados ruins.</p><div class="pr">🪙 60 <small>faltam 34</small></div></div>
+  <div class="it no"><span class="tag">ARREMESSO</span><img src="../img/itens/frasco-de-acido.png"><h4>Frasco de Ácido</h4><p>Deixa o rival Corroído (ele pode esquivar).</p><div class="pr">🪙 35 <small>faltam 9</small></div></div>
+  <div class="it no"><span class="tag">SORTE</span><span class="cnt">2 à venda</span><img src="../img/itens/trevo-de-quatro-folhas.png"><h4>Trevo de Quatro Folhas</h4><p>+1 de Sorte. Existem 4 no jogo.</p><div class="pr">🪙 70 <small>faltam 44</small></div></div>
+  <div class="it hov no"><span class="tag">ARMA · NA LUTA</span><img src="../img/itens/oleo-de-veneno.png"><h4>Óleo de Veneno</h4><p>Envenena o golpe comum até o fim da luta.</p><div class="pr">🪙 40 <small>faltam 14</small></div></div>
+  <div class="it"><span class="tag">POÇÃO</span><img src="../img/itens/antidoto.png"><h4>Antídoto</h4><p>Tira Envenenado.</p><div class="pr">🪙 20</div><span class="sb">Comprar</span></div>
+  <div class="it"><span class="tag">POÇÃO</span><img src="../img/itens/energetico.png"><h4>Energético</h4><p>Acorda e tira Atordoado e Paralisado.</p><div class="pr">🪙 25</div><span class="sb">Comprar</span></div>
+  <div class="it no"><span class="tag">EQUIPAMENTO</span><img src="../img/itens/botas-velozes.png"><h4>Botas Velozes</h4><p>+2 de Velocidade até o fim do torneio.</p><div class="pr">🪙 90 <small>faltam 64</small></div></div>
+  <div class="tip" style="left:calc(75% - 4px);top:246px">
+   <div class="h"><img src="../img/itens/oleo-de-veneno.png"><div><b>Óleo de Veneno</b><small>ARMA · USADA NA LUTA</small></div></div>
+   <ul><li><i>🧪</i><span><b>O que faz:</b> até o fim da luta, o golpe comum tem <b>25% de chance de Envenenar</b> (−6 de Vida por turno e cura pela metade).</span></li>
+   <li><i>⚔️</i><span><b>Como usar:</b> na luta, pela Bolsa. Gasta a sua vez e some depois da luta.</span></li>
+   <li><i>🎯</i><span><b>Estados por golpe:</b> ocupa 1 dos 2 espaços do golpe comum. Dá para escolher em <b>Montar golpes</b>.</span></li>
+   <li><i>🎒</i><span>Ocupa 1 espaço da bolsa.</span></li></ul>
+   <div class="foot"><span>Você tem: 0</span><span>Faltam <b style="color:#ff8a80">14</b> moedas</span></div></div>
+ </div>
+ <div class="side"><div class="box"><h3>Sua bolsa · 1/3</h3><div class="slots"><div class="slot f"><img src="../img/itens/pocao-de-vida.png"><em>×2</em></div><div class="slot"></div><div class="slot"></div></div><p class="note">Passe o mouse num item para ver o que ele faz.</p><span class="btn gold">Montar golpes</span></div>
+ <div class="box"><h3>Procurados</h3><p class="note" style="margin:0">4 cartazes · cabeças somam 🪙 125. Veja no torneio.</p></div></div></div>
+ <div class="foot2"><span class="btn">Vender itens</span><span class="btn pri">TERMINAR COMPRAS</span></div>
+</div></div></div></body></html>

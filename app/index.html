@@ -489,8 +489,8 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 .mkhead{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
 .mkhead div{flex:1 1 140px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
 .mkhead span{display:block;font-size:12.5px;color:#9aa1b2}.mkhead b{font-family:var(--logo);font-weight:400;font-size:20px}.mkhead small{font-size:12px;color:#9aa1b2}
-.mkgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
-.mkgrid>#mkBody{flex:999 1 560px;min-width:0}
+.mkwrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.mkwrap>#mkBody{flex:999 1 560px;min-width:0}
 .mkq{flex:1 1 240px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto}
 .mkq h4{margin:0;font-family:var(--logo);font-weight:400;font-size:17px}
 .mkq p{margin:0;font-size:12.5px;color:#9aa1b2}
@@ -559,6 +559,126 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 .report .pod .pph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
 .rrow .mp{width:28px;height:28px;margin-right:4px}
 .report .dth .mp{width:28px;height:28px;margin-right:4px}
+
+/* ===== dica de item (passar o mouse) ===== */
+#itTip{position:fixed;z-index:9000;width:330px;padding:14px 16px;border-radius:14px;background:#0b0e14;border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.6);display:none;flex-direction:column;gap:9px;pointer-events:none;font-size:14px;line-height:1.4}
+#itTip.on{display:flex}
+#itTip .h{display:flex;gap:12px;align-items:center}#itTip .h img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:var(--panel2);flex:none}
+#itTip .h b{display:block;font-size:16.5px}#itTip .h small{color:var(--gold);font-weight:800;font-size:11.5px;letter-spacing:.8px}
+#itTip ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}#itTip li{display:flex;gap:8px}#itTip li i{font-style:normal;flex:none;width:20px}
+#itTip .ft{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#9aa1b2;border-top:1px solid var(--line);padding-top:7px}
+/* ===== mercado ===== */
+.mkbox{max-width:1240px!important}
+.mkq2{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(242,179,43,.08);border:1px solid rgba(242,179,43,.35);margin:0 0 12px;font-size:14px}
+.mkq2 b.n{font-family:var(--logo);font-weight:400;color:var(--gold);font-size:21px}
+.mkq2 .mp{width:24px;height:24px}.mkq2 .o{margin-left:auto;font-size:12.5px;color:#9aa1b2}
+.mktabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.mktabs button{padding:7px 15px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}.mktabs button.on{background:var(--ink);color:#111;border-color:var(--ink)}.mktabs i{font-style:normal;margin-left:6px;font-size:12px;opacity:.65}
+.mkgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:12px!important}
+.mkit{position:relative;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 12px 14px!important;border-radius:14px!important;background:rgba(23,27,37,.94)!important;border:1px solid var(--line)!important;min-height:236px;width:auto!important;transition:border-color .15s,transform .15s}
+.mkit:hover{border-color:var(--gold)!important;transform:translateY(-2px)}
+.mkit>img{width:84px!important;height:84px!important;object-fit:contain}
+.mkit .pr img{width:18px!important;height:18px!important}
+.mkit>b{font-size:15.5px}.mkit>small{font-size:12.5px;color:#9aa1b2;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mkit .pr{margin-top:auto;font-weight:800;font-size:16.5px}
+.mkit .ktag{position:absolute;top:9px;left:10px;font-size:10px;font-weight:800;letter-spacing:.8px;padding:3px 7px;border-radius:6px;background:var(--panel2);color:#9aa1b2}
+.mkit .cnt{position:absolute;top:9px;right:10px;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:rgba(242,179,43,.15);color:var(--gold)}
+.mkit.dim{opacity:.55}.mkit.dim .pr{color:#ff8a80}.mkit .falta{display:block;font-size:12px;font-weight:600}
+.mkit button.mini{background:var(--gold);color:#111;border:0;font-weight:800;padding:6px 18px;border-radius:8px}
+.mkit.dim button.mini{display:none}
+.mkside{display:flex;flex-direction:column;gap:12px}
+.mkside .mkbag{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mkside .mkslot{width:auto!important;min-width:0!important;min-height:96px}
+.mkside .mkslot img{max-width:100%}
+.mkside .mkslot{font-size:12px}
+.mkside h3{font-size:16px;margin:0}
+/* ===== torneio ===== */
+#tnow,#arenaBar{display:none!important}
+.tvs:not([hidden])~#vlBar #vlNext,.tvs:not([hidden])~#livreBar #btnNext{display:none}
+.tvs{position:relative;overflow:hidden;min-height:300px;padding:0!important;display:block!important;background:#0b0e14!important}
+.tvs[hidden]{display:none!important}
+.tvs .bgv{position:absolute;inset:0;background:var(--vbg) center/cover}
+.tvs .shv{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,20,.93) 0%,rgba(11,14,20,.5) 38%,rgba(11,14,20,.5) 62%,rgba(11,14,20,.93) 100%)}
+.tvs .inv{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;padding:22px 30px}
+.tvs .fv{display:flex;align-items:center;gap:18px}.tvs .fv.r{flex-direction:row-reverse;text-align:right}
+.tvs .fv .por{width:160px;height:206px;border-radius:14px;overflow:hidden;border:2px solid var(--line);flex:none;background:var(--u,#333)}
+.tvs .fv .por img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.tvs .fv.fme .por{border-color:var(--gold)}
+.tvs .fv .kk{font-size:11.5px;font-weight:800;letter-spacing:1.3px;color:#c9cdd8}.tvs .fv.fme .kk{color:var(--gold)}
+.tvs .fv h3{font-size:clamp(22px,2.6vw,30px);margin:4px 0}.tvs .fv p{margin:0;color:#c9cdd8;font-size:14px}
+.tvs .fv button{background:none;border:0;color:var(--gold);font-size:13px;font-weight:700;cursor:pointer;padding:6px 0}
+.tvs .mv{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.tvs .mv .vv{font-family:var(--logo);font-size:52px;color:var(--accent);line-height:1}
+.tvs .mv .ar{font-size:13px;color:#c9cdd8;max-width:240px}.tvs .mv .ar b{display:block;color:var(--ink);font-size:16px}
+.tvs .mv .go{width:220px;height:52px;font-size:17px;background:var(--accent);border:0;color:#fff;border-radius:12px;font-family:var(--logo);cursor:pointer}
+.tvs .mv .go:disabled{opacity:.5;cursor:default}
+.tvs .mv .sm{width:220px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(23,27,37,.9);color:var(--ink);font-weight:700;cursor:pointer}
+.ttabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 12px}
+.ttabs button{padding:10px 16px;background:none;border:0;border-bottom:2px solid transparent;color:#9aa1b2;font-weight:700;font-size:14.5px;cursor:pointer}
+.ttabs button.on{color:var(--ink);border-color:var(--accent)}.ttabs i{font-style:normal;margin-left:6px;padding:1px 7px;border-radius:10px;background:var(--panel2);font-size:12px}
+#v-torneio[data-tab="chave"] #meanwhile,#v-torneio[data-tab="chave"] #bhBoard{display:none}
+#v-torneio[data-tab="feed"] #bracket,#v-torneio[data-tab="feed"] #bhBoard{display:none}
+#v-torneio[data-tab="proc"] #bracket,#v-torneio[data-tab="proc"] #meanwhile{display:none}
+#itToast{position:fixed;right:22px;bottom:22px;z-index:8000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#itToast>div{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:12px;background:#0b0e14;border:1px solid #5fd39a;box-shadow:0 12px 30px rgba(0,0,0,.5);font-size:14px;animation:tin .25s ease}
+#itToast>div>img{width:34px;height:34px;object-fit:contain}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+/* ===== luta ===== */
+#tArena.arena{display:flex!important;flex-direction:column;gap:14px;max-width:none!important;width:100%!important;grid-template-columns:none!important}
+#v-torneio:has(#tArena:not(.off)) #vlBar,#v-torneio:has(#tArena:not(.off)) #tourInfo{display:none!important}
+#tArena.off{display:none!important}
+#tArena>.fstrip,#tArena>.fmain{width:100%;align-self:stretch;box-sizing:border-box}
+#tArena .fstrip{position:relative;display:grid;grid-template-columns:1fr minmax(220px,300px) 1fr;gap:16px;padding:16px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#0b0e14}
+#tArena .fstrip::before{content:'';position:absolute;inset:0;background:var(--abg,none) center 40%/cover;opacity:.5}
+#tArena .fstrip::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,20,.25),rgba(11,14,20,.95))}
+#tArena .fstrip>*{position:relative;z-index:1}
+#tArena .fpanel{display:flex!important;gap:14px;align-items:flex-start;padding:12px!important;border-radius:14px!important;background:rgba(15,18,25,.86)!important;border:1px solid var(--line)!important;min-height:0!important}
+#tArena .fpanel.you{border-color:var(--gold)!important}
+#tArena #tB.fpanel{flex-direction:row-reverse;text-align:right}
+#tArena .fpanel .art{width:118px!important;height:150px!important;aspect-ratio:auto!important;flex:none;border-radius:12px;overflow:hidden}
+#tArena .fpanel .art img{object-position:center 15%}
+#tArena .fpanel .badge{display:none}
+#tArena .fpanel .cbody{flex:1;min-width:0;padding:0!important;display:flex;flex-direction:column;gap:4px}
+#tArena .fpanel h3{font-size:21px;margin:0}
+#tArena .fpanel .tags,#tArena .fpanel .abs{display:none}
+#tArena .fpanel .uni{font-size:12.5px}
+#tArena .fpanel .meter.hp{height:12px}
+#tArena .fpanel .sts{display:flex;flex-wrap:wrap;gap:6px}
+#tArena #tB .sts{justify-content:flex-end}
+#tArena .fpanel .flk{margin-top:auto;font-size:12.5px;color:var(--gold);font-weight:700;cursor:pointer;background:none;border:0;padding:4px 0;text-align:inherit}
+#tArena .fmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+#tArena .fmid .rd{font-family:var(--logo);font-size:32px}
+#tArena .fmid small{color:#c9cdd8;font-size:13px}
+#tArena .fmid .logctl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:none!important;border:0!important;padding:0!important}
+#tArena .fmain{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:16px;align-items:start}
+#tArena .fact{display:flex;flex-direction:column;gap:12px}
+#tArena #actions:empty{display:none!important}
+#tArena .fact:has(#actions:empty):has(#tresult:empty):has(#nextBelow[hidden]){display:none}
+#tArena .fmain:has(.fact #actions:empty):has(#tresult:empty):has(#nextBelow[hidden]){grid-template-columns:1fr}
+#tArena #actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--gold)}
+#tArena #actions .who{grid-column:1/-1;font-family:var(--logo);font-size:16px}
+#tArena #actions .note{grid-column:1/-1}
+#tArena #actions .act{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;min-height:86px;padding:12px 14px!important;border-radius:12px!important;text-align:left;font-size:16.5px;font-weight:700}
+#tArena #actions .act small{font-size:13px;font-weight:500;color:#c9cdd8}
+#tArena #actions .act[data-bag],#tArena #actions .act[data-ai],#tArena #actions .act[data-back]{min-height:52px;align-items:center;justify-content:center;flex-direction:row;gap:10px;text-align:center}
+#tArena #actions .act[data-bag] small,#tArena #actions .act[data-ai] small,#tArena #actions .act[data-back] small{display:none}
+#tArena #actions .act.kill,#tArena #actions .act.spare,#tArena #actions .act[data-c]{min-height:96px;font-size:19px}
+#tArena #actions .gss{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+#tArena #actions .gss span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:#0b0e14;color:#ffcf6b}
+#tArena #actions .act.best{box-shadow:0 0 0 2px var(--gold)}
+#tArena #actions .act .tagb{position:absolute;top:-9px;right:10px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--gold);color:#111}
+#tArena #actions .act .hits{color:var(--gold);font-weight:800}
+#tArena .flog{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+#tArena .flog h4{margin:0;font-family:var(--logo);font-weight:400;font-size:14px}
+#tArena #tlog{max-height:460px!important;height:auto!important;overflow:auto;display:flex;flex-direction:column;gap:6px;background:none!important;border:0!important;padding:0!important}
+#tArena #tlog p{margin:0;font-size:14px;line-height:1.4;padding:6px 10px;border-radius:8px;background:#121620;border-left:3px solid var(--line)}
+#tArena #tlog p.round{background:none;border:0;font-family:var(--logo);font-size:12.5px;color:#9aa1b2;padding:2px 0}
+#tArena #tlog p.crit{border-color:var(--gold);background:rgba(242,179,43,.08)}
+#tArena #tlog p.status{border-color:#f2e04a}#tArena #tlog p.skill,#tArena #tlog p.buff{border-color:#5fd39a}#tArena #tlog p.dmg,#tArena #tlog p.hit{border-color:var(--fis)}#tArena #tlog p.ko{border-color:var(--accent);font-weight:700}
+#tArena #tresult:empty{display:none}
+#tArena #tresult{font-size:18px!important;font-weight:700;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+#tArena .bagcards{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+/* montar golpes: espaços */
+.gbx h4 .gsl{color:var(--gold);letter-spacing:2px;font-size:14px}
 </style>
 </head>
 <body>
@@ -692,7 +812,7 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 <div class="modal" id="mTorre" role="dialog" aria-modal="true"><div class="mbox mkbox twbox"><h2>Antes de subir</h2><p id="twSub"></p><div id="twBody"></div>
   <div class="btns"><button class="btn ghost" id="twSkip">Não quero nenhum</button></div></div></div>
 <div class="modal" id="mStory" role="dialog" aria-modal="true"><div class="mbox"><h2 id="stT"></h2><p id="stX" style="line-height:1.6;white-space:pre-line"></p><div class="btns"><button class="btn big" id="stGo">Vamos à luta!</button></div></div></div>
-<div class="modal" id="mMarket" role="dialog" aria-modal="true"><div class="mbox mkbox"><h2>Mercado da Convergência</h2><p id="mkSub"></p><div class="mkhead" id="mkHead"></div><div class="mkgrid"><div id="mkBody"></div><aside class="mkq" id="mkQ"></aside></div>
+<div class="modal" id="mMarket" role="dialog" aria-modal="true"><div class="mbox mkbox"><h2>Mercado da Convergência</h2><p id="mkSub"></p><div class="mkhead" id="mkHead"></div><div class="mkwrap"><div id="mkBody"></div><aside class="mkq" id="mkQ"></aside></div>
   <div class="btns"><button class="btn" id="mkDone">Sair do mercado</button></div></div></div>
 <div class="modal" id="mGolpes" role="dialog" aria-modal="true"><div class="mbox" style="max-width:980px"><button class="mclose" data-close aria-label="Fechar">×</button><h2>Montar golpes</h2><p class="note">Cada golpe aceita até <b>2 estados</b>. Ligue os que você quer: pode desligar até o estado do próprio golpe para usar o de um item. Golpes com vários acertos tentam os estados em cada acerto. Os outros bônus dos itens continuam valendo.</p><div id="golpesBody"></div><div class="btns"><button class="btn ghost" id="gAuto">Escolha automática</button><button class="btn" data-close>Pronto</button></div></div></div>
 <div class="modal" id="mOver" role="dialog" aria-modal="true"><div class="mbox overbox"><h2 id="overT"></h2><p id="overX"></p>
@@ -738,8 +858,8 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 
 <section id="v-torneio">
   <div class="thead" id="tHead" hidden></div>
-  <div class="tvs" id="tVs" hidden></div>
   <div class="youp" id="youP" hidden></div>
+  <div class="tvs" id="tVs" hidden></div>
   <div class="youbar" id="vlBar" hidden><button class="btn" id="vlNext">Próxima luta</button><span id="vlInfo" class="note"></span></div>
   <div class="bar" id="livreBar">
     <button class="btn ghost" id="btnNext" disabled>Jogar próxima luta</button>
@@ -2333,7 +2453,9 @@ CONQ.push(['cacaColmeia','Caçador da Colmeia','Modo Alien + Modo Caçador: o Pr
  ['bauCheio','Mímico Lotado','Alguém termina o torneio com o Baú Mímico cheio (15 espaços).']);
 CONQ.push(['tesouroTita','Tesouro do Titã','Alguém acha na arena os itens que o Orochi deixou para trás.'],['arsenal','Arsenal Montado','Você Luta: vença o torneio com um golpe montado com 2 estados de itens.']);
 CONQ.push(['altaVoltagem','Alta Voltagem','O A.C. Current vence um torneio.'],['mestreContra','Mestre do Contra-golpe','Um campeão com Contra-golpe vence um torneio.']);
+CONQ.push(['primeiroFila','Primeiro da Fila','Você Luta: seja o primeiro a comprar no mercado.'],['gastador','Cliente de Ouro','Você Luta: gaste 300 moedas no mercado num só torneio.']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  ok('primeiroFila',!!T.firstLine);ok('gastador',(T.spent||0)>=300);
   {const ch=T.champ!=null&&CARDS[T.champ]?CARDS[T.champ]:null;ok('altaVoltagem',!!ch&&ch.n==='A.C. Current');ok('mestreContra',!!ch&&(ch.ab||[]).includes('contraGolpeP'));}
   ok('tesouroTita',!!T.dropFound);
   ok('arsenal',T.mode==='voce'&&T.player!=null&&T.champ===T.player&&!!(T.stPick&&T.stPick[T.player])&&Object.values(T.stPick[T.player]).some(a=>(a||[]).filter(x=>!['own','own2','chama'].includes(x)).length>=2));
@@ -2462,7 +2584,8 @@ function ecoPrice(T,id,i){const it=ITEMS[id];if(id==='fumaca')return 50*Math.pow
 function ecoAlive(T){const all=[...T.ids,...CARDS.slice(NB).map(c=>c.i)].filter((i,k,a)=>a.indexOf(i)===k&&!T.out.has(i));for(const i of all)ecoAdd(T,i);return all;}
 // compra (o jogador e a IA usam a mesma função)
 function ilog(T,o){const ph=T.phases&&T.phases.length?curPhase(T):null;(T.ilog=T.ilog||[]).push({ph:ph?ph.name:'Início',...o});}
-function ecoBuy(T,i,id){const E=T.eco,it=ITEMS[id],bag=E.bag[i];if(!E.offer.includes(id))return 'O item não está no mercado nesta fase.';const pr=ecoPrice(T,id,i);
+function ecoBuy(T,i,id){if(T&&i===T.player){const _p=ecoPrice(T,id,i),_r=ecoBuy0(T,i,id);if(!_r)T.spent=(T.spent||0)+_p;return _r;}return ecoBuy0(T,i,id);}
+function ecoBuy0(T,i,id){const E=T.eco,it=ITEMS[id],bag=E.bag[i];if(!E.offer.includes(id))return 'O item não está no mercado nesta fase.';const pr=ecoPrice(T,id,i);
   if(trait(CARDS[i],'selvagem'))return 'Selvagem não usa o mercado.';if(!canUse22(T,i,id))return 'Você não pode usar este item.';if(E.m[i]<pr)return 'Moedas insuficientes.';if(it.only&&CARDS[i].n!==it.only)return `Só o ${it.only} pode comprar.`;if(it.wg&&bag.some(x=>x!==id&&ITEMS[x]&&ITEMS[x].wg===it.wg))return it.wg==='escudo'?'Escudos não combinam: você já tem um.':'Não combina com um item que você já tem.';if(it.kahn){if(!kahnReady(T,i))return 'Ainda não: precisa de 6 mortes, na Divindade, com a forma liberada.';E.m[i]-=pr;E.offer=E.offer.filter(x=>x!==id);E.st.spent+=pr;(E.spentBy=E.spentBy||{})[i]=(E.spentBy[i]||0)+pr;ilog(T,{k:'buy',w:i,id,p:pr});kahnBecome(T,i,'mercado');return null;}if(it.wg&&bag.some(x=>ITEMS[x]&&ITEMS[x].wg===it.wg))return 'Só dá para carregar uma destas armas: Martelo da Ira, Machado do General Shao ou Espada de Obsidiana.';
   if(it.k==='bag'){if(it.slots<=E.cap[i])return 'Você já tem uma bolsa igual ou maior.';E.cap[i]=it.slots;}
   else{if(slotN(bag)>=ecoCap(T,i)&&!bag.includes(id))return 'A bolsa está cheia.';if(['eq','esc','sig','arm'].includes(it.k)){E.offer=E.offer.filter(x=>x!==id);}if(it.k==='sig')sigKarma(T,i,id);if(id==='fumaca'){E.smoke.stock=0;E.smoke.sold++;}bag.push(id);if(it.k==='eq'&&!E.eq[i])E.eq[i]=id;}
@@ -2570,7 +2693,7 @@ function ecoPhase0(T,E,ph){E.lastPh=ph;E.phaseN++;E.thinkN=0;ecoShopRest(T);
   // todos passam no mercado em ordem sorteada; quem compra antes muda o preço para quem vem depois
   const order=T.dolls?[T.climber]:shuffle(alive,T.rand).sort((a,b)=>(fame22(T,b)-fame22(T,a))||(combatSt(CARDS[b].st).spd-combatSt(CARDS[a].st).spd)||(ecoLuck(T,b)-ecoLuck(T,a))||((T.karma[a]??0)-(T.karma[b]??0))),k=T.player!=null?order.indexOf(T.player):-1;E.shopOrder=order;
   if(k<0){for(const i of order)ecoShop(T,i);}
-  else{for(const i of order.slice(0,k))ecoShop(T,i);E.shopLater=order.slice(k+1);E.shopPending=true;E.shopPos=[k+1,order.length];}
+  else{for(const i of order.slice(0,k))ecoShop(T,i);E.shopLater=order.slice(k+1);E.shopPending=true;E.shopPos=[k+1,order.length];if(k===0&&T.mode==='voce')T.firstLine=true;}
   return ecoHunt(T,ph);}
 function ecoShopRest(T){const E=T.eco;if(!E||!E.shopLater)return;const l=E.shopLater;E.shopLater=null;E.shopPending=false;for(const i of l)if(!T.out.has(i))ecoShop(T,i);}
 function ecoWanted(T){const E=T.eco;return Object.keys(E.post).map(Number).filter(i=>!T.out.has(i)||(E.ren&&E.ren.has(i)&&!E.prison.has(i)&&!T.dead.has(i)));}
@@ -3182,7 +3305,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.3.0';
+const VERSION='2.3.1';
 const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -3345,6 +3468,13 @@ const NEWS={novas:[
   ['A.C. Current','Raio da Tatuagem ×1,5 com 50% de Paralisado, Choque de Contato ×1,35 com 60%, e a passiva nova Sobrecarga (+25% de dano em quem está Paralisado).'],
   ['Torneio com retratos','O chaveamento mostra o retrato de cada lutador e quem venceu, levou nocaute, morreu ou fugiu. Cartão da próxima luta com os dois frente a frente. Pódio e mortes do relatório com retratos.'],
   ['Conquistas novas','Alta Voltagem e Mestre do Contra-golpe.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.3.0',t,x]),...NEWS.antes];
+ NEWS.novas=[['Mercado novo','Cartões do mesmo tamanho, filtros por tipo, itens repetidos juntos, quanto falta para comprar, a fila de compra numa faixa só e a sua bolsa sempre ao lado.'],
+  ['Passe o mouse nos itens','No mercado, na bolsa e na luta: aparece o que o item faz, como usar, os estados que ele dá em cada golpe, a fama e quantos você tem.'],
+  ['Torneio novo','Cartão grande com os dois lutadores, a arena de fundo e o botão de lutar. Chaveamento, "O que aconteceu" e Procurados em abas. Avisos rápidos ao comprar.'],
+  ['Luta nova','Os dois lutadores no topo sobre a arena, golpes grandes com os estados de cada um, quantos acertos e a sugestão da IA. A narração mostra o mais novo em cima.'],
+  ['Montar golpes','Mostra os 2 espaços de estado de cada golpe (● cheio, ○ livre).'],
+  ['Conquistas novas','Primeiro da Fila e Cliente de Ouro.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -3719,7 +3849,7 @@ $('#golpesBody').addEventListener('change',e=>{const i=e.target.closest('input[d
   if(on.length>2){i.checked=false;const w=bx.querySelector('.warn');w.hidden=false;setTimeout(()=>w.hidden=true,2200);return;}
   T.stPick=T.stPick||{};T.stPick[T.player]=T.stPick[T.player]||{};T.stPick[T.player][gid]=on;i.closest('label').classList.toggle('off',!i.checked);});
 $('#gAuto').onclick=()=>{if(T&&T.stPick)delete T.stPick[T.player];openGolpes();};
-function gBtnHTML(){if(!T||T.mode!=='voce'||T.player==null||(T.out&&T.out.has(T.player)))return '';const novo=gItemsN(T,T.player)>(T._gN||0);return `<button class="gbtn${novo?' novo':''}" onclick="openGolpes()">Montar golpes${novo?' · novo efeito!':''}</button>`;}
+function gBtnHTML(){if(T&&T.player!=null&&T._gN==null){try{T._gN=gItemsN(T,T.player);}catch(e){}}if(!T||T.mode!=='voce'||T.player==null||(T.out&&T.out.has(T.player)))return '';const novo=gItemsN(T,T.player)>(T._gN||0);return `<button class="gbtn${novo?' novo':''}" onclick="openGolpes()">Montar golpes${novo?' · novo efeito!':''}</button>`;}
 {const _th=tHeadRender;tHeadRender=function(){_th.apply(this,arguments);try{const y=$('#youP');if(y&&!y.hidden){const w=y.querySelector('.who');if(w&&!w.querySelector('.gbtn'))w.insertAdjacentHTML('beforeend',gBtnHTML());}}catch(e){console.error(e);}};}
 {const _mr=mkRender;mkRender=function(){_mr.apply(this,arguments);try{if(!T||T.dolls)return;const h=$('#mkHead');if(h&&!h.querySelector('.gbtn'))h.insertAdjacentHTML('beforeend',gBtnHTML());
   if(T.mode==='voce'&&T.player!=null&&gItemsN(T,T.player)>(T._gN||0)&&$('#mMarket').classList.contains('on'))openGolpes();}catch(e){console.error(e);}};}
@@ -3731,6 +3861,110 @@ function tVsRender(){const v=$('#tVs');if(!v)return;if(!T||T.done){v.hidden=true
   v.innerHTML=`<div class="k">${T.player!=null&&(bt.A===CARDS[T.player]||bt.B===CARDS[T.player])?'SUA PRÓXIMA LUTA':'PRÓXIMA LUTA'}</div>${side(bt.A)}<span class="vs">VS</span>${side(bt.B)}${ar?`<div class="ar">Arena: <b>${ar.n}</b></div>`:''}`;v.hidden=false;}
 $('#tVs').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(b)openDetail(CARDS[+b.dataset.fk]);});
 {const _th2=tHeadRender;tHeadRender=function(){_th2.apply(this,arguments);try{tVsRender();}catch(e){console.error(e);}};}
+
+// ===== 2.3.1: dica de item, mercado, torneio e luta =====
+const KIND_N={pot:'POÇÃO · USADA NA LUTA',eq:'EQUIPAMENTO · VALE O TORNEIO TODO',bag:'BOLSA',arm:'ARMA',sig:'ITEM DE CAMPEÃO'};
+function itTipHTML(id){const it=ITEMS[id];if(!it)return '';const L=[];
+  L.push(['🧪',`<b>O que faz:</b> ${it.x}`]);
+  const fx=it.fx||{},where={norm:'no golpe comum',all:'em todos os golpes com dano',phys:'nos golpes físicos e agarrões',ownAll:'em todos os golpes, só para o dono'};
+  for(const k of ['norm','all','phys','ownAll'])for(const [q,p] of fx[k]||[])L.push(['🎯',`<b>Estado:</b> ${q==='rnd'?'um estado sorteado':(STN[q]||q)} ${Math.round(p*100)}% ${where[k]}. Ocupa 1 dos 2 espaços de cada golpe (escolha em <b>Montar golpes</b>).`]);
+  if(it.oil)L.push(['🎯',`<b>Estado:</b> Envenenado 25% no golpe comum até o fim da luta.`]);
+  if(it.give&&AB[it.give])L.push(['⚔️',`<b>Dá o golpe:</b> ${AB[it.give].n}. Se vender, perde o golpe.`]);
+  if(it.k==='pot')L.push(['⏱️','Usado na luta pela Bolsa: gasta a vez (no máximo 2 por luta).']);
+  if(it.fame)L.push(['⭐',`<b>Fama:</b> +${it.fame} para quem pega de outro (o dono não ganha). Os 2 primeiros itens de fama não ocupam espaço.`]);
+  if(it.own)L.push(['👤',`Item de <b>${it.own}</b>.`]);
+  L.push(['🎒',it.k==='bag'?`Bolsa com ${it.slots} espaços.`:'Ocupa 1 espaço da bolsa (itens iguais ficam juntos).']);
+  let ft='';try{if(T&&T.eco&&T.player!=null){const p=T.player,q=bagOf(T,p).filter(x=>x===id).length;ft=`<span>Você tem: ${q}</span>`;
+    if(typeof canUse22==='function'&&!canUse22(T,p,id))ft+=`<span style="color:#ff8a80">você não pode usar</span>`;}}catch(e){}
+  return `<div class="h"><img src="${ITIMG(id)}" alt=""><div><b>${it.n}</b><small>${KIND_N[it.k]||'ITEM'}</small></div></div><ul>${L.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join('')}</ul>${ft?`<div class="ft">${ft}</div>`:''}`;}
+(function(){const tip=document.createElement('div');tip.id='itTip';document.body.appendChild(tip);const ts=document.createElement('div');ts.id='itToast';document.body.appendChild(ts);
+  let cur=null;const place=e=>{const W=innerWidth,H=innerHeight,r=tip.getBoundingClientRect();let x=e.clientX+18,y=e.clientY+14;if(x+r.width>W-8)x=e.clientX-r.width-18;if(y+r.height>H-8)y=Math.max(8,H-r.height-8);tip.style.left=x+'px';tip.style.top=y+'px';};
+  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-it]');if(el===cur)return;cur=el;if(!el){tip.classList.remove('on');return;}const h=itTipHTML(el.dataset.it);if(!h){tip.classList.remove('on');return;}tip.innerHTML=h;tip.classList.add('on');place(e);});
+  document.addEventListener('mousemove',e=>{if(cur)place(e);});
+  document.addEventListener('scroll',()=>{tip.classList.remove('on');cur=null;},true);})();
+function toast(html,img){const ts=$('#itToast');if(!ts)return;const d=document.createElement('div');d.innerHTML=`${img?`<img src="${img}" alt="">`:''}<div>${html}</div>`;ts.appendChild(d);setTimeout(()=>d.remove(),3200);}
+// ----- mercado -----
+let MK_TAB='all',MK_LASTMSG='';
+const MK_KN={pot:'Poções',eq:'Equipamentos',bag:'Bolsas',arm:'Armas',sig:'De campeão'};
+{const _mr3=mkRender;mkRender=function(){_mr3.apply(this,arguments);try{if(!T||!T.eco)return;const E=T.eco,i=T.player,body=$('#mkBody');
+  // cartões: tipo, item repetido junto, quanto falta, dica
+  const grid=body.querySelector('.mkgrid');
+  if(grid){const seen={};for(const card of [...grid.querySelectorAll('.mkit')]){const b=card.querySelector('[data-buy]');const id=b&&b.dataset.buy;if(!id)continue;
+      if(seen[id]){seen[id].n++;card.remove();continue;}seen[id]={card,n:1};const it=ITEMS[id];card.dataset.it=id;card.dataset.k=it.k||'';
+      card.insertAdjacentHTML('afterbegin',`<span class="ktag">${(MK_KN[it.k]||'Item').toUpperCase()}</span>`);
+      if(b.disabled){card.classList.add('dim');const pr=ecoPrice(T,id,i),why=b.textContent;const pd=card.querySelector('.pr');if(pd)pd.insertAdjacentHTML('beforeend',`<span class="falta">${/insuficiente/.test(why)?`faltam ${pr-E.m[i]}`:why}</span>`);}}
+    for(const id in seen)if(seen[id].n>1)seen[id].card.insertAdjacentHTML('beforeend',`<span class="cnt">${seen[id].n} à venda</span>`);
+    const kinds={};for(const c of grid.querySelectorAll('.mkit'))kinds[c.dataset.k]=(kinds[c.dataset.k]||0)+1;
+    const tabs=document.createElement('div');tabs.className='mktabs';tabs.innerHTML=`<button data-mt="all"${MK_TAB==='all'?' class="on"':''}>Todos<i>${grid.children.length}</i></button>`+Object.entries(kinds).map(([k,n])=>`<button data-mt="${k}"${MK_TAB===k?' class="on"':''}>${MK_KN[k]||'Outros'}<i>${n}</i></button>`).join('');
+    grid.before(tabs);const apply=()=>{for(const c of grid.querySelectorAll('.mkit'))c.style.display=MK_TAB==='all'||c.dataset.k===MK_TAB?'':'none';};apply();
+    tabs.onclick=e=>{const t=e.target.closest('[data-mt]');if(!t)return;MK_TAB=t.dataset.mt;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));apply();};}
+  // procurados saem do mercado (ficam no torneio)
+  for(const h of [...body.querySelectorAll('h3')])if(/^Procurados/.test(h.textContent)){const n=h.nextElementSibling;if(n&&n.classList.contains('posters'))n.remove();h.remove();}
+  // bolsa vai para o lado
+  const side=$('#mkQ');if(side&&!T.dolls){side.hidden=false;side.className='mkq mkside';side.innerHTML='';
+    for(const h of [...body.querySelectorAll('h3')])if(/^Sua bolsa/.test(h.textContent)){const n=h.nextElementSibling;h.textContent=h.textContent.replace(/ · itens iguais ficam juntos/,'');side.appendChild(h);if(n&&n.classList.contains('mkbag')){side.appendChild(n);for(const sl of n.querySelectorAll('.mkslot')){const im=sl.querySelector('img');const id=Object.keys(ITEMS).find(k=>im&&im.getAttribute('src')===ITIMG(k));if(id)sl.dataset.it=id;}}}
+    side.insertAdjacentHTML('beforeend',`<p class="note">Passe o mouse num item para ver o que ele faz.</p>`+gBtnHTML());side.onclick=e=>{if(e.target.closest('.gbtn'))return;body.onclick&&body.onclick(e);};}
+  {const g=$('#mkHead .gbtn');if(g)g.remove();}
+  $('#mkSub').innerHTML=$('#mkSub').innerHTML.replace(/ · você é o \d+º de \d+ na fila do mercado/,'');
+  // fila de compra numa faixa só
+  const ord=(E.shopOrder||[]).filter(k=>CARDS[k]&&!trait(CARDS[k],'selvagem')),k=ord.indexOf(i);document.querySelectorAll('.mkq2').forEach(x=>x.remove());
+  if(ord.length&&k>=0&&!T.dolls){const pre=ord.slice(Math.max(0,k-3),k);$('#mkHead').insertAdjacentHTML('afterend','');
+    const bar=document.createElement('div');bar.className='mkq2';const pos=E.shopPos?E.shopPos[0]:k+1;bar.innerHTML=`<span>Você compra em</span><b class="n">${pos}º</b>${pre.length?`<span>Antes de você: ${pre.map(x=>`<span class="mp">${pic(CARDS[x])}</span> ${CARDS[x].n} <span class="note">(Fama ${(T.fame&&T.fame[x])||0})</span>`).join(' · ')}${k>3?' e mais '+(pos-1-pre.length):''}</span>`:'<span>Ninguém compra antes de você.</span>'}<span class="o">Ordem: Fama → Velocidade → Sorte → menos Karma</span>`;
+    const head=$('#mkHead');if(head)head.after(bar);}
+  if(typeof mkMsg!=='undefined'&&mkMsg&&mkMsg!==MK_LASTMSG){MK_LASTMSG=mkMsg;const m=/Você comprou (.+?) por/.exec(mkMsg);if(m){const id=Object.keys(ITEMS).find(x=>ITEMS[x].n===m[1]);toast(`<b>${mkMsg}</b><br><span class="note">${CARDS[i].n} · ${COIN}${E.m[i]}</span>`,id?ITIMG(id):null);}}
+}catch(e){console.error(e);}};}
+// ----- torneio: cartão VS com arena e botão de lutar; abas -----
+tVsRender=function(){const v=$('#tVs');if(!v)return;const arenaOn=!$('#tArena').classList.contains('off');if(!T||T.done||arenaOn){v.hidden=true;return;}let bt=null;try{bt=curBout(T);}catch(e){}if(!bt){v.hidden=true;return;}
+  const meC=T.player!=null?CARDS[T.player]:null,mine=!!meC&&(bt.A===meC||bt.B===meC);
+  const side=(c,r)=>{const me=meC&&(c===meC);const s=CARDS.includes(c)?CARDS.indexOf(c):-1;return `<div class="fv${r?' r':''}${me?' fme':''}"><div class="por" style="--u:${(UNI[c.u]||{}).c||'#444'}">${pic(c)}</div><div><div class="kk">${me?'VOCÊ · ':''}${(c.cls||'')+(c.sub?' · '+c.sub:'')}</div><h3>${c.n}</h3><p>${c.orig||''}</p>${s>=0?`<button data-fk="${s}">Ver ficha</button>`:''}</div></div>`;};
+  const ar=bt.arena&&ARENAS[bt.arena]?ARENAS[bt.arena]:null;v.style.setProperty('--vbg',ar?`url(${ARIMG(bt.arena)})`:'none');
+  const vo=T.mode==='voce';
+  v.innerHTML=`<div class="bgv"></div><div class="shv"></div><div class="inv">${side(bt.A,false)}<div class="mv"><span class="vv">VS</span>${ar?`<div class="ar"><b>${ar.n}</b>${ar.x||''}</div>`:''}<button class="go" data-go="1"${busy?' disabled':''}>${vo?(mine?'LUTAR':'PRÓXIMA LUTA'):'JOGAR A LUTA'}</button>${!vo?`<button class="sm" data-ph="1"${busy?' disabled':''}>Simular a fase</button>`:''}</div>${side(bt.B,true)}</div>`;v.hidden=false;};
+$('#tVs').onclick=e=>{const b=e.target.closest('[data-fk]');if(b){openDetail(CARDS[+b.dataset.fk]);return;}
+  if(e.target.closest('[data-go]')){const n=T&&T.mode==='voce'?$('#vlNext'):$('#btnNext');if(n&&!n.disabled)n.click();return;}
+  if(e.target.closest('[data-ph]')){const n=$('#btnPhase');if(n&&!n.disabled)n.click();}};
+{const vt=$('#v-torneio');vt.dataset.tab='chave';const tabs=document.createElement('div');tabs.className='ttabs';tabs.id='tTabs';$('#bracket').before(tabs);
+  tabs.after($('#meanwhile'));$('#meanwhile').after($('#bhBoard'));
+  window.tTabsRender=function(){const nf=$('#meanwhile').children.length,np=($('#bhBoard').textContent||'').trim()?1:0;
+    tabs.innerHTML=`<button data-tt="chave"${vt.dataset.tab==='chave'?' class="on"':''}>Chaveamento</button><button data-tt="feed"${vt.dataset.tab==='feed'?' class="on"':''}>O que aconteceu${nf?`<i>${nf}</i>`:''}</button>${np?`<button data-tt="proc"${vt.dataset.tab==='proc'?' class="on"':''}>Procurados</button>`:''}`;};
+  tabs.onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;vt.dataset.tab=b.dataset.tt;tTabsRender();};
+  // se o painel de procurados ou o "o que aconteceu" mudar, atualiza as abas
+  new MutationObserver(()=>tTabsRender()).observe($('#meanwhile'),{childList:true});new MutationObserver(()=>tTabsRender()).observe($('#bhBoard'),{childList:true,subtree:true});
+  // quando a luta começa/termina, o cartão VS some/volta
+  new MutationObserver(()=>{try{tVsRender();}catch(e){}}).observe($('#tArena'),{attributes:true,attributeFilter:['class']});}
+{const _th3=tHeadRender;tHeadRender=function(){_th3.apply(this,arguments);try{tTabsRender();}catch(e){}};}
+{const _sb=setBtns;setBtns=function(){_sb.apply(this,arguments);try{tVsRender();}catch(e){}};}
+// ----- luta: nova arrumação do #tArena -----
+{const ar=$('#tArena'),lb=ar.querySelector('.logbox'),A=$('#tA'),B=$('#tB');
+  const strip=document.createElement('div');strip.className='fstrip';const mid=document.createElement('div');mid.className='fmid';
+  mid.innerHTML=`<small id="fArena"></small><span class="rd" id="fRound">Rodada 1</span><small id="fTurn"></small>`;mid.appendChild(lb.querySelector('.logctl'));
+  strip.append(A,mid,B);const main=document.createElement('div');main.className='fmain';const act=document.createElement('div');act.className='fact';
+  act.append($('#actions'),$('#tresult'),$('#nextBelow'));const lg=document.createElement('div');lg.className='flog';lg.innerHTML='<h4>O que está acontecendo</h4>';lg.appendChild($('#tlog'));
+  main.append(act,lg);ar.innerHTML='';ar.append(strip,main);
+  // mais novo em cima
+  const tl=$('#tlog');new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.parentNode===tl&&n.nodeType===1&&!n._mv){n._mv=1;const isR=n.classList.contains('round');const fr=tl.querySelector('p.round');if(isR||!fr)tl.insertBefore(n,tl.firstChild);else fr.after(n);}
+      if(n.classList&&n.classList.contains('round'))$('#fRound').textContent=n.textContent.replace(/[^\wÀ-ú ]/g,'').trim()||'Rodada';}
+    tl.scrollTop=0;}).observe(tl,{childList:true});
+  // cartões dos lutadores: link para a ficha
+  for(const P of [A,B])new MutationObserver(()=>{if(!P.querySelector('.flk')&&P.querySelector('.cbody')){P.querySelector('.cbody').insertAdjacentHTML('beforeend',`<button class="flk">${P===A?'Ver ficha ›':'‹ Ver ficha'}</button>`);}}).observe(P,{childList:true});
+  ar.addEventListener('click',e=>{const f=e.target.closest('.flk');if(!f)return;const nm=f.closest('.fpanel').querySelector('h3');const c=nm&&CARDS.find(x=>x.n===nm.textContent.trim());if(c)openDetail(c);});}
+{const _sa=showArena;showArena=function(id){_sa.apply(this,arguments);try{const A=id&&ARENAS[id];$('#fArena').textContent=A?`${A.n} · ${A.x||''}`:'';}catch(e){}};}
+// botões de golpe: estados de cada golpe, acertos e sugestão da IA
+{const _va=vlActions;vlActions=function(y,go){_va.apply(this,arguments);try{const f=y.f,box=$('#actions');$('#fTurn')&&($('#fTurn').textContent='Sua vez');
+  for(const b of box.querySelectorAll('.act[data-i]')){const o=y.opts[+b.dataset.i];if(!o)continue;
+    if(o.t==='i'){b.dataset.it=o.id;continue;}
+    const gid=o.t==='n'?'norm':o.id,g=typeof gOf==='function'?gOf(f,gid):null;
+    const hits=o.t==='a'&&AB[o.id]&&AB[o.id].p&&AB[o.id].p.hits>1?AB[o.id].p.hits:0;
+    if(hits){const sm=b.querySelector('small');if(sm)sm.insertAdjacentHTML('afterbegin',`<span class="hits">${hits} acertos</span> · `);}
+    if(g&&g.on.length){b.insertAdjacentHTML('beforeend',`<span class="gss">${g.C.filter(e=>g.on.includes(e.src)).map(e=>`<span>${gStN(e.q)} ${Math.round(e.p*100)}%${!e.own?` (${gSrcN(e.src)})`:''}</span>`).join('')}</span>`);}
+    const ai=y.ai;if(ai&&ai.t===o.t&&(ai.id==null||ai.id===o.id)&&o.ok){b.classList.add('best');b.insertAdjacentHTML('afterbegin','<span class="tagb">SUGESTÃO DA IA</span>');}}
+}catch(e){console.error(e);}};}
+new MutationObserver(()=>{for(const b of document.querySelectorAll('#actions .act')){const im=b.querySelector('img.aimg');if(im&&!b.dataset.it){const id=Object.keys(ITEMS).find(k=>im.getAttribute('src')===ITIMG(k));if(id)b.dataset.it=id;}}}).observe($('#actions'),{childList:true});
+// montar golpes: mostra os 2 espaços
+{const _og=openGolpes;openGolpes=function(){_og.apply(this,arguments);try{for(const bx of document.querySelectorAll('#golpesBody .gbx')){const n=bx.querySelectorAll('input:checked').length;const h=bx.querySelector('h4');if(h&&!h.querySelector('.gsl'))h.insertAdjacentHTML('beforeend',`<span class="gsl">${'●'.repeat(n)}${'○'.repeat(Math.max(0,2-n))}</span>`);}}catch(e){}};}
+document.addEventListener('change',e=>{const bx=e.target.closest&&e.target.closest('#golpesBody .gbx');if(!bx)return;const n=bx.querySelectorAll('input:checked').length,s=bx.querySelector('.gsl');if(s)s.textContent='●'.repeat(n)+'○'.repeat(Math.max(0,2-n));});
+// bolsa e painel: dica nos itens
+{const _vs3=vlStatus;vlStatus=function(){_vs3.apply(this,arguments);try{for(const im of document.querySelectorAll('#vlInfo img, #youP .bag img')){const id=Object.keys(ITEMS).find(k=>im.getAttribute('src')===ITIMG(k));if(id)im.dataset.it=id;}}catch(e){}};}
 </script>
 </body>
 </html>

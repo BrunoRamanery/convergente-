@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.strip{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.strip .bg{position:absolute;inset:0;background:url(../img/arenas/ponte-das-correntes.jpg) center 40%/cover;opacity:.55}
+.strip .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,20,.3),rgba(11,14,20,.95))}
+.strip .in{position:relative;display:grid;grid-template-columns:1fr 360px 1fr;gap:18px;padding:18px 20px;align-items:stretch}
+.fx{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(15,18,25,.85);border:1px solid var(--line)}
+.fx.p{border-color:var(--gold)}.fx.r{flex-direction:row-reverse;text-align:right}
+.fx .por{width:120px;height:150px;border-radius:12px;overflow:hidden;flex:none}.fx .por img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.fx .c{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fx h3{font-size:22px}.fx .k{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:var(--mut)}
+.hp{display:flex;justify-content:space-between;font-size:13px;color:#c9cdd8}
+.bar{height:12px;border-radius:6px;background:#2a2f3c;overflow:hidden}.bar i{display:block;height:100%}
+.bar.en{height:7px}
+.sts{display:flex;flex-wrap:wrap;gap:6px}.fx.r .sts{justify-content:flex-end}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;border:1px solid}
+.st.burn{color:#ff9d5c;border-color:#ff9d5c55;background:#ff9d5c14}.st.para{color:#f2e04a;border-color:#f2e04a55;background:#f2e04a14}.st.buff{color:var(--ok);border-color:#5fd39a55;background:#5fd39a14}.st.bleed{color:#ff6b6b;border-color:#ff6b6b55;background:#ff6b6b14}
+.fx .lnk{font-size:12.5px;color:var(--gold);font-weight:700;margin-top:auto}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.mid .rd{font-family:var(--logo);font-size:34px}.mid small{color:#c9cdd8}
+.mid .sp{display:flex;gap:6px;margin-top:6px}.mid .sp b{padding:6px 12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-size:13px}.mid .sp b.on{border-color:var(--gold);color:var(--gold)}
+.main{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start}
+.acts{padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--gold);display:flex;flex-direction:column;gap:12px}
+.acts h3{font-size:17px}.acts h3 span{font-family:system-ui,sans-serif;font-size:14px;color:var(--mut);margin-left:8px}
+.gg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.g{position:relative;display:flex;flex-direction:column;gap:5px;padding:12px 14px;border-radius:12px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#141822)}
+.g .h{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:1px}.g .h em{font-style:normal;color:var(--c)}
+.g .h .en{color:var(--esp);font-size:13px;letter-spacing:0}
+.g b{font-size:17px}.g p{margin:0;font-size:13px;color:#c9cdd8}
+.g .ss{display:flex;gap:6px;flex-wrap:wrap}.g .ss span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:#0b0e14;color:#ffcf6b}
+.g.off{opacity:.45}.g.best{box-shadow:0 0 0 2px var(--gold)}
+.g .tagb{position:absolute;top:-9px;right:10px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--gold);color:#111}
+.extra{display:flex;gap:10px}.extra .btn{flex:1}
+.log{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;height:470px;overflow:hidden}
+.log h3{font-size:15px}
+.log .ln{font-size:14px;line-height:1.4;padding:6px 10px;border-radius:8px;background:#121620;border-left:3px solid var(--line)}
+.ln.dmg{border-color:var(--fis)}.ln.crit{border-color:var(--gold);background:rgba(242,179,43,.08)}.ln.stt{border-color:#f2e04a}.ln.sk{border-color:var(--ok)}.ln.rd{background:none;border:0;font-family:var(--logo);font-size:13px;color:var(--mut);padding:2px 0}
+</style></head><body>
+<div class="top"><span class="logo">CONVERGÊNCIA</span><nav><b class="on">JOGAR</b><b>EVENTOS</b><b>CAMPEÕES</b><b>COLEÇÃO</b><b>REGRAS</b></nav></div>
+<div class="wrap">
+ <div class="strip"><div class="bg"></div><div class="sh"></div><div class="in">
+  <div class="fx p"><div class="por"><img src="../img/yu.jpg"></div><div class="c"><span class="k">VOCÊ · GUERREIRO · LUTADOR</span><h3>Yu</h3><div class="hp"><span>Vida</span><b>142 / 200</b></div><div class="bar"><i style="width:71%;background:var(--ok)"></i></div><div class="hp"><span>Energia</span><b>90 / 140</b></div><div class="bar en"><i style="width:64%;background:var(--esp)"></i></div><div class="sts"><span class="st buff">Fortalecido 1</span><span class="st bleed">Sangrando</span></div><span class="lnk">Ver ficha ›</span></div></div>
+  <div class="mid"><small>Ponte das Correntes · sem efeito</small><span class="rd">Rodada 4</span><small>Sua vez</small><div class="sp"><b>Lenta</b><b class="on">Normal</b><b>Rápida</b><b>Pular ⏭</b></div></div>
+  <div class="fx r"><div class="por"><img src="../img/helena-douglas.jpg"></div><div class="c"><span class="k">ASSASSINO · AGENTE</span><h3>Helena Douglas</h3><div class="hp"><b>118 / 211</b><span>Vida</span></div><div class="bar"><i style="width:56%;background:var(--ok);margin-left:auto"></i></div><div class="hp"><b>70 / 120</b><span>Energia</span></div><div class="bar en"><i style="width:58%;background:var(--esp);margin-left:auto"></i></div><div class="sts"><span class="st para">Paralisado</span><span class="st burn">Queimado</span></div><span class="lnk">‹ Ver ficha</span></div></div>
+ </div></div>
+ <div class="main">
+  <div class="acts"><h3>Sua vez<span>escolha um golpe · 90 de Energia</span></h3>
+   <div class="gg">
+    <div class="g" style="--c:var(--fis)"><div class="h"><em>FÍSICO</em><span class="en">grátis</span></div><b>Ataque normal</b><p>~21 de dano</p><div class="ss"><span>Atordoado 10%</span></div></div>
+    <div class="g" style="--c:var(--fis)"><div class="h"><em>FÍSICO · 3 ACERTOS</em><span class="en">20 ⚡</span></div><b>Jab Relâmpago</b><p>~27 de dano · cada acerto tenta os estados</p><div class="ss"><span>Sangrando 15% (Machado do Shao)</span></div></div>
+    <div class="g best" style="--c:var(--fis)"><span class="tagb">SUGESTÃO DA IA</span><div class="h"><em>FÍSICO</em><span class="en">30 ⚡</span></div><b>Contra-ataque Perfeito</b><p>~29 de dano · crítico garantido depois de esquivar</p></div>
+    <div class="g" style="--c:var(--fis)"><div class="h"><em>FÍSICO</em><span class="en">40 ⚡</span></div><b>Soco Fatal</b><p>~38 de dano · 40% de crítico</p><div class="ss"><span>Atordoado 30%</span></div></div>
+   </div>
+   <div class="extra"><span class="btn">🎒 Bolsa · 2 itens</span><span class="btn">🤖 Deixar o jogo escolher</span></div></div>
+  <div class="log"><h3>O que está acontecendo</h3>
+   <div class="ln rd">RODADA 4</div>
+   <div class="ln stt">Helena Douglas está Paralisada e não consegue agir.</div>
+   <div class="ln dmg">Helena perde 8 de Vida (Queimado).</div>
+   <div class="ln rd">RODADA 3</div>
+   <div class="ln crit"><b>GOLPE CRÍTICO!</b> Yu usa Soco Fatal: 64 de dano em Helena Douglas.</div>
+   <div class="ln sk">Contra-golpe de Helena! Yu leva 11 (metade do próprio golpe).</div>
+   <div class="ln dmg">Helena usa Pi Gua Zhang: 23 de dano em Yu. Yu fica Sangrando.</div>
+   <div class="ln rd">RODADA 2</div>
+   <div class="ln stt">Yu esquiva (Olhos do Gênio). O próximo golpe dele será crítico.</div>
+  </div>
+ </div>
+</div></body></html>
