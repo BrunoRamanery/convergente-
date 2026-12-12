@@ -624,7 +624,7 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}}
 /* ===== luta ===== */
 #tArena.arena{display:flex!important;flex-direction:column;gap:14px;max-width:none!important;width:100%!important;grid-template-columns:none!important}
-#v-torneio:has(#tArena:not(.off)) #vlBar,#v-torneio:has(#tArena:not(.off)) #tourInfo{display:none!important}
+#v-torneio.fighting #vlBar,#v-torneio.fighting #tourInfo{display:none!important}
 #tArena.off{display:none!important}
 #tArena>.fstrip,#tArena>.fmain{width:100%;align-self:stretch;box-sizing:border-box}
 #tArena .fstrip{position:relative;display:grid;grid-template-columns:1fr minmax(220px,300px) 1fr;gap:16px;padding:16px;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#0b0e14}
@@ -679,6 +679,7 @@ h1,h2,h3,.phase{font-family:var(--logo);font-weight:400;letter-spacing:.5px}
 #tArena .bagcards{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 /* montar golpes: espaços */
 .gbx h4 .gsl{color:var(--gold);letter-spacing:2px;font-size:14px}
+#arenaList .agal{display:flex!important;flex-direction:column!important}#arenaList .agal .aimg{position:relative!important;flex:0 0 auto!important;height:auto!important}#arenaList .agal .aimg img{height:auto!important}#arenaList .agal>div:last-child{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -1617,8 +1618,8 @@ const ITEMS={
  pergaminho:{n:'Pergaminho Antigo',k:'eq',p:90,st:{sat:2,mag:2},img:'pergaminho-antigo',x:'Equipamento: +2 de Ataque Especial.'},
  manto:{n:'Manto Encantado',k:'eq',p:90,st:{sdef:2,res:2},img:'manto-encantado',x:'Equipamento: +2 de Defesa Especial.'},
  botas:{n:'Botas Velozes',k:'eq',p:90,st:{spd:2},img:'botas-velozes',x:'Equipamento: +2 de Velocidade.'},
- trevo:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'Equipamento: +1 de Sorte (máximo 5). O mercado tem 2.'},
- trevo2:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'Equipamento: +1 de Sorte (máximo 5). O mercado tem 2.'},
+ trevo:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4 e eles somam: cada Trevo dá +1 (a Sorte vai até 9). Cada compra dobra o preço dos outros.'},
+ trevo2:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4 e eles somam: cada Trevo dá +1 (a Sorte vai até 9). Cada compra dobra o preço dos outros.'},
  fogoT:{n:'Frasco de Fogo',k:'pot',p:35,thr:'burn',img:'frasco-de-fogo',x:'Arremesso: deixa o rival Queimado (ele pode esquivar).'},
  raioT:{n:'Frasco de Raio',k:'pot',p:35,thr:'para',img:'frasco-de-raio',x:'Arremesso: deixa o rival Paralisado (ele pode esquivar).'},
  geloT:{n:'Frasco de Gelo',k:'pot',p:35,thr:'freeze',img:'frasco-de-gelo',x:'Arremesso: deixa o rival Congelado (ele pode esquivar).'},
@@ -1754,8 +1755,8 @@ Object.assign(ITEMS,{
  antidoto:{img:'antidoto',n:'Antídoto',k:'pot',p:20,cure:['poison'],x:'Tira Envenenado.'},
  frascoVeneno:{img:'frasco-de-veneno',n:'Frasco de Veneno',k:'pot',p:35,thr:'poison',x:'Arremesso: deixa o adversário Envenenado (ele pode esquivar).'},
  oleoVeneno:{img:'oleo-de-veneno',n:'Óleo de Veneno',k:'pot',p:40,oil:true,x:'Usa na luta (gasta a vez): até o fim da luta, o golpe comum tem 25% de chance de deixar o adversário Envenenado.'},
- trevo3:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4: cada compra dobra o preço dos outros.'},
- trevo4:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4: cada compra dobra o preço dos outros.'}});
+ trevo3:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4 e eles somam: cada Trevo dá +1 (a Sorte vai até 9). Cada compra dobra o preço dos outros.'},
+ trevo4:{n:'Trevo de Quatro Folhas',k:'eq',p:70,luck:1,img:'trevo-de-quatro-folhas',x:'+1 de Sorte. Existem 4 e eles somam: cada Trevo dá +1 (a Sorte vai até 9). Cada compra dobra o preço dos outros.'}});
 (function(){const I=ITEMS;
  // itens que já existiam, com as regras novas
  if(I.bastao){I.bastao.give='bastaoJade';delete I.bastao.st;delete I.bastao.fx;I.bastao.koSafe=true;I.bastao.x='Quem usa ganha o golpe Bastão de Jade. Vendeu, perde o golpe. Só matando a Jade.';}
@@ -2454,7 +2455,9 @@ CONQ.push(['cacaColmeia','Caçador da Colmeia','Modo Alien + Modo Caçador: o Pr
 CONQ.push(['tesouroTita','Tesouro do Titã','Alguém acha na arena os itens que o Orochi deixou para trás.'],['arsenal','Arsenal Montado','Você Luta: vença o torneio com um golpe montado com 2 estados de itens.']);
 CONQ.push(['altaVoltagem','Alta Voltagem','O A.C. Current vence um torneio.'],['mestreContra','Mestre do Contra-golpe','Um campeão com Contra-golpe vence um torneio.']);
 CONQ.push(['primeiroFila','Primeiro da Fila','Você Luta: seja o primeiro a comprar no mercado.'],['gastador','Cliente de Ouro','Você Luta: gaste 300 moedas no mercado num só torneio.']);
+CONQ.push(['trevoQuatro','Trevo de Quatro Folhas','Você Luta: tenha os 4 Trevos na bolsa ao mesmo tempo.'],['plateia','Plateia Fiel','Modo Livre: assista 10 lutas (com animação) num só torneio.']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  ok('trevoQuatro',T.mode==='voce'&&T.player!=null&&T.eco&&['trevo','trevo2','trevo3','trevo4'].every(x=>(T.eco.bag[T.player]||[]).includes(x)));ok('plateia',T.mode==='livre'&&(T.watched||0)>=10);
   ok('primeiroFila',!!T.firstLine);ok('gastador',(T.spent||0)>=300);
   {const ch=T.champ!=null&&CARDS[T.champ]?CARDS[T.champ]:null;ok('altaVoltagem',!!ch&&ch.n==='A.C. Current');ok('mestreContra',!!ch&&(ch.ab||[]).includes('contraGolpeP'));}
   ok('tesouroTita',!!T.dropFound);
@@ -2971,7 +2974,7 @@ $('#pickList').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;con
 $('#pickAll').onclick=()=>{tourPool().forEach(x=>picked.add(x));renderPicker();updModes();};
 $('#pickNone').onclick=()=>{picked.clear();renderPicker();updModes();};
 $('#pickRand').onclick=()=>{picked.clear();shuffle(tourPool(),Math.random).slice(0,$('#tFmt').value==='copa'?32:8).forEach(i=>picked.add(i));renderPicker();updModes();};
-function setBtns(){const off=!T||T.done||busy;['#btnNext','#btnPhase','#btnAll'].forEach(s=>$(s).disabled=off);$('#btnTour').disabled=busy;
+function setBtns(){const off=!T||T.done||busy;['#btnNext','#btnPhase','#btnAll'].forEach(s=>$(s).disabled=off);$('#btnTour').disabled=false;
   if($('#vlNext'))$('#vlNext').disabled=off||!T||T.mode!=='voce';
   const nb=$('#nextBelow'),show=!off&&!$('#tArena').classList.contains('off')&&!$('#choice').classList.contains('on');const was=!nb.hidden;nb.hidden=!show;
   if(show){$('#nextB').textContent=T.mode==='voce'?'Próxima luta':'Jogar próxima luta';if(!was)setTimeout(()=>nb.scrollIntoView({block:'nearest',behavior:'smooth'}),60);}}
@@ -3049,19 +3052,22 @@ function askChoices(list,done){list=list.filter(p=>p&&p.opts&&p.opts.length);if(
   $('#choiceOpts').innerHTML=p.opts.map(id=>`<button class="chip" data-id="${id}" title="${AB[id].x.replace(/"/g,'')}">${AB[id].n} (${AB[id].t==='A'?'Ativa':'Passiva'}): ${AB[id].x}</button>`).join('');
   $('#choice').classList.add('on');$('#choiceOpts').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;choosePending(T,p,b.dataset.id);$('#choice').classList.remove('on');
     addInfo(`${CARDS[p.who].n} ganhou ${AB[b.dataset.id].n}.`);$('#choiceOpts').onclick=null;renderBracket();askChoices(list.slice(1),done);};}
-function nextMatch(){const bt=T&&curBout(T);if(!bt||busy)return;busy=true;setBtns();$('#tArena').classList.remove('off');showArena(bt.arena);
+function nextMatch(){const bt=T&&curBout(T);if(!bt||busy)return;T.watched=(T.watched||0)+1;busy=true;setBtns();$('#tArena').classList.remove('off');showArena(bt.arena);
   const r=fight(bt.A,bt.B,{ta:bt.ta,tb:bt.tb});noteSeen(r,bt.A,bt.B);
   P2.play(r,bt.A,bt.B,()=>{const pend=applyResult(T,r);renderBracket();setInfo(T.msgs);
     askChoices(pend,()=>{busy=false;setBtns();});});}
 // simula sem animação; pergunta ao jogador quando ele precisa escolher
 function simulate(untilEnd){if(!T||busy||T.done)return;busy=true;setBtns();const start=T.phases.length;let log=[];
-  const loop=()=>{let n=0;while(!T.done&&(untilEnd||T.phases.length===start)&&n<40){const bt=curBout(T);
+  const myT=T;const loop=()=>{if(T!==myT)return;let n=0;while(!T.done&&(untilEnd||T.phases.length===start)&&n<40){const bt=curBout(T);
       const r=fight(bt.A,bt.B,{ta:bt.ta,tb:bt.tb,quiet:true});noteSeen(r,bt.A,bt.B);const pend=applyResult(T,r);n++;log=T.msgs;
       if(pend.length){renderBracket();setInfo(log);askChoices(pend,()=>setTimeout(loop,0));return;}}
     renderBracket();setInfo(log);
     if(!T.done&&(untilEnd||T.phases.length===start))setTimeout(loop,0);else{busy=false;setBtns();}};
   loop();}
-$('#btnTour').onclick=newTour;$('#btnNext').onclick=nextMatch;$('#btnPhase').onclick=()=>simulate(false);$('#btnAll').onclick=()=>simulate(true);
+let ABANDON=0;$('#btnTour').onclick=()=>{const running=T&&!T.done&&busy;
+  if(running&&Date.now()-ABANDON>8000){ABANDON=Date.now();$('#criarInfo').innerHTML='<b>Ainda há um torneio em andamento</b> (uma luta ou simulação não terminou). Clique de novo em <b>COMEÇAR TORNEIO</b> para abandonar esse torneio e começar um novo.';$('#criarInfo').scrollIntoView({block:'nearest'});return;}
+  if(running){try{clearTimeout(P2.timer);}catch(e){}P2.finish=null;busy=false;vlFast=false;$('#actions').innerHTML='';$('#tArena').classList.add('off');T=null;}
+  ABANDON=0;$('#criarInfo').textContent='';newTour();};$('#btnNext').onclick=nextMatch;$('#btnPhase').onclick=()=>simulate(false);$('#btnAll').onclick=()=>simulate(true);
 $('#tSkip').onclick=()=>{vlFast=true;if(P2.finish)P2.finish();};fillSizes();
 
 // ===================== MERCADO (v1.5) =====================
@@ -3305,7 +3311,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.3.1';
+const VERSION='2.3.2';
 const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -3475,6 +3481,12 @@ const NEWS={novas:[
   ['Luta nova','Os dois lutadores no topo sobre a arena, golpes grandes com os estados de cada um, quantos acertos e a sugestão da IA. A narração mostra o mais novo em cima.'],
   ['Montar golpes','Mostra os 2 espaços de estado de cada golpe (● cheio, ○ livre).'],
   ['Conquistas novas','Primeiro da Fila e Cliente de Ouro.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.3.1',t,x]),...NEWS.antes];
+ NEWS.novas=[['Trevos juntos','Os 4 Trevos aparecem num cartão só no mercado, com quantos estão à venda. Eles somam: cada um dá +1 de Sorte (até 9).'],
+  ['Assistir até o fim','Corrigido: o torneio travava depois de algumas lutas assistidas.'],
+  ['Começar torneio','O botão não fica mais travado sem explicação. Se ainda houver um torneio rodando, o jogo avisa e o 2º clique começa um novo.'],
+  ['Coleção de arenas','O texto de cada arena aparece de novo embaixo da imagem.'],
+  ['Conquistas novas','Trevo de Quatro Folhas e Plateia Fiel.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -3890,10 +3902,10 @@ const MK_KN={pot:'Poções',eq:'Equipamentos',bag:'Bolsas',arm:'Armas',sig:'De c
   // cartões: tipo, item repetido junto, quanto falta, dica
   const grid=body.querySelector('.mkgrid');
   if(grid){const seen={};for(const card of [...grid.querySelectorAll('.mkit')]){const b=card.querySelector('[data-buy]');const id=b&&b.dataset.buy;if(!id)continue;
-      if(seen[id]){seen[id].n++;card.remove();continue;}seen[id]={card,n:1};const it=ITEMS[id];card.dataset.it=id;card.dataset.k=it.k||'';
+      const it=ITEMS[id],nk=it.n;if(seen[nk]){seen[nk].n++;card.remove();continue;}seen[nk]={card,n:1};card.dataset.it=id;card.dataset.k=it.k||'';
       card.insertAdjacentHTML('afterbegin',`<span class="ktag">${(MK_KN[it.k]||'Item').toUpperCase()}</span>`);
       if(b.disabled){card.classList.add('dim');const pr=ecoPrice(T,id,i),why=b.textContent;const pd=card.querySelector('.pr');if(pd)pd.insertAdjacentHTML('beforeend',`<span class="falta">${/insuficiente/.test(why)?`faltam ${pr-E.m[i]}`:why}</span>`);}}
-    for(const id in seen)if(seen[id].n>1)seen[id].card.insertAdjacentHTML('beforeend',`<span class="cnt">${seen[id].n} à venda</span>`);
+    for(const nk in seen)if(seen[nk].n>1)seen[nk].card.insertAdjacentHTML('beforeend',`<span class="cnt">${seen[nk].n} à venda</span>`);
     const kinds={};for(const c of grid.querySelectorAll('.mkit'))kinds[c.dataset.k]=(kinds[c.dataset.k]||0)+1;
     const tabs=document.createElement('div');tabs.className='mktabs';tabs.innerHTML=`<button data-mt="all"${MK_TAB==='all'?' class="on"':''}>Todos<i>${grid.children.length}</i></button>`+Object.entries(kinds).map(([k,n])=>`<button data-mt="${k}"${MK_TAB===k?' class="on"':''}>${MK_KN[k]||'Outros'}<i>${n}</i></button>`).join('');
     grid.before(tabs);const apply=()=>{for(const c of grid.querySelectorAll('.mkit'))c.style.display=MK_TAB==='all'||c.dataset.k===MK_TAB?'':'none';};apply();
@@ -3914,7 +3926,7 @@ const MK_KN={pot:'Poções',eq:'Equipamentos',bag:'Bolsas',arm:'Armas',sig:'De c
   if(typeof mkMsg!=='undefined'&&mkMsg&&mkMsg!==MK_LASTMSG){MK_LASTMSG=mkMsg;const m=/Você comprou (.+?) por/.exec(mkMsg);if(m){const id=Object.keys(ITEMS).find(x=>ITEMS[x].n===m[1]);toast(`<b>${mkMsg}</b><br><span class="note">${CARDS[i].n} · ${COIN}${E.m[i]}</span>`,id?ITIMG(id):null);}}
 }catch(e){console.error(e);}};}
 // ----- torneio: cartão VS com arena e botão de lutar; abas -----
-tVsRender=function(){const v=$('#tVs');if(!v)return;const arenaOn=!$('#tArena').classList.contains('off');if(!T||T.done||arenaOn){v.hidden=true;return;}let bt=null;try{bt=curBout(T);}catch(e){}if(!bt){v.hidden=true;return;}
+tVsRender=function(){const v=$('#tVs');if(!v)return;$('#v-torneio').classList.toggle('fighting',!!busy);if(!T||T.done||busy){v.hidden=true;return;}let bt=null;try{bt=curBout(T);}catch(e){}if(!bt){v.hidden=true;return;}
   const meC=T.player!=null?CARDS[T.player]:null,mine=!!meC&&(bt.A===meC||bt.B===meC);
   const side=(c,r)=>{const me=meC&&(c===meC);const s=CARDS.includes(c)?CARDS.indexOf(c):-1;return `<div class="fv${r?' r':''}${me?' fme':''}"><div class="por" style="--u:${(UNI[c.u]||{}).c||'#444'}">${pic(c)}</div><div><div class="kk">${me?'VOCÊ · ':''}${(c.cls||'')+(c.sub?' · '+c.sub:'')}</div><h3>${c.n}</h3><p>${c.orig||''}</p>${s>=0?`<button data-fk="${s}">Ver ficha</button>`:''}</div></div>`;};
   const ar=bt.arena&&ARENAS[bt.arena]?ARENAS[bt.arena]:null;v.style.setProperty('--vbg',ar?`url(${ARIMG(bt.arena)})`:'none');
