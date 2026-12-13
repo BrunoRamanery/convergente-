@@ -1627,7 +1627,7 @@ const ITEMS={
  lanterna:{n:'Lanterna das Almas',k:'eq',p:120,special:true,img:'lanterna-das-almas',x:'+4 de Vida máxima para cada morte que já aconteceu no torneio (até +40). Só aparece à venda depois de 4 mortes. Só existe 1.'},
  chave:{n:'Chave da Prisão',k:'eq',p:250,special:true,img:'chave-da-prisao',x:'Se quem carrega for preso, foge na hora (a chave se gasta). Só existe 1 e só é vendida no Modo Caçador.'},
  fumaca:{n:'Bomba de Fumaça',k:'esc',p:50,img:'bomba-de-fumaca',x:'Quando você ia morrer, foge da luta e sai vivo (a bomba se gasta), até de um Alien ou do Krampus. Não existe no evento Natal Sombrio. O mercado põe 1 à venda a cada 3 aberturas, e o preço dobra a cada venda.'},
- compostoV:{n:'Composto V',k:'pot',p:150,special:true,cv:true,arena:'vought',img:'composto-v',x:'Use na luta (gasta a vez e acaba): 50% de chance de dobrar o seu dano até o fim da luta, 50% de chance de perder metade da sua Vida. Só se acha na Torre Vought.'},
+ compostoV:{n:'Composto V',k:'pot',p:150,special:true,cv:true,arena:'vought',img:'composto-v',x:'Use na luta (gasta a vez e acaba): 50% de chance de dobrar o seu dano até o fim da luta, 50% de chance de perder metade da sua Vida. Só se acha na Torre Vought e na Sala dos 7.'},
  peDeCabra:{n:'Pé de Cabra do Butcher',k:'arm',p:200,img:'pe-de-cabra',st:{atk:2},fx:{norm:[['stun',.10]],supe:1.10},arena:'vought',x:'Arma contundente do Billy Butcher: +2 Ataque, 10% de chance de Atordoado no ataque normal e +10% de dano contra os Supers do The Boys. Escondido na Torre Vought (2% de chance).'},
  lamina:{n:'Lâmina do Olimpo',k:'arm',p:300,img:'lamina-do-olimpo',st:{atk:14,sat:14},fx:{all:[['rnd',.40]],half:true},arena:'olimpo',x:'A arma que mais dá dano no jogo: +14 Ataque e +14 Atq. Esp., e cada golpe tem 40% de chance de um estado ruim sorteado. O preço: quem usa começa toda luta com metade da Vida (só poção recupera).'},
  coroa:{n:'Coroa do Eclipse',k:'arm',p:250,img:'coroa-do-eclipse',st:{mag:3,atk:3},arena:'eclipse',x:'+3 Poder Mágico e +3 Ataque.'},
@@ -1683,6 +1683,8 @@ const HIDE22={vought:[{id:'compostoV',s:10,ch:1},{id:'peDeCabra',s:2,ch:.02}],ba
  masmorra:[...['hArco','hEscudo','hBastao','hCapa','hChapeu','hPorrete'].map(id=>({id,s:5,ch:.15})),{id:'mimico',s:0,ch:.2}],cemdrag:['rEspada','rTridente','rRede','rChicote','rCetro','rMangual'].map(id=>({id,s:4,ch:.10})),
  nave:[{id:'camuflagem',s:6,ch:.2,max:2},{id:'lancaSelvagem',s:6,ch:.2,max:2},{id:'canhaoPlasma',s:8,ch:.2},{id:'laminasPulso',s:8,ch:.2}],
  eclipse:[{id:'coroa',s:6,ch:.2}],olimpo:[{id:'lamina',s:7,ch:.2}],dojo:[{id:'katana',s:3,ch:.2}],hospital:[{id:'bisturi',s:2,ch:.2}],koldanSup:[{id:'elixirTat',s:0,ch:.10}],koldanInf:[{id:'elixirTat',s:0,ch:.20}]};
+ARENAS.sala7={n:'Sala dos 7',img:'sala-dos-7',x:'Sem efeito. A sala de reunião dos Sete, no alto da Vought. Como na Torre Vought, quem tem Sorte pode achar o Composto V aqui.',hidden:'compostoV'};
+HIDE22.sala7=[{id:'compostoV',s:10,ch:1}];
 for(const k in HIDE22)if(ARENAS[k]){ARENAS[k].hidden=null;ARENAS[k].pool=null;}
 const ARENA_IDS=Object.keys(ARENAS);
 // ---------- ITENS DE PERSONAGEM (v1.6): o dono começa com o item; quem vence o dono pode pegar ----------
@@ -2163,7 +2165,7 @@ function finisher0b(T,w,l){T.ev.orochi=true;T.lastOut=null;T.out.add(l.i);T.ko.a
 function finisher0a(T,w,l){const li=typeof l.i==='number'?l.i:null,out=k=>{if(li!=null){T.out.add(li);if(k){T.ko.delete(li);T.dead.add(li);}else T.ko.add(li);}};
   if(isKramp(w)){out(false);T.lastOut='sack';if(li!=null)T.sacked.add(li);let id=null;if(!T.natal){id=stealPick(T,l);if(id)T.saco.push(id);}
     T.msgs.push(`${w.n} enfia ${l.n} no saco! ${l.n} sai do torneio vivo.${id?` A Krampus fica com ${AB[id].n}.`:''}`);return false;}
-if(T.lastArena==='prisao'&&T.eco&&li!=null){out(false);T.lastOut='prison';T.prA=true;T.eco.prison.add(li);T.msgs.push(`${l.n} perde na Prisão da Fortaleza de Uno: fica preso, e ${w.n} leva tudo o que ele tinha.`);return false;}
+if(T.lastArena==='prisao'&&T.eco&&li!=null&&!isAlienL(l)){out(false);T.lastOut='prison';T.prA=true;T.eco.prison.add(li);T.msgs.push(`${l.n} perde na Prisão da Fortaleza de Uno: fica preso, e ${w.n} leva tudo o que ele tinha.`);return false;}
   if(T.alienMode&&l.alien){out(true);T.alienKills++;if(w.pred)T.alienKillsPred++;T.msgs.push(`${w.n} mata ${l.n}: todo Alien derrotado morre.`);
     if(w.pred&&typeof w.i==='number'){T.trophy[w.i]=(T.trophy[w.i]||0)+1;T.msgs.push(`${w.n} guarda o crânio como troféu: +2 de Ataque (total +${2*T.trophy[w.i]}).`);}
     else if(typeof w.i==='number'&&!w.alien&&!(T.bonus[w.i]||[]).includes('sobrevivente')){(T.bonus[w.i]=T.bonus[w.i]||[]).push('sobrevivente');T.msgs.push(`${w.n} ganha Sobrevivente: imune ao Sangue Ácido e +20% de dano contra Aliens até o fim do torneio.`);}
@@ -2175,6 +2177,7 @@ if(T.lastArena==='prisao'&&T.eco&&li!=null){out(false);T.lastOut='prison';T.prA=
   const rv=(T.alienMode&&(w.alien||l.alien))?null:rival(w.n,l.n);let kill,why='',pris=false;const lock=playerLock(T,w,l);
   if(isKramp(l)&&T.alienMode&&w.alien&&li!=null){out(true);T.spawn.push({host:li});T.msgs.push(`${w.n} mata a Krampus e implanta um embrião no corpo dele: vai nascer o ALIEN KRAMPUS!`);return true;}
   if(isKramp(l)){kill=true;why=' Quem vence a Krampus sempre o mata.';}
+  else if(isAlienL(l)){kill=true;why=' Todo Alien derrotado morre.';}
   else if(isPlayer(T,l)){kill=true;why=' No Modo Você Luta, perder é morrer.';}
   else if(w.n==='Freddy Krueger'&&T.lastRes&&T.lastRes.sleepL&&T.lastRes.l===l){kill=true;why=' O Freddy sempre mata quem termina a luta dormindo.';}
   else if(isPlayer(T,w)&&!lock&&T.playerChoice){kill=T.playerChoice==='kill'||T.playerChoice==='arena';pris=T.playerChoice==='prison'&&!!T.eco&&li!=null;why=kill?' Foi a sua escolha.':'';}
@@ -2211,9 +2214,10 @@ function chaveCheck(T,w,l){const E=T.eco,li=typeof l.i==='number'&&CARDS[l.i]===
 // ---------- MODO VOCÊ LUTA ----------
 const isPlayer=(T,c)=>T.player!=null&&typeof c.i==='number'&&c.i===T.player;
 // a escolha de matar ou poupar fica travada em alguns casos (o motivo vem junto)
+const isAlienL=c=>!!c&&(!!c.alien||['Alien (Xenomorfo)','Predalien'].includes(c.n));
 function playerLock(T,w,l){if(l&&l.n==='Orochi')return {k:'spare',x:'Ninguém mata o Orochi: ele é a força da Terra'};if(isKramp(l))return {k:'kill',x:'Quem vence a Krampus sempre o mata'};if(isKramp(w))return {k:'spare',x:'A Krampus nunca mata: leva no saco'};
   if(T.dolls&&typeof w.i==='number'&&w.i===T.climber)return {k:'spare',x:'A Chun-Li veio prender, não matar'};if(T.fmt==='torre')return {k:'kill',x:'Na Torre, quem perde morre'};
-  if(T.alienMode&&l.alien)return {k:'kill',x:'Todo Alien derrotado morre'};
+  if(isAlienL(l))return {k:'kill',x:'Todo Alien derrotado morre'};
   const rv=(T.alienMode&&(w.alien||l.alien))?null:rival(w.n,l.n);
   if(w.n==='Kratos'&&GOD_PAT.includes(l.pat))return {k:'kill',x:'O Matador de Deuses nunca poupa um deus'};
   if(rv&&rv.k==='paz')return {k:'spare',x:rv.x+': um nunca mata o outro'};
@@ -2456,7 +2460,11 @@ CONQ.push(['tesouroTita','Tesouro do Titã','Alguém acha na arena os itens que 
 CONQ.push(['altaVoltagem','Alta Voltagem','O A.C. Current vence um torneio.'],['mestreContra','Mestre do Contra-golpe','Um campeão com Contra-golpe vence um torneio.']);
 CONQ.push(['primeiroFila','Primeiro da Fila','Você Luta: seja o primeiro a comprar no mercado.'],['gastador','Cliente de Ouro','Você Luta: gaste 300 moedas no mercado num só torneio.']);
 CONQ.push(['trevoQuatro','Trevo de Quatro Folhas','Você Luta: tenha os 4 Trevos na bolsa ao mesmo tempo.'],['plateia','Plateia Fiel','Modo Livre: assista 10 lutas (com animação) num só torneio.']);
+CONQ.push(['reuniaoSete','Reunião dos Sete','Você Luta: vença uma luta na Sala dos 7.'],['reuniaoSB','Reunião do Soldier Boy','Você Luta: vença uma luta na Sala dos 7 com o Soldier Boy.'],['reuniaoHL','Reunião do Homelander','Você Luta: vença uma luta na Sala dos 7 com o Homelander.'],['reuniaoSF','Reunião da Stormfront','Você Luta: vença uma luta na Sala dos 7 com a Stormfront.'],['reuniaoSL','Reunião da Starlight','Você Luta: vença uma luta na Sala dos 7 com a Starlight.'],['exterminador','Exterminador de Xenomorfos','Você Luta: mate 2 Aliens no mesmo torneio.']);
+{const _ar=applyResult;applyResult=function(T,res){const ar=T.lastArena,P=T.player,w=res&&res.w,l=res&&res.l;const pd=_ar.apply(this,arguments);
+  try{if(P!=null&&w&&w.i===P){if(ar==='sala7'){T.s7W=T.s7W||{};T.s7W.any=true;T.s7W[CARDS[P].n]=true;}if(l&&isAlienL(l)&&typeof l.i==='number'&&T.dead.has(l.i))T.alienKP=(T.alienKP||0)+1;}}catch(e){}return pd;};}
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  {const s7=T.s7W||{};ok('reuniaoSete',!!s7.any);ok('reuniaoSB',!!s7['Soldier Boy']);ok('reuniaoHL',!!s7['Homelander']);ok('reuniaoSF',!!s7['Stormfront']);ok('reuniaoSL',!!s7['Starlight']);ok('exterminador',(T.alienKP||0)>=2);}
   ok('trevoQuatro',T.mode==='voce'&&T.player!=null&&T.eco&&['trevo','trevo2','trevo3','trevo4'].every(x=>(T.eco.bag[T.player]||[]).includes(x)));ok('plateia',T.mode==='livre'&&(T.watched||0)>=10);
   ok('primeiroFila',!!T.firstLine);ok('gastador',(T.spent||0)>=300);
   {const ch=T.champ!=null&&CARDS[T.champ]?CARDS[T.champ]:null;ok('altaVoltagem',!!ch&&ch.n==='A.C. Current');ok('mestreContra',!!ch&&(ch.ab||[]).includes('contraGolpeP'));}
@@ -3311,7 +3319,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.3.2';
+const VERSION='2.3.3';
 const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -3487,6 +3495,11 @@ const NEWS={novas:[
   ['Começar torneio','O botão não fica mais travado sem explicação. Se ainda houver um torneio rodando, o jogo avisa e o 2º clique começa um novo.'],
   ['Coleção de arenas','O texto de cada arena aparece de novo embaixo da imagem.'],
   ['Conquistas novas','Trevo de Quatro Folhas e Plateia Fiel.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.3.2',t,x]),...NEWS.antes];
+ NEWS.novas=[['Arena nova: Sala dos 7','A sala de reunião dos Sete, no alto da Vought. Aparece no Mata-mata e no Armagedom e, como na Torre Vought, quem tem Sorte pode achar o Composto V.'],
+  ['Todo Alien derrotado morre','Com ou sem o Modo Alien, quem vence o Alien sempre o mata (nem a Prisão da Fortaleza segura um Alien).'],
+  ['Campanário do Krampus no Armagedom','Depois de liberado no Natal Sombrio, o Campanário também aparece no Armagedom.'],
+  ['Conquistas novas','Reunião dos Sete, Reunião do Soldier Boy, do Homelander, da Stormfront e da Starlight, e Exterminador de Xenomorfos.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -3569,7 +3582,7 @@ $('#voceBox').addEventListener('click',e=>{
 $('#meRand').onclick=()=>{ME='rand';renderMe();};
 $('#fmtChips').onclick=e=>{const b=e.target.closest('[data-fmt]');if(!b)return;$('#tFmt').value=b.dataset.fmt;fillSizes();renderMe();};
 $('#tAlien').addEventListener('change',renderMe);$('#tAmuleto').addEventListener('change',renderMe);$('#tSize').addEventListener('change',renderMe);
-function newArma(){const mo=id=>$('#'+id).checked&&!$('#'+id).disabled;const opt={diff:DIFF,arma:true,alien:mo('tAlien'),amuleto:mo('tAmuleto'),cacador:mo('tCacador'),tempv:mo('tTempv')},div=false,dg=CARDS.slice(0,NB).findIndex(c=>c.n==='Daegon');let ids=shuffle([...poolIds('normal'),...(dg>=0&&!poolIds('normal').includes(dg)?[dg]:[])],Math.random).slice(0,32);
+function newArma(){const mo=id=>$('#'+id).checked&&!$('#'+id).disabled;const opt={diff:DIFF,arma:true,krArena:krOk(),alien:mo('tAlien'),amuleto:mo('tAmuleto'),cacador:mo('tCacador'),tempv:mo('tTempv')},div=false,dg=CARDS.slice(0,NB).findIndex(c=>c.n==='Daegon');let ids=shuffle([...poolIds('normal'),...(dg>=0&&!poolIds('normal').includes(dg)?[dg]:[])],Math.random).slice(0,32);
   if(PLAY==='voce'){const p=pickPlayer();if(isDivine(CARDS[p])&&CARDS[p].n!=='Daegon'){$('#criarInfo').textContent='No Armagedom você joga a 1ª parte, que é só de comuns: escolha um campeão comum.';return;}opt.player=p;if(!ids.includes(p))ids[0]=p;}
   T=newTourState(Math.random,'mata',ids,opt);T.mode=PLAY==='voce'?'voce':'livre';
   setTimeout(deckOpen,50);openTour(`Armagedom: 1ª parte com 32 comuns. ${T.mode==='voce'?`Você é ${CARDS[T.player].n}. Clique em "Próxima luta".`:'Clique em "Jogar próxima luta" ou simule.'}`);}
