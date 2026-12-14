@@ -1449,13 +1449,13 @@ function* fightG(cA,cB,opt){
     if(o.cat==='fis'&&!o.unb&&has(d,'asasDemonio')&&R()<.15)return miss(`${d.name} sobe com as asas e o golpe passa por baixo.`);
     if(o.cat==='fis'&&!o.unb&&has(d,'duble')&&R()<.10)return miss(`${d.name} rola como um dublê e escapa.`);
     if(o.cat==='fis'&&!o.unb&&!o.antiAir&&has(d,'voar')&&R()<.12)return miss(`${d.name} voa e escapa do golpe.`);
-    if(o.cat==='grab'){const fly=f=>has(f,'voar')||has(f,'asasDemonio'),gch=fly(d)?(fly(a)?.30:.50):has(d,'levitar')?(fly(a)?.15:.20):0;if(gch&&R()<gch)return miss(`${d.name} ${fly(d)?'voa':'flutua'} e escapa do agarrão.`);}
+    if(o.cat==='grab'){const fly=f=>!AR.zona&&(has(f,'voar')||has(f,'asasDemonio')),gch=fly(d)?(fly(a)?.30:.50):!AR.zona&&has(d,'levitar')?(fly(a)?.15:.20):0;if(gch&&R()<gch)return miss(`${d.name} ${fly(d)?'voa':'flutua'} e escapa do agarrão.`);}
     if(o.cat!=='grab'&&!o.unb&&!o.antiAir&&has(d,'levitar')&&R()<.08)return miss(`${d.name} levita e o golpe erra.`);
     if(o.cat!=='grab'&&!o.unb){const dg=Math.min(.2,Math.max(0,stat(d,'spd')-stat(a,'spd'))*.02);if(R()<dg)return miss(`${d.name} esquiva!`);}
     if(a.s.slip&&R()<NUM.slipTrip)return miss(`${a.name} escorrega e tropeça!`);
     const AT=stat(a,mg?'mag':esp?'sat':'atk'),DF=stat(d,mg?'res':esp?'sdef':'def');const ign=Math.max(o.ign||0,(o.el==='Elétrico'&&has(a,'rdDeus'))?.2:0,(a.sub==='Artilheiro'&&o.cat==='esp')?.1:0,(!esp&&o.cat!=='grab'&&has(a,'estrela'))?.3:0);
     let dmg=Math.max(5,AT*2-DF*(1-ign))*(o.m||1)*(0.9+R()*.2);
-    if(has(d,'peleAco')){if(has(a,'kryPedra'))dmg*=1.3;else dmg*=.7;if(o.cat==='mag')dmg*=1.2;}if(has(a,'disciplinaK')&&has(d,'peleAco'))dmg*=1.1;
+    if(has(d,'peleAco')&&!AR.zona){if(has(a,'kryPedra'))dmg*=1.3;else dmg*=.7;if(o.cat==='mag')dmg*=1.2;}else if(AR.zona&&has(d,'peleAco')&&has(a,'kryPedra'))dmg*=1.3;if(has(a,'disciplinaK')&&has(d,'peleAco')&&!AR.zona)dmg*=1.1;
     if(o.vsN&&d.c&&(o.vsN.includes(d.c.n)||(d.c.duoN&&d.c.duoN.some(x=>o.vsN.includes(x)))))dmg*=o.vsM||1.25;
     if(has(a,'bnCao')&&a.t&&a.t.homeVivo)dmg*=1.1;
     if(has(a,'rdSenhor')&&a.t.zumbiVivo)dmg*=1.15;if(has(a,'lkzVinganca')&&a.t.vingAlvo&&d.c&&d.c.n===a.t.vingAlvo)dmg*=1.2;
@@ -2062,7 +2062,7 @@ function armaBossFight(T){const w=T.arma1,B=T.blazeF;T.armaStage=2;
   if(CARDS[w].n==='Blaze')T.msgs.push('O Blaze chega ao topo e encara a própria Forma Final: só um dos dois vai continuar.');}
 function armaPart2(T){T.armaStage=3;const pr=T.eco?T.eco.prison:new Set(),temps=[T.blazeF,T.akuma].filter(i=>i!=null&&i>=NB);
   const p1=new Set(T.ids.slice(0,32));
-  let all=[...Array(NB).keys(),...temps,...(T.duoIds||[])].filter(i=>!T.dead.has(i)&&!pr.has(i)&&!T.sacked.has(i)&&!T.left.has(i)&&(p1.has(i)||i>=NB||(isDivine(CARDS[i])&&CARDS[i].n!=='Daegon')));
+  let all=[...Array(NB).keys(),...temps,...(T.duoIds||[])].filter(i=>!T.dead.has(i)&&!pr.has(i)&&!T.sacked.has(i)&&!T.left.has(i)&&!(T.zonaPresos&&T.zonaPresos.has(i))&&(p1.has(i)||i>=NB||(isDivine(CARDS[i])&&CARDS[i].n!=='Daegon')));
   all=kryArma2(T,duoArma2(T,shuffle(all,T.rand).filter(i=>!isKry(i))).slice(0,64)).sort((a,b)=>((T.fame&&fame22(T,b))||0)-((T.fame&&fame22(T,a))||0));let surv=0,boss=0,fresh=0;
   for(const i of all){if(p1.has(i))surv++;else if(i>=NB||isDivine(CARDS[i]))boss++;else fresh++;T.out.delete(i);T.ko.delete(i);armaJoin(T,i);}
   T.arma2={n:all.length,surv,boss,fresh,blaze:T.blazeF!=null&&all.includes(T.blazeF),akuma:T.akuma!=null&&all.includes(T.akuma)};
@@ -2176,7 +2176,7 @@ function dollsEnd(T){if(!T.dolls||T.dlDone||!T.done)return;T.dlDone=true;if(T.ch
   const fr=dollsFreed();if(!fr.includes(T.dollTarget)){fr.push(T.dollTarget);try{localStorage.setItem(DOLL_KEY,JSON.stringify(fr));}catch(e){}T.dollFreedNow=T.dollTarget;}}
 function dollsMsg(T){dollsEnd(T);const n=dollsFreed().length;if(!T.dollFreedNow)return T.champ===T.climber?' O M. Bison já está preso: esta invasão não muda nada.':` Dolls libertadas: ${n}/6.`;
   return n>=6?` No caos, a ${T.dollFreedNow.toUpperCase()} é libertada. Algemado, o M. Bison sorri: "Você conseguiu... você libertou 6. Mas isso não termina aqui." O M. BISON É PRESO! Fim da 1ª parte. As 6 Dolls agora são campeãs jogáveis.`:` O M. BISON FOGE! No caos, a ${T.dollFreedNow.toUpperCase()} é libertada e agora é uma campeã jogável. O Bison já escapou ${n} ${n>1?'vezes':'vez'}: a Chun-Li vai atrás dele de novo.`;}
-function torreSetup(T,opt){DOLLS_ON=false;if(opt.dolls)return dollsSetup(T,opt);if(opt.dragao)return dragaoSetup(T,opt);TOWER_N=10;const rand=T.rand,div=T.diff==='divina',idx=n=>CARDS.findIndex(c=>c.n===n);
+function torreSetup(T,opt){DOLLS_ON=false;if(opt.dolls)return dollsSetup(T,opt);if(opt.zona)return zonaSetup(T,opt);if(opt.dragao)return dragaoSetup(T,opt);TOWER_N=10;const rand=T.rand,div=T.diff==='divina',idx=n=>CARDS.findIndex(c=>c.n===n);
   const pool=poolIds(T.diff);let c=opt.player!=null&&opt.player!=='K'?opt.player:opt.climber;
   if(opt.playerKr){c=CARDS.length;CARDS.push({...KRAMPUS,i:c,temp:true});T.kr=c;T.player=c;opt={...opt,krampus:false};}
   if(c==null){const cl=pool.filter(i=>CARDS[i].tit!=='Chefe');c=cl[Math.floor(rand()*cl.length)];}
@@ -2260,7 +2260,7 @@ function settleWO(T){let guard=0;while(!T.done&&guard++<200){const m=curMatch(T)
     if(ph.kind==='rei'){if(T.queue.length){const nx=T.queue.shift();ph.matches.push({a:w,b:nx,res:null,tag:`Luta ${ph.matches.length+1}`});}else finish(T,w);}
     else if(!curMatch(T))closePhase(T);}}
 // a luta que vai acontecer agora (os capturados pelo Bison lutam antes dele, um de cada vez)
-function curBout(T){const bt=curBout0(T);if(bt){if(!bt.m.arena)bt.m.arena=arenaDraw(T);bt.arena=bt.m.arena;bt.ta=arenaOpts(bt.arena,bt.A,bt.ta);bt.tb=arenaOpts(bt.arena,bt.B,bt.tb);
+function curBout(T){const bt=curBout0(T);if(bt){if(!bt.m.zchk){bt.m.zchk=1;const zp=zonaProj(T,bt);if(zp)bt.m.arena=zp;}if(!bt.m.arena)bt.m.arena=arenaDraw(T);bt.arena=bt.m.arena;bt.ta=arenaOpts(bt.arena,bt.A,bt.ta);bt.tb=arenaOpts(bt.arena,bt.B,bt.tb);
     const E=T.eco;if(E&&E.bh){for(const [c,o,t] of [[bt.A,bt.B,bt.ta],[bt.B,bt.A,bt.tb]]){if(trait(c,'merc')&&typeof o.i==='number'&&E.post[o.i])t.huntBonus=1.15;if(c.pc&&E.pcB){t.plusHp=(t.plusHp||0)+E.pcB.hp;t.bonusSt={...(t.bonusSt||{}),atk:((t.bonusSt||{}).atk||0)+E.pcB.atk};}}}}return bt;}
 function curBout0(T){settleWO(T);if(ecoPhase(T))settleWO(T);twBefore(T);const m=curMatch(T);if(!m)return null;
   if(m.stage==null){m.capQ=[m.a,m.b].includes(BISON.i)&&!m.inv&&!m.third&&T.captives.length?[T.captives[Math.floor(T.rand()*T.captives.length)]]:[];m.stage=m.capQ.length?'cap':'main';}
@@ -2309,7 +2309,7 @@ if(T.lastArena==='prisao'&&T.eco&&li!=null&&!isAlienL(l)){out(false);T.lastOut='
     else if(typeof w.i==='number'&&!w.alien&&!(T.bonus[w.i]||[]).includes('sobrevivente')){(T.bonus[w.i]=T.bonus[w.i]||[]).push('sobrevivente');T.msgs.push(`${w.n} ganha Sobrevivente: imune ao Sangue Ácido e +20% de dano contra Aliens até o fim do torneio.`);}
     return true;}
   if(T.dolls&&typeof w.i==='number'&&w.i===T.climber){out(false);T.msgs.push(l.n==='M. Bison'?(dollsFreed().length>=5&&T.dollTarget?`${w.n} derrota o M. Bison e algema o ditador!`:`${w.n} derrota o M. Bison... mas ele usa o Psycho Power e escapa!`):l.n==='Killer Bee'?`${w.n} derrota a Killer Bee e a prende.`:`${w.n} derrota ${l.n} e a Interpol leva preso.`);return false;}
-  if(T.fmt==='torre'){out(true);T.msgs.push(`${w.n} mata ${l.n}! Na Torre, quem perde morre.`);return true;}
+  if(T.zona&&zonaTrap(T,w,l,out,li))return false;if(T.fmt==='torre'){out(true);T.msgs.push(`${w.n} mata ${l.n}! Na Torre, quem perde morre.`);return true;}
   if(T.lastRes&&T.lastRes.fled&&T.lastRes.l===l&&!(T.alienMode&&w.alien)&&!((rival(w.n,l.n)||{}).k in {morte:1,chance:1})){out(false);T.lastOut='fled';T.msgs.push(`${l.n} fugiu da luta e sai do torneio vivo.`);return false;}
   if(ecoFlee(T,w,l)){out(false);T.lastOut='fled';T.msgs.push(`${l.n} consegue fugir no fim da luta e sai do torneio vivo, com tudo o que tinha.`);return false;}
   const rv=(T.alienMode&&(w.alien||l.alien))?null:rival(w.n,l.n);let kill,why='',pris=false;const lock=playerLock(T,w,l);
@@ -2331,7 +2331,7 @@ if(T.lastArena==='prisao'&&T.eco&&li!=null&&!isAlienL(l)){out(false);T.lastOut='
   else{const pd=ecoPosterDecide(T,w,l);if(pd){kill=pd.kill;pris=!!pd.prison;why=pd.why;}else{const ch=Math.min(.95,KILL[roleOf(T,w)]+(typeof w.i==='number'&&T.bonus[w.i]&&T.bonus[w.i].includes('intencao')?.25:0));const lv=typeof w.i==='number'?sigFx(bagOf(T,w.i)).kill:0;const rw=roleOf(T,w),perigo=rw!=='h'&&(l.forca||0)>=(w.forca||0)*.95?(rw==='v'?.20:.10):0;const kl=typeof w.i==='number'&&T.karma?KLV(T.karma[w.i]??5):'neutro',kf={lenda:.5,honrado:.5,cruel:1.25,monstro:1.5}[kl]||1;const ch2=Math.min(.95,(ch+lv+perigo)*kf);kill=T.rand()<ch2;why=` (${ROLE_N[rw]}: ${Math.round(ch2*100)}% de chance${lv?', a Luva de Lâminas corrompe':''}${perigo?', é um rival perigoso':''})`;}}
   if(!kill&&T.alienMode&&w.alien&&li!=null){out(true);T.spawn.push({host:li});T.msgs.push(`${w.n} não mata ${l.n}: implanta um embrião. ${l.n} vira hospedeiro e morre quando o novo Alien nasce.`);return true;}
   if((kill||(T.alienMode&&w.alien&&li!=null))&&smokeUse(T,w,l)){out(false);T.lastOut='fled';return false;}
-  if(kill)T.akill=arenaKillPick(T,w,l);
+  if(kill&&zonaTrap(T,w,l,out,li))return false;if(kill)T.akill=arenaKillPick(T,w,l);
   if(pris&&!kill&&T.eco){out(false);T.lastOut='prison';T.eco.prison.add(li);T.msgs.push(`${w.n} prende ${l.n} e entrega ao Uno: ${l.n} vai para a prisão da Fortaleza de Uno.${why}`);return false;}
   out(kill);if(kill&&w.n==='Predador'&&typeof w.i==='number'){T.preyKills[w.i]=(T.preyKills[w.i]||0)+1;T.msgs.push(`O Predador leva o crânio de ${l.n}: +1 de Ataque (total +${T.preyKills[w.i]}).`);}
   T.msgs.push(kill&&T.akill?ARENAS[T.akill].stageMsg.replace(/\{w\}/g,w.n).replace(/\{l\}/g,l.n)+why:kill?`${w.n} mata ${l.n}!${why}`:`${w.n} nocauteia ${l.n}, que sai do torneio vivo.${rv?why:''}`);return kill;}
@@ -2647,7 +2647,10 @@ CONQ.push(['chuvaMeteoros','Chuva de Meteoros','Um Armagedom com o Modo Kryptoni
   ['pedraVerde','Pedra Verde','Você Luta: vença um kryptoniano usando Kriptonita.'],['acoContraAco','Aço Contra Aço','Você Luta: vença um kryptoniano sem Kriptonita.'],
   ['hospedeiroAco','Hospedeiro de Aço','Um Alien Kryptoniano é morto.'],['kneelZod','Ajoelhem-se Diante de Zod','O General Zod vence o Armagedom.'],
   ['maisForte','Mais Forte que a Pedra','Um kryptoniano vence quem carrega Kriptonita.']);
+CONQ.push(['zonaFechada','Zona Fechada','Vença o Evento de Krypton e feche a Zona Fantasma.'],['semPedra','Sem Pedra','Vença o Evento de Krypton sem a Kriptonita.'],
+  ['prisioneiroFantasma','Prisioneiro Fantasma','Alguém fica preso na Zona Fantasma num torneio.'],['projetorLigado','Projetor Ligado','Alguém liga o Projetor da Zona Fantasma num torneio.']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  ok('zonaFechada',!!e.zonaWin);ok('semPedra',!!e.zonaSemPedra);ok('prisioneiroFantasma',!!e.zonaPreso);ok('projetorLigado',!!e.zonaProj);
   {const ch=T.champ!=null?CARDS[T.champ]:null;ok('chuvaMeteoros',!!e.kryMeteoro&&T.done);ok('ultimoFilho',!!T.kryMode&&T.done&&T.champ!=null&&isKry(T.champ));ok('pedraVerde',!!e.kryPedra);ok('acoContraAco',!!e.kryAco);ok('hospedeiroAco',!!e.kryAlien);
    ok('kneelZod',!!T.kryMode&&T.done&&!!ch&&(ch.n==='General Zod'||(ch.duoN||[]).includes('General Zod')));ok('maisForte',!!e.kryMaisForte);}
   {const ds=T.duoStats||{kills:0,kos:0};ok('lacosSangue',(e.duoAlly||0)>0);ok('coracaoPartido',!!e.duoRecusa);ok('vingancaServida',!!e.duoVing);ok('destruidorDuplas',T.mode==='voce'&&(ds.kills+ds.kos)>=3);ok('misericordiaDobro',T.mode==='voce'&&ds.kos>=1);
@@ -2713,14 +2716,14 @@ function closePhase(T){const ph=curPhase(T),winners=ph.matches.filter(m=>!m.inv&
   if(!next.length){T.done=true;return;}
   koFrom(T,next);if(T.arma)armaTag(T);
   // disputa de 3º lugar: os perdedores da semifinal que estão vivos
-  if(ph.name==='Semifinal'&&!ph.prelim&&!T.done){const fin=curPhase(T),alive=ph.matches.filter(m=>!m.inv&&!m.res.hive).map(m=>m.res.l).filter(i=>!T.dead.has(i)&&!T.left.has(i)&&!T.sacked.has(i)&&!T.captives.some(k=>CAPT[k].card===VKEN?i===KEN.i:i===CAMMY.i));
+  if(ph.name==='Semifinal'&&!ph.prelim&&!T.done){const fin=curPhase(T),alive=ph.matches.filter(m=>!m.inv&&!m.res.hive).map(m=>m.res.l).filter(i=>!T.dead.has(i)&&!T.left.has(i)&&!(T.zonaPresos&&T.zonaPresos.has(i))&&!T.sacked.has(i)&&!T.captives.some(k=>CAPT[k].card===VKEN?i===KEN.i:i===CAMMY.i));
     if(alive.length===2){fin.matches.unshift({a:alive[0],b:alive[1],res:null,third:true,tag:'Disputa de 3º lugar'});T.msgs.push(`${CARDS[alive[0]].n} e ${CARDS[alive[1]].n} estão vivos: vão disputar o 3º lugar.`);}
     else if(alive.length===1){fin.thirdAuto=alive[0];T.msgs.push(`${CARDS[alive[0]].n} é o único semifinalista derrotado ainda vivo: fica com o 3º lugar.`);}}
   injectSpawns(T);}
 
 // ---------- arenas no torneio: cada luta cai numa arena sorteada (o Natal Sombrio não usa) ----------
 // o Campanário do Krampus só entra no baralho depois que a Krampus é liberado; no Natal Sombrio é a única arena
-const arenaDeck=T=>T.natal?['krampus']:T.dragao?DRAGAO_AR:ARENA_IDS.filter(id=>(!ARENAS[id].kr||T.krArena)&&(!ARENAS[id].bh||!!T.eco)&&!ARENAS[id].onaga&&!ARENAS[id].arma);
+const arenaDeck=T=>T.natal?['krampus']:T.dragao?DRAGAO_AR:ARENA_IDS.filter(id=>(!ARENAS[id].kr||T.krArena)&&(!ARENAS[id].bh||!!T.eco)&&!ARENAS[id].onaga&&!ARENAS[id].arma&&(!ARENAS[id].zona||!!T.zonaOpen));
 function arenaDraw(T){if(T.arma){const ph=curPhase(T),m=curMatch(T);if(ph&&m&&(ph.boss||(T.armaStage===3&&ph.name==='Final'&&!m.third)))return 'piramide';}if(T.dragao){const m=curMatch(T);if(m&&m.b===T.onaga)return 'tronoLua';}const d=arenaDeck(T);return d[Math.floor(T.rand()*d.length)];}
 function arenaInit(T){const ph=T.phases[0];if(ph)for(const m of ph.matches)if(!m.arena)m.arena=arenaDraw(T);}
 function arenaOpts(id,c,t){const A=ARENAS[id];if(!A)return t;t={...t,arena:id};
@@ -3065,6 +3068,43 @@ function kryArma2(T,all){all=all.filter(i=>!isKry(i));if(!T.kryMode)return all;
 // +30 de Vida na chegada
 {const _toK=tourOpts;tourOpts=function(T,i){const t=_toK.apply(this,arguments);try{if(T.kryHP&&T.kryHP[i])t.plusHp=(t.plusHp||0)+T.kryHP[i];}catch(e){}return t;};}
 
+// ===================== EVENTO DE KRYPTON: a Zona Fantasma (2.7.0) =====================
+const ZONA_KEY='convergencia_zona';
+const zonaOk=()=>{try{return localStorage.getItem(ZONA_KEY)==='1';}catch(e){return false;}};
+const zonaSave=()=>{try{localStorage.setItem(ZONA_KEY,'1');}catch(e){}};
+Object.assign(ARENAS,{zona:{n:'Zona Fantasma',img:'zona-fantasma',zona:true,stageN:'preso na Zona Fantasma',x:'A prisão de Krypton. Aqui a Pele de Aço não funciona e ninguém consegue voar nem levitar. MORTE NA ARENA: quem morreria aqui fica PRESO NA ZONA FANTASMA: sai do torneio vivo e nunca mais volta (nem na 2ª parte do Armagedom), e o vencedor fica com a bolsa como num nocaute. Só aparece depois que alguém liga o Projetor da Zona Fantasma.'}});
+ARENA_IDS.push('zona');
+Object.assign(ITEMS,{projetor:{img:'projetor-zona-fantasma',n:'Projetor da Zona Fantasma',k:'eq',p:400,special:true,noShop:true,x:'Abre a Zona Fantasma: a próxima luta de quem tem o Projetor acontece lá, e ele é gasto. Depois disso, a Zona Fantasma também pode cair em outras lutas do torneio. Só aparece no mercado depois que você vence o Evento de Krypton.'}});
+// a Zona Fantasma prende em vez de matar
+function zonaTrap(T,w,l,out,li){if((T.lastArena!=='zona'&&!T.zona)||li==null||isKramp(l))return false;out(false);T.lastOut='zona';(T.zonaPresos=T.zonaPresos||new Set()).add(li);
+  if(!T.zona)T.ev.zonaPreso=true;T.msgs.push(`${w.n} vence ${l.n} na Zona Fantasma: ${l.n} fica PRESO NA ZONA FANTASMA e nunca mais volta.`);return true;}
+// a próxima luta de quem tem o Projetor vai para a Zona Fantasma
+function zonaProj(T,bt){const E=T.eco;if(!E||T.zona)return null;for(const x of [bt.A,bt.B]){const i=x&&typeof x.i==='number'&&CARDS[x.i]===x?x.i:null;if(i==null)continue;const b=E.bag[i]||[],k=b.indexOf('projetor');
+    if(k>=0){b.splice(k,1);T.zonaOpen=true;T.ev.zonaProj=true;T.msgs.push(`${CARDS[i].n} liga o Projetor da Zona Fantasma: a luta acontece na prisão de Krypton! Agora a Zona Fantasma pode cair em outras lutas.`);return 'zona';}}return null;}
+{const _adZ=arenaDraw;arenaDraw=function(T){if(T.zona)return 'zona';return _adZ.apply(this,arguments);};}
+// o evento: 4 kryptonianos na Zona Fantasma
+const ZONA_FLOORS=['Supergirl','Poderosa','Faora','General Zod'];
+function zonaPlayable(){return CARDS.slice(0,NB).map((c,i)=>i).filter(i=>{const c=CARDS[i];return c&&!c.kry&&!c.duo&&!c.alien&&!c.temp&&!isKramp(c)&&!isDivine(c);}).sort((a,b)=>CARDS[a].n.localeCompare(CARDS[b].n));}
+function zonaSetup(T,opt){const idx=n=>CARDS.slice(0,NB).findIndex(c=>c.n===n),c=opt.player;T.zona=true;T.zonaPedra=opt.pedra!==false;twInit(T);
+  if(sigOf(T,CARDS[c].n))T.tw.bag.push(sigOf(T,CARDS[c].n));if(T.zonaPedra)T.tw.bag.push('kriptonita');
+  T.climber=c;T.floor=0;T.floors=ZONA_FLOORS.map(idx);T.ids=[c,...T.floors];TOWER_N=T.floors.length;
+  for(const i of T.ids){if(T.startRole[i]==null){T.startRole[i]=CARDS[i].role;T.role[i]=CARDS[i].role;if(!fixedRole(i))T.karma[i]=KARMA0[CARDS[i].role];}}
+  T.phases.push({kind:'torre',name:'Zona Fantasma',matches:[{a:c,b:T.floors[0],res:null,tag:floorTag(0)}]});}
+// no evento não há sorteio de itens antes dos andares: só a Kriptonita
+{const _twbZ=twBefore;twBefore=function(T){if(T.zona&&T.tw){T.tw.drawn=T.floor;return;}return _twbZ.apply(this,arguments);};}
+{const _tnZ=torreNext;torreNext=function(T){const n0=T.msgs.length;const r=_tnZ.apply(this,arguments);if(T.zona){const c=T.climber;
+    for(let k=n0;k<T.msgs.length;k++){if(/caiu no/.test(T.msgs[k]))T.msgs[k]=`${CARDS[c].n} ficou PRESO NA ZONA FANTASMA no ${floorTag(T.floor)}. A Zona continua aberta...`;
+      else if(/venceu os 10 andares/.test(T.msgs[k]))T.msgs[k]=`${CARDS[c].n} derrota o GENERAL ZOD e FECHA A ZONA FANTASMA!`;
+      else T.msgs[k]=T.msgs[k].replace(' A Vida volta ao máximo.',' A Zona cobra o preço: a Vida volta só pela metade.');}}return r;};}
+// depois de cada luta do evento: recupera metade da Vida; vitória final libera a arena e o Projetor
+{const _arZ=applyResult;applyResult=function(T,res){const pd=_arZ.apply(this,arguments);try{
+  if(T.zona&&!T.zonaSaved){const c=T.climber;
+    if(!T.done&&res&&res.w&&res.w.i===c){const mx=CARDS[c].hp;T.nextHp[c]=Math.min(mx,Math.round((res.whp||0)+mx/2));}
+    if(T.done){T.zonaSaved=true;if(T.champ===c){const first=!zonaOk();zonaSave();T.ev.zonaWin=true;if(!T.zonaPedra)T.ev.zonaSemPedra=true;
+      if(first)T.msgs.push('LIBERADO: a arena Zona Fantasma e o Projetor da Zona Fantasma (no mercado, por 400 moedas).');}}}}catch(e){console.error(e);}return pd;};}
+// mercado: o Projetor aparece depois que o evento foi vencido (um por torneio)
+{const _epZ=ecoPhase0;ecoPhase0=function(T,E,ph){const r=_epZ.apply(this,arguments);try{if(zonaOk()&&!T.zonaOpen&&!T.dolls&&!ecoExists(T,'projetor')&&!E.offer.includes('projetor'))E.offer.push('projetor');}catch(e){}return r;};}
+
 function ecoInit(T){if(!(T.fmt==='mata'||T.fmt==='copa'||T.dolls)||T.natal)return;
   T.eco={bh:!!T.cacador,smoke:{stock:0,sold:0},jailer:{},gone:new Set(),m:{},bag:{},cap:{},eq:{},mult:{},bty:{},post:{},kills:{},prison:new Set(),hunters:new Set(),huntDone:new Set(),wave:false,lastPh:null,phaseN:0,bought:{},offer:[],
     st:{buy:{},use:{},spent:0,loot:0,lootItems:0,bounty:0,bountyN:0,surv:0,find:0,findN:0,hunt:0,flee:0,fleeLocked:0,prison:0,posters:0,waves:0,hunters:0,hunts:0,huntWin:0,huntLose:0,redeem:0,orfanato:0,swap:0}};
@@ -3213,7 +3253,7 @@ function ecoShopRest(T){const E=T.eco;if(!E||!E.shopLater)return;const l=E.shopL
 function ecoWanted(T){const E=T.eco;return Object.keys(E.post).map(Number).filter(i=>!T.out.has(i)||(E.ren&&E.ren.has(i)&&!E.prison.has(i)&&!T.dead.has(i)));}
 function ecoHunt(T,ph){const E=T.eco;if(!E.bh||ph.kind!=='ko'||ph.name==='Final')return false;
   if(!E.wave&&ecoWanted(T).length>=3*((E.st.waves||0)+1)&&(E.st.waves||0)<5){
-    const cand=[...T.ko].filter(i=>CARDS[i]&&!T.dead.has(i)&&!E.prison.has(i)&&!T.sacked.has(i)&&!T.left.has(i)&&!E.huntDone.has(i)&&i!==T.player&&!trait(CARDS[i],'nunca')
+    const cand=[...T.ko].filter(i=>CARDS[i]&&!T.dead.has(i)&&!E.prison.has(i)&&!T.sacked.has(i)&&!T.left.has(i)&&!(T.zonaPresos&&T.zonaPresos.has(i))&&!E.huntDone.has(i)&&i!==T.player&&!trait(CARDS[i],'nunca')
       &&!(i===KEN.i&&T.captives.includes('vken'))&&!(i===CAMMY.i&&T.captives.includes('kbee')));
     const will=shuffle(cand,T.rand).filter(i=>trait(CARDS[i],'merc')).slice(0,2);
     if(E.bhReady)for(const h of E.bhReady)if(!T.dead.has(h)&&!E.huntDone.has(h)&&!will.includes(h))will.unshift(h);
@@ -3784,7 +3824,7 @@ function reportHtml(T){const P=getPodium(T),E=T.eco,medal=['1º','2º','3º'];
       const left=[...(d.items||[])];for(const x of [...it,...gone]){const k=left.indexOf(x.id);if(k>=0)left.splice(k,1);}
       return `<tr><td>💀 <b>${d.v}</b>${d.how?`<br><small class="note">${d.how}</small>`:''}</td><td>${d.by}</td><td>${d.phase}</td><td>${[...it.map(x=>`${itPic(x.id)}${itN(x.id)} → <b>${rN(x.w)}</b>`),...gone.map(x=>`${itN(x.id)} <span class="note">sumiu do jogo</span>`),...left.map(id=>`${itPic(id)}${itN(id)} <span class="note">ninguém pegou (foi junto com ele)</span>`)].join('<br>')||'<span class="note">não tinha itens</span>'}</td></tr>`;}).join('')}</table>`:'<p class="note">Ninguém morreu.</p>';}
   else if(repTab==='vivos'){
-    const HOW={fled:['🏃','fugiu de'],prison:['⛓️','preso por'],sack:['🎁','levado no saco por'],nocaute:['🤕','nocauteado por']};
+    const HOW={zona:['👻','preso na Zona Fantasma por'],fled:['🏃','fugiu de'],prison:['⛓️','preso por'],sack:['🎁','levado no saco por'],nocaute:['🤕','nocauteado por']};
     h+=surv.length?`<table class="rtab"><tr><th>Quem saiu</th><th>Como</th><th>Fase</th><th>Itens perdidos → ficaram com</th></tr>${surv.map(k=>{const H=HOW[k.how]||HOW.nocaute,it=IL.filter(x=>x.from===k.vi&&(x.k==='take'||x.k==='amu'));
       return `<tr><td><b>${k.v}</b><br>${roleTag(k.vi)}</td><td>${H[0]} ${H[1]} ${k.by}</td><td>${k.phase}</td><td>${it.map(x=>`${itPic(x.id)}${itN(x.id)} → <b>${rN(x.w)}</b>`).join('<br>')||'<span class="note">—</span>'}</td></tr>`;}).join('')}</table>`:'<p class="note">Nenhum.</p>';}
   else if(repTab==='prisao'){
@@ -3835,7 +3875,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.6.0';
+const VERSION='2.7.0';
 const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -4094,7 +4134,7 @@ reportHtml=function(T){if(repKT!==T){repKT=T;repKF='todos';repKX=new Set();}
         h+=`<div class="r2-card"><div class="r2-who">${r2pic(vi>=0?vi:null,'dead')}<div><b>${d.v}</b><small>morto por <b>${d.by}</b></small></div>${bi>=0?r2pic(bi,'sm'):''}</div><div class="r2-tags">${d.ak?'<span class="r2-tg ar">Morte na Arena</span>':''}${d.how?`<span class="r2-tg">${d.how}</span>`:''}${chips||'<span class="note">sem itens</span>'}</div></div>`;}
       h+='</div>';}}
   else if(repTab==='vivos'){
-    const HOW={fled:['🏃','fugiu de'],prison:['⛓️','preso por'],sack:['🎁','levado no saco por'],nocaute:['🤕','nocauteado por']};
+    const HOW={zona:['👻','preso na Zona Fantasma por'],fled:['🏃','fugiu de'],prison:['⛓️','preso por'],sack:['🎁','levado no saco por'],nocaute:['🤕','nocauteado por']};
     h+=surv.length?`<div class="r2-grid">${surv.map(k=>{const H=HOW[k.how]||HOW.nocaute,it=IL.filter(x=>x.from===k.vi&&(x.k==='take'||x.k==='amu'));
       return `<div class="r2-card"><div class="r2-who">${r2pic(k.vi)}<div><b>${k.v}</b><small>${H[0]} ${H[1]} <b>${k.by}</b> · ${k.phase}</small></div></div><div class="r2-tags">${roleTag(k.vi)}${it.map(x=>chip(x.id,`→ <b>${rN(x.w)}</b>`)).join('')}</div></div>`;}).join('')}</div>`:'<p class="note">Nenhum.</p>';}
   else if(repTab==='prisao'){
@@ -4162,6 +4202,11 @@ setTimeout(()=>{try{for(const D of DUOS){const i=DUO_I[D.k];if(i==null)continue;
   ['Duplas de Krypton','Com o Modo Dupla, podem chegar a Filhas de Krypton (Supergirl e Poderosa, Fama e Medo em dobro) e o Exército de Krypton (General Zod e Faora).'],
   ['Alien Kryptoniano','No Modo Alien, o Alien que nasce de um kryptoniano tem Pele de Aço, mas pode morrer sem Kriptonita.'],
   ['Conquistas novas','Chuva de Meteoros, O Último Filho de Krypton, Pedra Verde, Aço Contra Aço, Hospedeiro de Aço, Ajoelhem-se Diante de Zod e Mais Forte que a Pedra.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.6.0',t,x]),...NEWS.antes];
+ NEWS.novas=[['Evento de Krypton: a Zona Fantasma','Novo evento (Você Luta, com qualquer campeão que não seja kryptoniano). 4 lutas dentro da Zona Fantasma: Supergirl, Poderosa, Faora e o General Zod. Você começa com 1 Kriptonita, e entre as lutas a Vida volta só pela metade. Perder é ficar preso na Zona.'],
+  ['Arena Zona Fantasma','Liberada pelo evento. Lá a Pele de Aço não funciona e ninguém voa nem levita. Morte na Arena: quem morreria fica PRESO NA ZONA FANTASMA, sai do torneio vivo e nunca mais volta (nem na 2ª parte do Armagedom).'],
+  ['Projetor da Zona Fantasma','Liberado pelo evento: aparece no mercado por 400 moedas. A próxima luta de quem tem o Projetor acontece na Zona Fantasma, e daí em diante a Zona também pode cair em outras lutas daquele torneio.'],
+  ['Conquistas novas','Zona Fechada, Sem Pedra, Prisioneiro Fantasma e Projetor Ligado.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
@@ -4276,6 +4321,7 @@ function loadBells(){try{return JSON.parse(localStorage.getItem(BELL_KEY)||'{}')
 const bellsOf=n=>Math.min(3,loadBells()[n]||0);
 const bellsHTML=n=>[0,1,2].map(k=>`<span class="${k<n?'bell-on':'bell-off'}">🔔</span>`).join('');
 let EVME=null;
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='zoSel'){ZOME=e.target.value===''?null:+e.target.value;renderEventos();}else if(e.target&&e.target.id==='zoSem'){ZOPEDRA=!e.target.checked;}});
 function renderEventos(){const ok=krOk(),play=NATAL_PLAY.map(n=>CARDS.findIndex(c=>c.n===n));
   $('#evList').innerHTML=`<div class="evcard"><div class="art" style="--u:#7a1c22"><img class="${ok?'':'sil'}" src="img/${ok?'krampus.jpg':'krampus-sil.png'}" alt="${ok?'Krampus':'Silhueta do campeão secreto'}" onerror="this.remove()"></div><div>
     <h3>Natal Sombrio</h3><p class="quote">Na noite mais fria do ano, algo entra nos domínios de Uno. Uma criatura antiga. Algo avassalador. Você é bom o bastante para sobreviver?</p>
@@ -4284,8 +4330,19 @@ function renderEventos(){const ok=krOk(),play=NATAL_PLAY.map(n=>CARDS.findIndex(
     <p class="note">Só jogando (Você Luta). Mata-mata de 8 com as regras de sempre (karma, nocaute ou morte, rivalidades). Quem vencer enfrenta a Krampus na luta final, com a Vida restaurada. A Bênção do Natal ajuda o seu campeão. Perder não apaga os seus sininhos.</p>
     <div class="evpick">${play.map(i=>{const c=CARDS[i];return `<button class="me" data-ev="${i}" aria-pressed="${EVME===i}"><div class="art" style="--u:${UNI[c.u].c}"><span class="mono">${initials(c.n)}</span>${pic(c)}</div><div class="nm">${c.n}</div><span class="bells">${bellsHTML(bellsOf(c.n))}</span></button>`;}).join('')}</div>
     <button class="btn big" id="evGo" ${EVME==null?'disabled':''}>${EVME==null?'Escolha o seu campeão':'Começar o Natal Sombrio com '+CARDS[EVME].n}</button>`}
-  </div></div>`+dragaoCard()+dollsCardHtml();}
-let DGME=null;
+  </div></div>`+dragaoCard()+dollsCardHtml()+zonaCard();}
+let DGME=null,ZOME=null,ZOPEDRA=true;
+function zonaCard(){const ok=zonaOk(),pl=zonaPlayable();
+  return `<div class="evcard"><div class="art" style="--u:${UNI.DC.c}"><img src="img/arenas/zona-fantasma.jpg" alt="Zona Fantasma" onerror="this.remove()" style="object-fit:cover"></div><div>
+    <h3>Evento de Krypton: a Zona Fantasma</h3><p class="quote">O meteoro rasgou a prisão de Krypton. O General Zod espera no centro da Zona.</p>
+    <p><b>${ok?'ZONA FECHADA: a arena e o Projetor estão liberados. Você pode jogar de novo.':'Vença os 4 kryptonianos e libere a arena Zona Fantasma e o Projetor da Zona Fantasma.'}</b></p>
+    <p class="note">Só jogando (Você Luta), com qualquer campeão que não seja kryptoniano. 4 lutas na Zona Fantasma: Supergirl, Poderosa, Faora e o General Zod. Lá a Pele de Aço não funciona e ninguém voa nem levita. Você começa com 1 Kriptonita (+30% de dano contra eles). Entre as lutas, a Vida volta só pela metade. Perder é ficar preso na Zona.</p>
+    <p><select id="zoSel" aria-label="Escolha o seu campeão"><option value="">Escolha o seu campeão</option>${pl.map(i=>`<option value="${i}" ${ZOME===i?'selected':''}>${CARDS[i].n}</option>`).join('')}</select>
+    <label style="margin-left:10px"><input type="checkbox" id="zoSem" ${ZOPEDRA?'':'checked'}> Entrar sem a Kriptonita (desafio)</label></p>
+    <button class="btn big" id="zoGo" ${ZOME==null?'disabled':''}>${ZOME==null?'Escolha o seu campeão':'Entrar na Zona Fantasma com '+CARDS[ZOME].n}</button>
+  </div></div>`;}
+function startZona(p){storyShow('zona',()=>{T=newTourState(Math.random,'torre',null,{zona:true,player:p,pedra:ZOPEDRA,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
+  openTour(`Evento de Krypton: você é ${CARDS[p].n}${ZOPEDRA?', com 1 Kriptonita':', sem Kriptonita'}. 4 lutas na Zona Fantasma e, no centro, o General Zod. Clique em "Próxima luta".`);});}
 function dragaoCard(){const d=dragaoLoad(),gens=['General Shao','General Kotal'].map(n=>CARDS.findIndex(c=>c.n===n));
   return `<div class="evcard"><div class="art" style="--u:#3d6b3a"><img src="img/onaga.jpg" alt="Onaga" onerror="this.remove()"></div><div>
     <h3>O Grande Imperador Onaga</h3><p class="quote">No alto da torre, o Rei Dragão espera no Trono da Lua Partida. Só um general pode tomar a coroa de Exoterra.</p>
@@ -4302,7 +4359,7 @@ function dollsCardHtml(){const fr=dollsFreed(),nx=dollsNext();
     <div class="evpick">${DOLL_N.map(n=>{const ok=fr.includes(n),img=DOLLS_RAW.find(r=>r.startsWith(n+'|')).split('|').pop();return `<div class="me" aria-pressed="${n===nx}" style="cursor:default"><div class="art" style="--u:${UNI.SF.c};${ok?'':'filter:grayscale(1) brightness(.55)'}"><span class="mono">${initials(n)}</span><img src="img/${img}.jpg" alt="" onerror="this.remove()"></div><div class="nm">${n}</div><small class="note">${ok?'libertada':n===nx?'próxima':'presa'}</small></div>`;}).join('')}</div>
     <button class="btn big" id="dlGo">${nx?'Invadir a Base da Shadaloo':'Invadir de novo (sem prêmio)'}</button>
   </div></div>`;}
-const STORY={dolls:{t:'Operação Shadaloo',x:'Chun-Li, agente da Interpol, está atrás de um grande criminoso: o M. Bison, o homem que sequestrou 12 garotas pelo mundo.\n\nA pista leva à Base da Shadaloo. Ela entra sozinha, com 200 Fichas de Polícia para se equipar na Delegacia, e quem ela derrota vai preso.\n\nSalve as garotas. Prenda o Bison.'},
+const STORY={zona:{t:'Evento de Krypton: a Zona Fantasma',x:'Muito antes de Krypton explodir, o General Zod tentou tomar o planeta. Ele e a tenente Faora foram condenados à Zona Fantasma, uma prisão fora do tempo e do espaço.\n\nQuando o meteoro verde caiu sobre a Convergência, a Zona se rasgou. O Uno viu ali uma arena perfeita e abriu a porta.\n\nAgora você entra na Zona Fantasma com um fragmento de Kriptonita. Lá dentro, a Pele de Aço não funciona e ninguém voa. A Supergirl e a Poderosa caíram na Zona tentando fechá-la e lutam confusas contra qualquer um. A Faora guarda o caminho. No centro, o General Zod espera.\n\nVença os quatro e feche a Zona. Perca uma vez e você fica preso lá para sempre.'},dolls:{t:'Operação Shadaloo',x:'Chun-Li, agente da Interpol, está atrás de um grande criminoso: o M. Bison, o homem que sequestrou 12 garotas pelo mundo.\n\nA pista leva à Base da Shadaloo. Ela entra sozinha, com 200 Fichas de Polícia para se equipar na Delegacia, e quem ela derrota vai preso.\n\nSalve as garotas. Prenda o Bison.'},
   dragao:{t:'O Grande Imperador Onaga',x:'O grande imperador Onaga governa e reina sobre Outworld.\n\nPorém, com a crise da Convergência, dois de seus generais mais ambiciosos, o General Shao e o General Kotal, querem o poder.\n\nQuem conseguirá tomar o trono do Rei Dragão?'}};
 function storyShow(k,done){const s=STORY[k];$('#stT').textContent=s.t;$('#stX').textContent=s.x;$('#mStory').classList.add('on');$('#stGo').onclick=()=>{$('#mStory').classList.remove('on');if(done)done();};}
 function startDolls(){storyShow('dolls',startDolls0);}
@@ -4311,7 +4368,7 @@ function startDolls0(){const p=CARDS.findIndex(c=>c.n==='Chun-Li');T=newTourStat
 function startDragao(p){storyShow('dragao',()=>startDragao0(p));}
 function startDragao0(p){T=newTourState(Math.random,'torre',null,{dragao:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
   openTour(`O Grande Imperador Onaga: você é o ${CARDS[p].n} (${Math.min(2,dragaoLoad()[KAHN[CARDS[p].n].form]||0)}/2 vitórias). 10 andares e, no topo, o Onaga. Clique em "Próxima luta".`);}
-$('#evList').addEventListener('click',e=>{{const g=e.target.closest('[data-dg]');if(g){DGME=+g.dataset.dg;renderEventos();return;}if(e.target.closest('#dgGo')&&DGME!=null){startDragao(DGME);return;}if(e.target.closest('#dgSeeO')){openDetail(ONAGA);return;}if(e.target.closest('#dlGo')){startDolls();return;}}const m=e.target.closest('[data-ev]');if(m){EVME=+m.dataset.ev;renderEventos();return;}
+$('#evList').addEventListener('click',e=>{{const g=e.target.closest('[data-dg]');if(g){DGME=+g.dataset.dg;renderEventos();return;}if(e.target.closest('#dgGo')&&DGME!=null){startDragao(DGME);return;}if(e.target.closest('#dgSeeO')){openDetail(ONAGA);return;}if(e.target.closest('#dlGo')){startDolls();return;}if(e.target.closest('#zoGo')&&ZOME!=null){startZona(ZOME);return;}}const m=e.target.closest('[data-ev]');if(m){EVME=+m.dataset.ev;renderEventos();return;}
   if(e.target.closest('#evGo')&&EVME!=null)startNatal(EVME);if(e.target.closest('#evSeeK'))openDetail(KRAMPUS);});
 function startNatal(p){if(krOk())return;const pn=CARDS[p].n,field=shuffle(NATAL_FIELD.filter(n=>n!==pn).map(n=>CARDS.findIndex(c=>c.n===n)),Math.random).slice(0,7);
   T=newTourState(Math.random,'mata',[p,...field],{natal:true,player:p,diff:'normal'});T.mode='voce';setTimeout(deckOpen,50);
