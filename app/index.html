@@ -2607,7 +2607,7 @@ CONQ.push(['trevoQuatro','Trevo de Quatro Folhas','Você Luta: tenha os 4 Trevos
 CONQ.push(['reuniaoSete','Reunião dos Sete','Você Luta: vença uma luta na Sala dos 7.'],['reuniaoSB','Reunião do Soldier Boy','Você Luta: vença uma luta na Sala dos 7 com o Soldier Boy.'],['reuniaoHL','Reunião do Homelander','Você Luta: vença uma luta na Sala dos 7 com o Homelander.'],['reuniaoSF','Reunião da Stormfront','Você Luta: vença uma luta na Sala dos 7 com a Stormfront.'],['reuniaoSL','Reunião da Starlight','Você Luta: vença uma luta na Sala dos 7 com a Starlight.'],['exterminador','Exterminador de Xenomorfos','Você Luta: mate 2 Aliens no mesmo torneio.']);
 {const _ar=applyResult;applyResult=function(T,res){const ar=T.lastArena,P=T.player,w=res&&res.w,l=res&&res.l;const pd=_ar.apply(this,arguments);
   try{if(P!=null&&w&&w.i===P){if(ar==='sala7'){T.s7W=T.s7W||{};T.s7W.any=true;T.s7W[CARDS[P].n]=true;}if(l&&isAlienL(l)&&typeof l.i==='number'&&T.dead.has(l.i))T.alienKP=(T.alienKP||0)+1;}}catch(e){}return pd;};}
-const RARC={corr:5,dark:5};
+const RARC={corr:1,dark:5};
 const RAIDEN_I=()=>CARDS.findIndex(c=>c.n==='Raiden'),LIU_I=()=>CARDS.findIndex(c=>c.n==='Liu Kang');
 function raidenArc(T,res){if(!T||T.fmt==='torre'||T.natal)return;T.rForm=T.rForm||{};T.rArc=T.rArc||{darkKills:0};const A=T.rArc,R=RAIDEN_I(),L=LIU_I();if(R<0||!T.ids.includes(R))return;
   // +5 de Karma para quem passa a ter o Amuleto do Raiden
@@ -2624,7 +2624,7 @@ function raidenArc(T,res){if(!T||T.fmt==='torre'||T.natal)return;T.rForm=T.rForm
   if(T.done||T.out.has(R)||T.rForm[R])return;
   // caminho 1: Raiden Corrompido e Liu Kang Zumbi
   const S=CARDS.findIndex(c=>c.n==='Shang Tsung'),Q=CARDS.findIndex(c=>c.n==='Quan Chi'),kc=i=>(T.killCount&&T.killCount[i])||0;
-  if(L>=0&&T.ids.includes(L)&&T.dead.has(L)&&S>=0&&Q>=0&&T.ids.includes(S)&&T.ids.includes(Q)&&kc(S)+kc(Q)>=RARC.corr){
+  if(L>=0&&T.ids.includes(L)&&T.dead.has(L)&&((S>=0&&T.ids.includes(S))||(Q>=0&&T.ids.includes(Q)))&&(S>=0?kc(S):0)+(Q>=0?kc(Q):0)>=RARC.corr){
     const d=T.deaths.filter(x=>x.vi===L).pop();A.killer=d?d.by:null;A.killerI=d&&typeof d.byI==='number'?d.byI:null;A.liu=L;
     T.rForm[R]='raidenCorrompido';T.rForm[L]='liuZumbi';T.dead.delete(L);T.out.delete(L);T.returning.push(L);A.corr=true;T.ev.forms.add('raidenCorrompido');T.ev.forms.add('liuZumbi');
     T.msgs.push('O Shang Tsung e o Quan Chi já mataram cinco. Com o Liu Kang morto, o Raiden não aguenta: o Netherrealm entra nele e o deus do trovão se torna o RAIDEN CORROMPIDO.');
@@ -2649,7 +2649,14 @@ CONQ.push(['chuvaMeteoros','Chuva de Meteoros','Um Armagedom com o Modo Kryptoni
   ['maisForte','Mais Forte que a Pedra','Um kryptoniano vence quem carrega Kriptonita.']);
 CONQ.push(['zonaFechada','Zona Fechada','Vença o Evento de Krypton e feche a Zona Fantasma.'],['semPedra','Sem Pedra','Vença o Evento de Krypton sem a Kriptonita.'],
   ['prisioneiroFantasma','Prisioneiro Fantasma','Alguém fica preso na Zona Fantasma num torneio.'],['projetorLigado','Projetor Ligado','Alguém liga o Projetor da Zona Fantasma num torneio.']);
+CONQ.push(['aFavorita','A Favorita','Você Luta: vença um torneio com a Mileena.'],['azarao','Azarão','Você Luta: vença um torneio com um dos que nunca venciam (Mileena, Jade, Terry, Andy, Dhalsim, King, Skarlet, Pai Chan ou Freddy).'],
+  ['voltaChefes','A Volta dos Chefes','O M. Bison, o Quan Chi, o Shang Tsung ou o Daegon vence um torneio.'],['trovaoCorrompido','Trovão Corrompido','O Raiden fica Corrompido e ressuscita o Liu Kang como Zumbi.']);
 function evalConquests(T){const e=T.ev,got=[],ok=(id,c)=>{if(c)got.push(id);};
+  {const ch=T.champ!=null?CARDS[T.champ]:null,meu=T.mode==='voce'&&T.done&&!!ch&&T.champ===T.player;
+   ok('aFavorita',meu&&ch.n==='Mileena');
+   ok('azarao',meu&&['Jade','Terry Bogard','Andy Bogard','Dhalsim','King','Skarlet','Pai Chan','Freddy Krueger','Mileena'].includes(ch.n));
+   ok('voltaChefes',T.done&&!!ch&&['M. Bison','Quan Chi','Shang Tsung','Daegon'].includes(ch.n));
+   ok('trovaoCorrompido',!!(e.forms&&e.forms.has&&e.forms.has('raidenCorrompido')));}
   ok('zonaFechada',!!e.zonaWin);ok('semPedra',!!e.zonaSemPedra);ok('prisioneiroFantasma',!!e.zonaPreso);ok('projetorLigado',!!e.zonaProj);
   {const ch=T.champ!=null?CARDS[T.champ]:null;ok('chuvaMeteoros',!!e.kryMeteoro&&T.done);ok('ultimoFilho',!!T.kryMode&&T.done&&T.champ!=null&&isKry(T.champ));ok('pedraVerde',!!e.kryPedra);ok('acoContraAco',!!e.kryAco);ok('hospedeiroAco',!!e.kryAlien);
    ok('kneelZod',!!T.kryMode&&T.done&&!!ch&&(ch.n==='General Zod'||(ch.duoN||[]).includes('General Zod')));ok('maisForte',!!e.kryMaisForte);}
@@ -2810,7 +2817,7 @@ const DUOS=[
  {k:'hannahAC',t:'Caçadores de Koldan',a:'Hannah Hart',b:'A.C. Current',img:'hannah-ac-current',g:['coracaoChamas','descargaEletrica','dgCacadaTatuagens'],p:['sobrecarga']}];
 const DUO_I={},DUO_OF=n=>DUOS.filter(d=>d.a===n||d.b===n);
 function duoEnsure(){const idx=n=>CARDS.slice(0,NB).findIndex(c=>c&&c.n===n),first=!duoEnsure.done;duoEnsure.done=true;
-  for(const D of DUOS){const ai=idx(D.a),bi=idx(D.b);if(ai<0||bi<0)continue;const A=CARDS[ai],B=CARDS[bi],ka=kitOf(A),kb=kitOf(B);
+  for(const D of DUOS){if(D.fa)continue;const ai=idx(D.a),bi=idx(D.b);if(ai<0||bi<0)continue;const A=CARDS[ai],B=CARDS[bi],ka=kitOf(A),kb=kitOf(B);
     const st={};for(const k of ['atk','def','sat','sdef','mag','res','spd'])st[k]=Math.round(((A.st[k]||0)+(B.st[k]||0))/2*DUO_CFG.st);
     const sa=DUO_SHORT[A.n]||A.n,sb=DUO_SHORT[B.n]||B.n,n=`${sa} & ${sb}`,mix=ka.sex!==kb.sex;
     const holder=D.p.includes('encanta')?[A,B].find(c=>c.ab.includes('encanta')):null;
@@ -3105,6 +3112,13 @@ function zonaSetup(T,opt){const idx=n=>CARDS.slice(0,NB).findIndex(c=>c.n===n),c
 // mercado: o Projetor aparece depois que o evento foi vencido (um por torneio)
 {const _epZ=ecoPhase0;ecoPhase0=function(T,E,ph){const r=_epZ.apply(this,arguments);try{if(zonaOk()&&!T.zonaOpen&&!T.dolls&&!ecoExists(T,'projetor')&&!E.offer.includes('projetor'))E.offer.push('projetor');}catch(e){}return r;};}
 
+// 2.8.0: equilíbrio aprovado pelo Bruno em 15/12/2026 (simulado: cada um perto de 3% de títulos)
+const BAL28={'Orochi':{hp:290,st:{mag:25}},
+ 'Mileena':{hp:210,st:{atk:18,spd:19}},'Jade':{hp:220,st:{def:13,atk:17}},'Terry Bogard':{hp:210,st:{spd:13,atk:20}},
+ 'Andy Bogard':{hp:225,st:{atk:18,sat:17}},'Dhalsim':{hp:230,st:{mag:25,spd:11}},'King':{hp:220,st:{atk:19}},
+ 'Skarlet':{hp:215,st:{mag:16,sat:15}},'Pai Chan':{hp:215,st:{atk:16}},'Freddy Krueger':{hp:250,st:{spd:11,def:11,mag:27}},
+ 'M. Bison':{hp:280,st:{mag:25,res:19}},'Quan Chi':{hp:270,st:{mag:26}},'Shang Tsung':{hp:290,st:{mag:31,sdef:14,res:18,spd:10}},'Daegon':{hp:260,st:{atk:21}}};
+for(const n in BAL28){const c=CARDS.find(x=>x.n===n),o=BAL28[n];if(!c)continue;if(o.hp)c.hp=o.hp;Object.assign(c.st,o.st||{});c.forca=Object.values(c.st).reduce((a,b)=>a+b,0);}
 function ecoInit(T){if(!(T.fmt==='mata'||T.fmt==='copa'||T.dolls)||T.natal)return;
   T.eco={bh:!!T.cacador,smoke:{stock:0,sold:0},jailer:{},gone:new Set(),m:{},bag:{},cap:{},eq:{},mult:{},bty:{},post:{},kills:{},prison:new Set(),hunters:new Set(),huntDone:new Set(),wave:false,lastPh:null,phaseN:0,bought:{},offer:[],
     st:{buy:{},use:{},spent:0,loot:0,lootItems:0,bounty:0,bountyN:0,surv:0,find:0,findN:0,hunt:0,flee:0,fleeLocked:0,prison:0,posters:0,waves:0,hunters:0,hunts:0,huntWin:0,huntLose:0,redeem:0,orfanato:0,swap:0}};
@@ -3875,7 +3889,7 @@ $('#btnBal').onclick=()=>{const btn=$('#btnBal');btn.disabled=true;const wins=ne
 
 
 // ===================== v1.2: TELAS NOVAS =====================
-const VERSION='2.7.0';
+const VERSION='2.8.0';
 const TITLES={ficha:'',eventos:'Eventos',criar:'Jogar',regras:'Regras',personagens:'Campeões',conquistas:'Coleção',arenas:'Coleção',itens:'Coleção',torneio:'Torneio',cartas:'Luta 1 contra 1',luta:'Luta',equilibrio:'Equilíbrio'};
 const NAV_OF={ficha:'personagens',arenas:'colecao',itens:'colecao',conquistas:'colecao',torneio:'criar',luta:'criar',cartas:'criar'};
 function show(v){if(v==='colecao')v='arenas';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -4207,6 +4221,11 @@ setTimeout(()=>{try{for(const D of DUOS){const i=DUO_I[D.k];if(i==null)continue;
   ['Arena Zona Fantasma','Liberada pelo evento. Lá a Pele de Aço não funciona e ninguém voa nem levita. Morte na Arena: quem morreria fica PRESO NA ZONA FANTASMA, sai do torneio vivo e nunca mais volta (nem na 2ª parte do Armagedom).'],
   ['Projetor da Zona Fantasma','Liberado pelo evento: aparece no mercado por 400 moedas. A próxima luta de quem tem o Projetor acontece na Zona Fantasma, e daí em diante a Zona também pode cair em outras lutas daquele torneio.'],
   ['Conquistas novas','Zona Fechada, Sem Pedra, Prisioneiro Fantasma e Projetor Ligado.']];}
+{NEWS.antes=[...NEWS.novas.map(([t,x])=>['2.7.0',t,x]),...NEWS.antes];
+ NEWS.novas=[['Equilíbrio','O Orochi ficou mais fraco (Vida 320 → 290, Magia 29 → 25). Ficaram mais fortes os comuns que quase nunca venciam: Mileena, Jade, Terry, Andy, Dhalsim, King, Skarlet, Pai Chan e Freddy. E também os chefes que nunca venciam na Divindade: M. Bison, Quan Chi, Shang Tsung e Daegon.'],
+  ['Raiden Corrompido de verdade','Agora basta o Shang Tsung ou o Quan Chi estar no torneio e matar alguém, com o Liu Kang morto e o Raiden vivo, para o Raiden ficar Corrompido e trazer o Liu Kang como Zumbi.'],
+  ['Correção','Sumiu uma carta de dupla antiga e repetida ("Raiden & Liu Kang" dos Corrompidos).'],
+  ['Conquistas novas','A Favorita, Azarão, A Volta dos Chefes e Trovão Corrompido.']];}
 let newsTab='novas';
 function renderNews(){let h;if(newsTab==='antes'){h='';let v=null;for(const [ver,t,x] of NEWS.antes){if(ver!==v){if(v!==null)h+='</ul>';h+=`<h4 class="newsVer">Versão ${ver}</h4><ul>`;v=ver;}h+=`<li><b>${t}:</b> ${x}</li>`;}h+='</ul>';}
   else h=(newsTab==='novas'?`<p class="note">Versão ${VERSION}</p>`:'<p class="note">Ideias em andamento: podem mudar.</p>')+'<ul>'+NEWS[newsTab].map(([t,x])=>`<li><b>${t}:</b> ${x}</li>`).join('')+'</ul>';
